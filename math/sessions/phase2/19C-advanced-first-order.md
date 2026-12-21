@@ -1,223 +1,297 @@
-# Session 19C: Advanced First-Order — Substitutions and Exact Equations
+# Session 19C — Changing variables and finding invariants
 
-**Phase 2 — Classical Techniques | 60 min**
+**Phase 2 · Differential equations · 100 min**
 
-*Prerequisites: 19B (separable & linear), 14B (implicit differentiation)*
+[19A](19A-ode-modeling.md) · [19B](19B-first-order-solution.md) · **19C** · [19D](19D-higher-order-numerical.md) · [19E](19E-linear-systems-phase-portraits.md)
 
----
+In [19B](19B-first-order-solution.md), the fraction $P/(100-P)$ grew exponentially even though $P$ did not. Can we recognize such a change of variable **before** solving an equation?
 
-## Example 1: Homogeneous Equations
+*Before you start* · Use the product and chain rules, separation and integrating factors. When a formula has two inputs, a subscript such as $M_y$ means differentiate with respect to $y$ while holding $x$ fixed. The examples use scaled variables unless units are given.
 
-Form: $\frac{dy}{dx} = F\left(\frac{y}{x}\right)$. Substitute $v = \frac{y}{x}$, so $y = xv$, $\frac{dy}{dx} = v + x\frac{dv}{dx}$.
+## 1. A direction that depends only on a ratio
 
-$\frac{dy}{dx} = \frac{x+y}{x}$. Rewrite: $\frac{dy}{dx} = 1 + \frac{y}{x}$. $F(v)=1+v$.
+A test vehicle follows a direction map. Its slope at position $(x,y)$ is $1+y/x$ on the half-plane $x>0$. At $(1,2)$ and $(3,6)$ the commanded slope is 3. Moving both coordinates by the same scale factor leaves the direction unchanged.
 
-$v + x\frac{dv}{dx} = 1+v$ → $x\frac{dv}{dx} = 1$ → $dv = \frac{dx}{x}$ → $v = \ln|x| + C$.
+Let $u=y/x$ measure the slope of the ray from the origin to the vehicle. The actual path slope is $y'$. The two differ because the ray rotates.
 
-$y = xv = x\ln|x| + Cx$.
+$$
+y=xu,\qquad y'=u+xu',\qquad u+xu'=1+u.
+$$
 
----
+The copies of $u$ cancel. Integrating $u'=1/x$ and using $y(1)=2$ gives
 
-## Example 2: Bernoulli Equation
+$$
+u=2+\ln x,\qquad y=x(2+\ln x).
+$$
 
-$y' + P(x)y = Q(x)y^n$. Substitute $v = y^{1-n}$. Then $v' = (1-n)y^{-n}y'$, and the ODE becomes **linear** in $v$.
+![Two paths sharing a direction law become parallel lines in log distance and ray slope]({{graph:19c-ratio}})
 
-$y' - y = xy^2$. $n=2$, $v = y^{-1}$. $v' = -y^{-2}y'$.
+*Check the change of axes.* The right panel uses $s=\ln x$ horizontally and $u=y/x$ vertically. Both transformed lines have slope 1. Their different intercepts encode their initial rays.
 
-Original: $y^{-2}y' - y^{-1} = x$. In $v$: $-v' - v = x$ → $v' + v = -x$.
+Whenever $y'=F(y/x)$, the same substitution gives $xu'=F(u)-u$. Before dividing, look for $F(u)=u$. Each such root gives a straight path $y=ux$. This use of **homogeneous** refers to a scale-invariant direction law. In 19D, a homogeneous linear equation means one with zero external forcing.
 
-Linear! $\mu = e^x$. $ve^x = \int -xe^x dx$. Parts: $ve^x = -(xe^x - e^x) + C$ → $v = 1-x + Ce^{-x}$. $y = 1/v$.
+## 2. A reciprocal turns crowding into a linear equation
 
----
+A service gains users at an intrinsic rate of 2 per unit time, but the loss from crowding grows like the square of its size. In scaled units,
 
-## Example 3: Exact Equations
+$$
+y'=2y-y^2,\qquad y(0)=1.
+$$
 
-Form: $M(x,y)dx + N(x,y)dy = 0$. **Exactness test**: $\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}$.
+The equation is separable. Try a second method that will still work if the crowding coefficient changes with time. Keep $y=0$ as a separate solution. For $y>0$, take $z=1/y$. Its derivative automatically divides by the troublesome square.
 
-If exact, there exists $\phi(x,y)$ with $\frac{\partial\phi}{\partial x}=M$, $\frac{\partial\phi}{\partial y}=N$. Solution: $\phi(x,y)=C$.
+$$
+z'=-\frac{y'}{y^2}=-2z+1,
+\qquad z(0)=1.
+$$
 
-$(2x+y)dx + (x+2y)dy = 0$. $M=2x+y$, $N=x+2y$. $M_y=1$, $N_x=1$. → **Exact**.
+This is the gap equation from 19A. Thus $z=1/2+e^{-2t}/2$ and $y=2/(1+e^{-2t})$. Inverting the attracting level $1/2$ recovers the population ceiling 2.
 
-$\phi = \int M\,dx = x^2+xy + h(y)$. $\frac{\partial\phi}{\partial y} = x + h'(y) = N = x+2y$. $h'(y)=2y$, $h=y^2$.
+![The population rises towards two while its reciprocal relaxes towards one half]({{graph:19c-reciprocal}})
 
-$\phi(x,y) = x^2+xy+y^2 = C$.
+### Why this exponent works
 
-![Exact ODE — 3D potential surface, 2D vector field + level curves, 1D slice](graphs/0721/19C/exact-ode-potential.png)
+For $y'+p(t)y=q(t)y^n$ with $n\ne0,1$, multiply by $(1-n)y^{-n}$. The first term is the derivative of $z=y^{1-n}$. We obtain
 
-*Graph 19C: 3D — the potential surface $\phi(x,y) = x^2 + xy + y^2$. Solutions are level curves of this surface (red ellipses at constant height). 2D — the vector field $\nabla\phi = \langle 2x+y, x+2y\rangle$ is everywhere perpendicular to the level curves. The ODE $(2x+y)dx + (x+2y)dy = 0$ says "walk perpendicular to the gradient" — i.e., stay on a level curve. 1D — a slice along $y=x$ shows the potential minimum at the origin — all solution ellipses surround this point.*
+$$
+z'+(1-n)p(t)z=(1-n)q(t).
+$$
 
----
+This Bernoulli substitution also works with changing coefficients. Restrict the calculation to a branch on which the powers and the inverse substitution are defined. Test $y=0$ in the original equation separately.
 
-> **🔗 Bridge to Vector Calculus**: The exactness condition $\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}$ has a deeper meaning. In 2D vector calculus (Session 25D), a vector field $\vec{F} = \langle M, N \rangle$ has zero curl if and only if $\frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} = 0$. That's the **same condition** — an exact ODE is one where $\langle M, N \rangle$ is a conservative vector field.
->
-> The function $\phi(x,y)$ that satisfies $\frac{\partial\phi}{\partial x}=M$, $\frac{\partial\phi}{\partial y}=N$ is the **scalar potential**: $\nabla\phi = \langle M, N \rangle$. The solution $\phi(x,y)=C$ means "the potential is constant along solution curves" — exactly like energy conservation in physics, where a particle follows a level curve of the potential.
->
-> When you study conservative fields in Session 25D, you'll see this same idea in 3D: $\nabla\times\vec{F}=\vec{0} \iff \vec{F}=\nabla\phi$, and the potential is found by the same partial integration algorithm you just used here.
+## 3. A conserved quantity hides inside a slope
 
----
+A particle moves along a contour on a surface. A survey reports only the infinitesimal change in height,
 
-## Example 4: Making Equations Exact — Integrating Factors
+$$
+dH=(2xy+3)\,dx+(x^2+2y)\,dy.
+$$
 
-If $M_y \neq N_x$, try $\mu(x)$ or $\mu(y)$:
+At constant height the right side is zero. Where $x^2+2y\ne0$ the slope is $y'=-(2xy+3)/(x^2+2y)$. Separating that fraction looks unpromising. Instead ask whether the two coefficients come from one function $H$.
 
-If $\frac{M_y-N_x}{N}$ depends only on $x$: $\mu(x) = e^{\int\frac{M_y-N_x}{N}dx}$.
+Call them $M=2xy+3$ and $N=x^2+2y$. We need $H_x=M$ and $H_y=N$. Both cross derivatives $M_y$ and $N_x$ equal $2x$. To build the function, integrate $M$ while holding $y$ fixed.
 
-$(3xy+y^2)dx + (x^2+xy)dy = 0$. $M_y=3x+2y$, $N_x=2x+y$. Not exact.
-$\frac{M_y-N_x}{N} = \frac{x+y}{x^2+xy} = \frac{1}{x}$. Depends only on $x$. $\mu = e^{\int\frac{1}{x}dx} = x$.
+$$
+H=x^2y+3x+g(y),\qquad H_y=x^2+g'(y).
+$$
 
-Multiply by $x$: $(3x^2y+xy^2)dx + (x^3+x^2y)dy = 0$. Now $M_y=3x^2+2xy = N_x$. Exact!
+Matching $N$ gives $g'=2y$, so take $g=y^2$. The contour through $(0,1)$ is
 
----
+$$
+x^2y+3x+y^2=1.
+$$
 
-## Example 5: Orthogonal Trajectories
+The integration “constant” could depend on $y$ because the first integration held $y$ fixed. Dropping $g$ would lose the $2y$ term. Differentiate the final equality along a path to verify $M+Ny'=0$.
 
-Given family $F(x,y,C)=0$, find curves that intersect at right angles. Replace $\frac{dy}{dx}$ with $-\frac{dx}{dy}$.
+On an open rectangle with continuous first partial derivatives, $M_y=N_x$ is enough for such an $H$ to exist. On a region with a hole, local agreement alone may miss a global obstruction. [25D](25D-conservative-fields-potentials.md) revisits this condition through work around a loop.
 
-Family $y = Cx^2$. $\frac{dy}{dx} = 2Cx = 2\frac{y}{x}$. Orthogonal: $\frac{dy}{dx} = -\frac{x}{2y}$.
-Separable: $2y\,dy = -x\,dx$. $y^2 = -\frac{x^2}{2} + K$. Ellipses orthogonal to parabolas!
+### Repair a failed test
 
----
+Consider $2y\,dx+x\,dy=0$ for $x>0$. The cross derivatives are 2 and 1. Multiplying by $x$ gives $2xy\,dx+x^2\,dy=d(x^2y)$. The conserved quantity is $x^2y$.
 
-## Example 6: Riccati Equation — From Preview to Full Solution (🔗 12C3)
+How could we have found $x$? Suppose a multiplier $\mu$ depends only on $x$. Expanding $(\mu M)_y=(\mu N)_x$ gives
 
-$y' = P(x)y^2 + Q(x)y + R(x)$. If one solution $y_1$ is known, substitute $y = y_1 + \frac{1}{v}$ reduces to **linear** in $v$.
+$$
+\frac{\mu'}{\mu}=\frac{M_y-N_x}{N}.
+$$
 
-**Why this works**: The substitution $y = y_1 + 1/v$ transforms the nonlinear Riccati into $v' + (Q+2Py_1)v = -P$, which is linear first-order.
+Here the right side is $1/x$, hence $\mu=x$ works. If it still depends on both variables, this particular shortcut fails. A multiplier depending only on $y$ instead needs $(N_x-M_y)/M$ to depend only on $y$, where the denominator is nonzero.
 
-**Example**: $y' = y^2 - \frac{2}{x^2}$, given $y_1 = \frac{1}{x}$ is a solution.
+## 4. A field and its perpendicular curves
 
-Verify: $y_1' = -\frac{1}{x^2}$. RHS: $y_1^2 - \frac{2}{x^2} = \frac{1}{x^2} - \frac{2}{x^2} = -\frac{1}{x^2}$. ✓
+An idealized map has circular level curves $x^2+y^2=C$ around a source. A probe moves perpendicular to each contour it meets. What paths are possible?
 
-Substitute $y = \frac{1}{x} + \frac{1}{v}$:
+The tangent to a circle has slope $-x/y$ where $y\ne0$. At points where both slopes are finite and nonzero, the perpendicular slope is $y/x$. Solving $y'=y/x$ gives $y=kx$ for $x\ne0$. The case $k=0$ restores the horizontal path lost in dividing by $y$. Handle the vertical line $x=0$ directly from geometry.
 
-$y' = -\frac{1}{x^2} - \frac{v'}{v^2}$. Plug into ODE:
+![Circular contours meet radial paths at right angles and a family of tangents traces an envelope]({{graph:19c-geometry}})
 
-$-\frac{1}{x^2} - \frac{v'}{v^2} = \left(\frac{1}{x} + \frac{1}{v}\right)^2 - \frac{2}{x^2} = \frac{1}{x^2} + \frac{2}{xv} + \frac{1}{v^2} - \frac{2}{x^2}$.
+*Left panel.* At $(3,4)$ the radius vector $(3,4)$ and tangent vector $(-4,3)$ have dot product zero. This check still works at a vertical tangent. At the origin a radius vector vanishes, so the map does not select a unique radial direction there.
 
-Simplify: $-\frac{1}{x^2} - \frac{v'}{v^2} = -\frac{1}{x^2} + \frac{2}{xv} + \frac{1}{v^2}$.
+## 5. Two ways a special solution changes the calculation
 
-Cancel $-\frac{1}{x^2}$: $-\frac{v'}{v^2} = \frac{2}{xv} + \frac{1}{v^2}$.
+### Use one known path to find others
 
-Multiply by $v^2$: $-v' = \frac{2v}{x} + 1$. Rearrange: $v' + \frac{2}{x}v = -1$.
+A feedback model gives $y'=y^2-1$. We already see $y=1$ is a constant solution. Measure another solution relative to it by writing $y=1+1/u$.
 
-**Linear!** $\mu = e^{\int 2/x\,dx} = x^2$. $(x^2 v)' = -x^2$. $x^2 v = -\frac{x^3}{3} + C$.
+$$
+-\frac{u'}{u^2}=\frac2u+\frac1{u^2}
+\quad\Longrightarrow\quad u'+2u=-1.
+$$
 
-$v = -\frac{x}{3} + \frac{C}{x^2}$. Then $y = \frac{1}{x} + \frac{1}{-\frac{x}{3} + \frac{C}{x^2}} = \frac{1}{x} + \frac{x^2}{C - \frac{x^3}{3}}$.
+For $y(0)=0$ we need $u(0)=-1$. Thus $u=-(1+e^{-2t})/2$ and $y=(e^{-2t}-1)/(e^{-2t}+1)$. The solution moves from 0 towards $-1$, consistent with the sign of $y^2-1$ between the equilibria.
 
-> **🔗 Bridge to 12C3 (Coordinate Transformations)**: Every substitution in ODEs is a **coordinate transformation**:
->
-> - $v = y/x$ (homogeneous) → rotates/stretches the coordinate system so the ODE separates.
-> - $v = y^{1-n}$ (Bernoulli) → maps nonlinear $y^n$ to linear space.
-> - $y = y_1 + 1/v$ (Riccati) → an **inversion** transformation that linearizes the quadratic nonlinearity.
->
-> This is the same idea as 12C3: choose the right coordinate system, and the problem simplifies. Just as polar coordinates turn $x^2+y^2=R^2$ into $r=R$, the Riccati substitution $y = y_1 + 1/v$ turns $y' = y^2 + \cdots$ into $v' + \cdots = 0$ (linear). **The art of solving ODEs IS the art of finding the right coordinate system.**
+For a Riccati equation $y'=a+by+cy^2$ with a known solution $y_p$, the substitution $y=y_p+1/u$ cancels the terms independent of $1/u$. It gives $u'+(b+2cy_p)u=-c$. Keep the original $y_p$ and check for zeros of $u$.
 
----
+### Find a path that a family of lines misses
 
-## Example 7: Clairaut's Equation — A Curve and All Its Tangents
+Suppose the slope $p=y'$ also appears in $y=xp-p^2$. Each constant $p=c$ gives a line $y=cx-c^2$. Differentiate on a twice-differentiable branch.
 
-$y = xy' + f(y')$. Differentiate both sides:
+$$
+p=p+(x-2p)p'\quad\Longrightarrow\quad (x-2p)p'=0.
+$$
 
-$y' = y' + xy'' + f'(y')y''$. Cancel $y'$: $0 = y''(x + f'(y'))$.
+The second possibility is $p=x/2$, giving $y=x^2/4$. Its derivative really is $x/2$. In the right panel each line touches this curve at $x=2c$, since $x^2/4-(cx-c^2)=(x-2c)^2/4$.
 
-**Case 1**: $y'' = 0$ → $y' = c$ (constant). General solution: $y = cx + f(c)$ — a family of straight lines.
+This envelope is a solution of the Clairaut equation. Dividing by $x-2p$ would erase it. A line and the envelope have the same value and slope at contact. Even the initial data there do not force a unique continuation.
 
-**Case 2**: $x + f'(y') = 0$ → $x = -f'(y')$, $y = -y' f'(y') + f(y')$ — the **singular solution** (envelope of the lines).
+## What we just did
 
-$y = xy' + (y')^2$. $f(t)=t^2$.
+| Clue in the equation | Quantity to try | What becomes simpler |
+|---|---|---|
+| Common scaling leaves the slope fixed | $u=y/x$ | Separate the ray slope from distance |
+| A linear term and one power of $y$ | $z=y^{1-n}$ | Solve a linear equation |
+| $M_y=N_x$ on a rectangle | $H_x=M$, $H_y=N$ | Follow a level set |
+| Perpendicular families | Rotate a tangent by a right angle | Obtain a new direction field |
+| A quadratic rate and a known solution | $1/(y-y_p)$ | Cancel the quadratic term |
+| $y=xp+f(p)$ with $p=y'$ | Differentiate and keep both factors | Detect a possible envelope |
 
-General: $y = cx + c^2$ (lines). Singular: $x = -2y'$, $y = -2(y')^2 + (y')^2 = -(y')^2$. Eliminate $y'$: $y = -\frac{x^2}{4}$ — a parabola that is tangent to every line $y=cx+c^2$.
+Before accepting an answer, substitute it back into the original equation. List each division, excluded axis and branch choice. A substitution can simplify a calculation and hide a valid solution in the same step.
 
-> **Up to here**: Homogeneous → $v=y/x$. Bernoulli → $v=y^{1-n}$. Exact → $\phi(x,y)=C$. Non-exact → find $\mu$. Orthogonal trajectories: flip slope to $-1/$slope. Riccati → known $y_1$ + $1/v$ substitution → linear. Clairaut → $y=cx+f(c)$ (general) + envelope (singular). Every substitution is a coordinate transformation (🔗 12C3).
-## Basic Drills
+## Basic drills
 
-**D1.** Solve $dy/dx = (y/x)^2 + y/x$. Homogeneous.
+**B1.** Solve $y'=3+y/x$ for $x>0$ with $y(1)=2$.
 
-**D2.** Solve $y' + y = y^3$. Bernoulli, $n=3$.
+<details>
+<summary>Hint</summary>
 
-**D3.** Test exactness: $(3x^2+y)dx + (x+\cos y)dy = 0$.
+Set $y=xu$.
 
-**D4.** Solve exact: $(2x+y^3)dx + (3xy^2+4)dy = 0$.
+</details>
 
-**D5.** Find orthogonal trajectories of $y = Cx$.
+[Worked solution](solutions/19C-solutions.md#b1)
 
-**D6.** Solve homogeneous: $dy/dx = \frac{2xy}{x^2-y^2}$.
+**B2.** For $y'+y=y^3$ on a positive branch, write the transformed linear equation. Is zero also a solution?
 
-**D7.** Solve Bernoulli: $y' - \frac{y}{x} = xy^2$.
+<details>
+<summary>Hint</summary>
 
-**D8.** Find integrating factor if $(y)dx + (-x)dy = 0$. Why is this not exact?
+Use $z=y^{-2}$.
 
-**D9.** Solve exact: $(\sin y + y\cos x)dx + (x\cos y + \sin x)dy = 0$.
+</details>
 
-**D10.** Classify: $y' = x+y$ — separable? linear? homogeneous? exact?
+[Worked solution](solutions/19C-solutions.md#b2)
 
-**D11.** Solve the Riccati $y' = y^2 + \frac{1}{x^2} - \frac{1}{x}$ given $y_1 = 1/x$. (🔗 12C3)
+**B3.** Check whether $(2x+y)\,dx+(x+4y)\,dy=0$ is exact. Find a potential.
 
-**D12.** Find the general solution of Clairaut $y = xy' - (y')^2$. Also find the singular solution.
+<details>
+<summary>Hint</summary>
 
-> Solutions: [Solutions](solutions/19C-solutions.md#basic-drill)
+The two cross derivatives are constant.
 
----
+</details>
 
-## Advanced Drills
+[Worked solution](solutions/19C-solutions.md#b3)
 
-**A1.** Solve $x\frac{dy}{dx} = y + \sqrt{x^2-y^2}$. Homogeneous, use $y=x\sin\theta$.
+**B4.** A contour has tangent slope $-3/4$. Find a perpendicular slope and verify with vectors.
 
-**A2.** $(y^2+2xy)dx - x^2dy = 0$. Find $\mu$ and solve.
+<details>
+<summary>Hint</summary>
 
-**A3.** Solve $y' = \frac{2y^2+xy}{x^2}$. Homogeneous.
+Choose a tangent with horizontal component 4.
 
-**A4.** $(e^x\sin y + 2x)dx + (e^x\cos y + 2y)dy = 0$. Exact — solve.
+</details>
 
-**A5.** Orthogonal trajectories of $x^2 + y^2 = C$ (circles). What are they?
+[Worked solution](solutions/19C-solutions.md#b4)
 
-**A6.** $(x^2+y^2+x)dx + xy\,dy = 0$. Find $\mu(x)$ and solve.
+## Intermediate drills
 
-**A7.** Prove that if $M_y = N_x$, the ODE is exact by showing $\phi$ exists via line integrals.
+**I1.** Solve $y'=y/x+(y/x)^2$ through $(1,1)$ on its maximal positive interval. Recover any constant-ratio solution lost by division.
 
-**A8.** $y' = y^2 - \frac{y}{x} - \frac{1}{x^2}$. Guess $y_1=1/x$ is a solution (Riccati). Find general solution.
+<details>
+<summary>Hint</summary>
 
-**A9.** Clairaut: $y = xy' + (y')^2$. Differentiate and solve for $y'$.
+$xu'=u^2$.
 
-**A10.** Find curves such that every tangent line passes through the origin. Set up ODE and solve.
+</details>
 
-**A11.** Solve the Riccati $y' = y^2 - \frac{2y}{x} - \frac{1}{x^2}$ by first guessing a solution of the form $y_1 = a/x$.
+[Worked solution](solutions/19C-solutions.md#i1)
 
-**A12.** Show that orthogonal trajectories of the family of parabolas $y = Cx^2$ are ellipses $x^2 + 2y^2 = K$. (🔗 12C3: which coordinate system makes this easier?)
+**I2.** Solve $y'+y=e^t y^2$, $y(0)=1$, and find the first positive singularity.
 
-> Solutions: [Solutions](solutions/19C-solutions.md#advanced-drill)
+<details>
+<summary>Hint</summary>
 
----
+The reciprocal obeys $z'-z=-e^t$.
 
-## How to Read These Symbols
+</details>
 
-| Symbol | Reads as | Meaning |
-|:---:|:---:|------|
-| $v = \frac{y}{x}$ | "v equals y over x" | substitution for homogeneous equations — y = xv |
-| $\frac{dy}{dx} = F(\frac{y}{x})$ | "d y d x equals F of y over x" | homogeneous ODE — depends only on ratio y/x |
-| $y' + P(x)y = Q(x)y^n$ | "y prime plus P y equals Q y to the n" | Bernoulli equation — nonlinear, reduces to linear via v = y^{1-n} |
-| $v = y^{1-n}$ | "v equals y to the one minus n" | Bernoulli substitution — transforms to linear ODE in v |
-| $M(x,y)dx + N(x,y)dy = 0$ | "M d x plus N d y equals zero" | standard form for exact ODE |
-| $\frac{\partial M}{\partial y}$ | "partial M partial y" / "M sub y" | partial derivative of M with respect to y |
-| $M_y = N_x$ | "M sub y equals N sub x" | exactness condition — partial derivatives match |
-| $\phi(x,y)$ | "phi of x y" / "potential function" | scalar function whose gradient gives the vector field ⟨M,N⟩ |
-| $\mu(x)$, $\mu(y)$ | "mu of x" / "integrating factor" | factor making a non-exact ODE exact |
-| orthogonal trajectories | "orthogonal trajectories" | curves intersecting a given family at right angles |
-| Riccati | "Riccati" / "ree-CAH-tee" | y' = P y² + Q y + R — nonlinear, needs one known solution |
-| $y = y_1 + 1/v$ | "y equals y one plus one over v" | Riccati substitution — linearizes via inversion |
-| Clairaut | "Clairaut" / "clair-OH" | y = x y' + f(y') — general solution = lines, singular = envelope |
+[Worked solution](solutions/19C-solutions.md#i2)
 
+**I3.** Find the contour through $(1,2)$ for $(3x^2+2y)\,dx+(2x+2y)\,dy=0$. Find its slope there.
 
----
+<details>
+<summary>Hint</summary>
 
-## Terminology
+Keep a function of $y$ after integrating in $x$.
 
-| What we call it | Math term | Notation |
-|:---:|:---:|:---:|
-| F depends only on y/x | homogeneous equation | $\frac{dy}{dx}=F(y/x)$ |
-| y^n term makes it nonlinear | Bernoulli equation | $y'+Py=Qy^n$ |
-| M dx + N dy is an exact differential | exact equation | $M_y = N_x$ |
-| function whose gradient gives (M,N) | potential / scalar function | $\phi(x,y)$ s.t. $\nabla\phi=\langle M,N\rangle$ |
-| multiply to make exact | integrating factor (exact) | $\mu(x)$ or $\mu(y)$ |
-| curves intersecting at right angles | orthogonal trajectories | slope → −1/slope |
-| substitution changes coordinates | coordinate transformation (🔗 12C3) | $v=y/x$, $v=y^{1-n}$, $y=y_1+1/v$ |
+</details>
+
+[Worked solution](solutions/19C-solutions.md#i3)
+
+**I4.** Find the orthogonal trajectories of $y=Cx^2$ on $x>0$.
+
+<details>
+<summary>Hint</summary>
+
+Eliminate $C$ to get $y'=2y/x$.
+
+</details>
+
+[Worked solution](solutions/19C-solutions.md#i4)
+
+## Advanced drills
+
+**A1.** For $3y\,dx+x\,dy=0$ on $x>0$, find an integrating factor depending on $x$ and the solution through $(2,1)$.
+
+<details>
+<summary>Hint</summary>
+
+Compute $(M_y-N_x)/N$.
+
+</details>
+
+[Worked solution](solutions/19C-solutions.md#a1)
+
+**A2.** For $y'=1+(y-t)^2$, verify $y_p=t$ and use it to solve $y(0)=1$. When does the solution fail?
+
+<details>
+<summary>Hint</summary>
+
+Substitute $y=t+1/u$.
+
+</details>
+
+[Worked solution](solutions/19C-solutions.md#a2)
+
+**A3.** Find the line family and envelope of $y=xp-2p^2$, $p=y'$. Which line touches it at $x=4$?
+
+<details>
+<summary>Hint</summary>
+
+Differentiate and factor before dividing.
+
+</details>
+
+[Worked solution](solutions/19C-solutions.md#a3)
+
+**A4.** Find two different differentiable solutions of $y=xp-p^2$ with $y(2)=1$ and $y'(2)=1$. Join them to obtain a third solution.
+
+<details>
+<summary>Hint</summary>
+
+Use the right panel of the geometry figure.
+
+</details>
+
+[Worked solution](solutions/19C-solutions.md#a4)
+
+## Vocabulary
+
+- **Invariant** · a quantity that stays constant along a solution.
+- **Exact equation** · a differential relation that can be written $dH=0$.
+- **Orthogonal trajectories** · a family meeting another family at right angles wherever both directions are defined.
+- **Envelope** · a curve tangent to successive members of a family.
+
+In [19D](19D-higher-order-numerical.md), position alone ceases to specify the current state. We will track velocity as well.
+
+[19A](19A-ode-modeling.md) · [19B](19B-first-order-solution.md) · **19C** · [19D](19D-higher-order-numerical.md) · [19E](19E-linear-systems-phase-portraits.md)

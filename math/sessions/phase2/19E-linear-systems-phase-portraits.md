@@ -1,387 +1,345 @@
-# Session 19E: Linear Systems and Phase Portraits — When Two Equations Talk
+# Session 19E — Reading a system in the phase plane
 
-**Phase 2 — Classical Techniques | 75 min**
+**Phase 2 · Differential equations · 105 min**
 
-*One differential equation models growth. Two coupled equations model interaction — predator and prey, position and velocity, current and voltage. The state of any physical system lives in a space of two or more dimensions. This session teaches you to solve $\dot{\vec{x}} = A\vec{x}$ using eigenvalues, draw phase portraits that reveal the system's soul, and linearize nonlinear systems near equilibrium — the gateway to classical mechanics, circuit theory, and reaction dynamics.*
+[19A](19A-ode-modeling.md) · [19B](19B-first-order-solution.md) · [19C](19C-advanced-first-order.md) · [19D](19D-higher-order-numerical.md) · **19E**
 
-**Prerequisites**: Session 19D (2nd-order homogeneous ODEs). Session 12A2 (matrix multiplication). Session 26B (eigenvalues — can be read concurrently).
+Two rooms exchange air through a fan. One starts with more of a tracer gas than the other. Will the concentrations approach zero, approach a common value or keep changing forever? A plot with both concentrations on its axes can answer this without a time axis.
 
----
+*Before you start* · Use matrix multiplication from [12A2](12A2-matrices-vectors.md) and the spring in [19D](19D-higher-order-numerical.md). We will derive the eigenvalue calculation as we need it. In the formulas below a dot denotes a time derivative.
 
-## Part A: From One Equation to Many — The State Vector
+## 1. A quantity that stays fixed and one that fades
 
----
+Use two equal, well-mixed rooms with balanced exchange and no outside losses. Each minute the exchanged volume is half the volume of either room. Let $x,y$ be concentrations in mg per cubic metre, initially 8 and 2.
 
-## Example 1: One Spring Becomes Two Numbers
+$$
+\dot x=\tfrac12(y-x),\qquad \dot y=\tfrac12(x-y).
+$$
 
-A mass on a spring: $m\ddot{x} + kx = 0$. You solved this in 19D as $x(t) = A\cos\omega t + B\sin\omega t$.
+At $(8,2)$ the rates are $(-3,3)$. After a short time $h$ the point moves approximately by $(-3h,3h)$. Its direction in the plane is up and left. A phase portrait draws these directions and the paths they produce.
 
-But there's another way. Define the **state vector**: $\vec{y} = \begin{pmatrix} x \\ \dot{x} \end{pmatrix}$ — position AND velocity at the same time.
+Add the equations. The sum $s=x+y$ has $\dot s=0$, so it remains 10. Subtract them. The difference $d=x-y$ has $\dot d=-d$, giving $d=6e^{-t}$. Now undo the change of variables.
 
-Then $\dot{\vec{y}} = \begin{pmatrix} \dot{x} \\ \ddot{x} \end{pmatrix} = \begin{pmatrix} \dot{x} \\ -\frac{k}{m}x \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -\frac{k}{m} & 0 \end{pmatrix}\begin{pmatrix} x \\ \dot{x} \end{pmatrix}$.
+$$
+x=\frac{s+d}{2}=5+3e^{-t},\qquad
+y=\frac{s-d}{2}=5-3e^{-t}.
+$$
 
-A **second-order** scalar ODE became a **first-order** system in 2D: $\dot{\vec{y}} = A\vec{y}$ with $A = \begin{pmatrix} 0 & 1 \\ -\omega^2 & 0 \end{pmatrix}$, $\omega^2 = k/m$.
+![Two readings converge to five while the state travels along the line of constant total towards the equilibrium diagonal]({{graph:19e-exchange}})
 
-**Why do this?** Because every classical mechanics problem, every circuit, every reaction network reduces to $\dot{\vec{x}} = A\vec{x}$ (or its nonlinear cousin). Master this form and you master all of them.
+*Connect the two panels.* At $t=\ln 3$ the readings are 6 and 4. On the right this is one point $(6,4)$, still on $x+y=10$. Time is encoded by progress along the path.
 
-![State space of a harmonic oscillator](graphs/0721/19E/harmonic-oscillator-state-space.png)
+Every point on $x=y$ is stationary. The starting total selects the destination $(5,5)$. A small change in the starting total selects a nearby destination, so no single point attracts an entire neighbourhood.
 
-*Graph 19E-1: The harmonic oscillator in state space $(x, \dot{x})$. Each point is a complete description of the system at one instant. The trajectory is an ellipse — position and velocity trade off, conserving energy $E = \frac{1}{2}kx^2 + \frac{1}{2}m\dot{x}^2$. The arrows show the direction of motion (clockwise).*
+The arithmetic mean works because the room volumes are equal. With unequal volumes the conserved amount is $V_1x+V_2y$. This is the weighting issue from [16C2](16C2-advanced-integral-interpretation.md).
 
----
+## 2. Find the right directions when addition is no longer obvious
 
-## Example 2: The General Recipe — From $n$-th Order to $n$ First-Order
+Write a linear system as $\dot X=AX$, where $X$ is a column of state variables. A solution that stays on one line has a particularly simple form. Substitute $X(t)=e^{\lambda t}v$ with a fixed nonzero vector $v$.
 
-Any $n$-th order linear ODE becomes $n$ first-order equations:
+$$
+\lambda e^{\lambda t}v=Ae^{\lambda t}v
+\quad\Longrightarrow\quad Av=\lambda v.
+$$
 
-$a_n y^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_1 y' + a_0 y = 0$.
+The direction $v$ is an eigenvector. Its eigenvalue $\lambda$ gives the exponential rate along that line. A nonzero solution of $(A-\lambda I)v=0$ requires a zero determinant.
 
-Define $x_1 = y$, $x_2 = y'$, $x_3 = y''$, ..., $x_n = y^{(n-1)}$.
+Consider two interacting deviations governed by
 
-Then $\dot{x}_1 = x_2$, $\dot{x}_2 = x_3$, ..., $\dot{x}_{n-1} = x_n$,
-$\dot{x}_n = -\frac{a_0}{a_n}x_1 - \frac{a_1}{a_n}x_2 - \cdots - \frac{a_{n-1}}{a_n}x_n$.
+$$
+A=\begin{pmatrix}-2&1\\2&-3\end{pmatrix},
+\qquad X(0)=\begin{pmatrix}3\\0\end{pmatrix}.
+$$
 
-In matrix form: $\dot{\vec{x}} = \begin{pmatrix} 0 & 1 & 0 & \cdots & 0 \\ 0 & 0 & 1 & \cdots & 0 \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & 0 & \cdots & 1 \\ -a_0/a_n & -a_1/a_n & -a_2/a_n & \cdots & -a_{n-1}/a_n \end{pmatrix}\vec{x}$.
+Compute $\det(A-\lambda I)=(-2-\lambda)(-3-\lambda)-2=(\lambda+1)(\lambda+4)$. The first row gives $v_2=(2+\lambda)v_1$. Choosing $v_1=1$ gives directions $(1,1)$ and $(1,-2)$.
 
-This is the **companion matrix**. Its eigenvalues are the roots of the characteristic equation $a_n r^n + \cdots + a_0 = 0$. The 19D method and the matrix method are the SAME mathematics viewed from different angles.
+Resolve the starting point using $a+b=3$ and $a-2b=0$. Thus $a=2$, $b=1$ and
 
----
+$$
+X(t)=2e^{-t}\begin{pmatrix}1\\1\end{pmatrix}
++e^{-4t}\begin{pmatrix}1\\-2\end{pmatrix}.
+$$
 
-## Example 3: Coupled Springs — Two Masses, Four State Variables
+Both parts shrink, but the second fades much faster. The path approaches the origin almost parallel to $(1,1)$. Check at time zero. The derivative of the formula gives $(-6,6)$, matching $AX(0)$.
 
-Two masses $m_1, m_2$ connected by three springs (constants $k_1, k_2, k_3$). Displacements $x_1, x_2$ from equilibrium.
+Apply the same test to Example 1. Its matrix sends $(1,1)$ to zero and $(1,-1)$ to $-(1,-1)$. The steady mean and the fading contrast were eigenmodes all along.
 
-$m_1\ddot{x}_1 = -k_1 x_1 + k_2(x_2 - x_1)$
-$m_2\ddot{x}_2 = -k_2(x_2 - x_1) - k_3 x_2$
+## 3. A spring becomes a point moving in a plane
 
-State vector: $\vec{y} = (x_1, x_2, \dot{x}_1, \dot{x}_2)^\mathsf{T}$. System: $\dot{\vec{y}} = A\vec{y}$ where $A$ is $4\times4$.
+The spring $x''+bx'+4x=0$ has state $X=(x,v)$, with $v=x'$. Its matrix is
 
-This is a **4-dimensional** phase space. Eigenvalues of $A$ give the normal mode frequencies. Eigenvectors describe the pattern of motion in each mode (masses moving together vs. opposite). This is Session 26B Example 8 cast in state-space language.
+$$
+\begin{pmatrix}\dot x\\\dot v\end{pmatrix}
+=\begin{pmatrix}0&1\\-4&-b\end{pmatrix}
+\begin{pmatrix}x\\v\end{pmatrix}.
+$$
 
----
+The determinant test gives $\lambda^2+b\lambda+4=0$, exactly the characteristic equation of 19D. This conversion works for any equation solved for its highest derivative. Use $x,x',\ldots,x^{(n-1)}$ as $n$ state variables and shift each derivative one place.
 
-## Part B: Solving $\dot{\vec{x}} = A\vec{x}$ — The Eigenvalue Method
+At the rightmost point $(1,0)$ the state velocity is $(0,-4)$, so the trajectory goes downward. At $(0,-2)$ the state velocity is $(-2,2b)$, so the point moves left and, for positive damping, also upward. That fixes clockwise orientation regardless of damping.
 
----
+![Clockwise closed energy curves become inward spirals when the damper removes energy]({{graph:19e-spring}})
 
-## Example 4: The Ansatz — Try $\vec{x}(t) = e^{\lambda t}\vec{v}$
+For $b=0$ the curves $v^2+4x^2=\text{constant}$ are ellipses. For $b=2$ the roots are $-1\pm i\sqrt3$. A turn reflects the imaginary part. The negative real part supplies the decay. The energy check $E'=-2v^2$ rules out a closed nonstationary orbit because each full trip would lose energy.
 
-Plug into $\dot{\vec{x}} = A\vec{x}$: $\lambda e^{\lambda t}\vec{v} = A e^{\lambda t}\vec{v}$ → $A\vec{v} = \lambda\vec{v}$.
+**Check the numerical method too.** Velocity-first Euler in 19D has update matrix $\begin{pmatrix}1-4h^2&h\\-4h&1\end{pmatrix}$. Its determinant is 1 and trace is $2-4h^2$. For $0<h<1$ the two eigenvalues are distinct complex conjugates with product 1. Both have magnitude 1, so repeated steps stay bounded. For a discrete update, inspect eigenvalue magnitudes. For a continuous equation, inspect real parts.
 
-**The growth rate $\lambda$ is an eigenvalue of $A$. The direction $\vec{v}$ is the corresponding eigenvector.** This is why Session 26B is so essential.
+## 4. Classify a linear portrait without solving the whole trajectory
 
-$A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$. Eigenvalues: $\lambda_1 = 3$, $\lambda_2 = -1$.
-Eigenvectors: $\vec{v}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$, $\vec{v}_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$.
+For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ write $T=a+d$ and $D=ad-bc$. Expanding the determinant gives
 
-General solution: $\vec{x}(t) = c_1 e^{3t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + c_2 e^{-t}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$.
+$$
+\lambda^2-T\lambda+D=0,
+\qquad \lambda=\frac{T\pm\sqrt{T^2-4D}}2.
+$$
 
-**Reading the solution**: Along $(1,1)$, everything grows exponentially (unstable direction). Along $(1,-1)$, everything decays (stable direction). A generic initial condition is a mix — it eventually aligns with the growing direction.
+The product $D$ tells whether two real roots have opposite signs. Their sum $T$ reveals the common sign when the product is positive. For complex conjugates the shared real part is $T/2$.
 
----
+| Condition | Motion near the origin for the linear system |
+|---|---|
+| $D<0$ | Saddle. One direction contracts and one expands. |
+| $D>0$, $T^2>4D$ | Node. Inward for $T<0$, outward for $T>0$. |
+| $D>0$, $T^2<4D$, $T\ne0$ | Spiral. Inward for $T<0$, outward for $T>0$. |
+| $D>0$, $T=0$ | Centre. Nonzero orbits close and do not converge. |
+| $D>0$, $T^2=4D$ | Repeated real root. Inspect the independent eigenvectors. |
+| $D=0$ | A zero eigenvalue. Inspect the equilibrium set and the other direction. |
 
-## Example 5: Complex Eigenvalues — Spirals and Centers
+![A stable node and a saddle have different futures for initial points close to an invariant axis]({{graph:19e-portraits}})
 
-$A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ (harmonic oscillator with $\omega=1$).
+*Compare the same initial state.* For $\dot x=-x$, $\dot y=-2y$ all starts approach zero. Reversing the second sign gives $y=y_0e^{2t}$. Even a tiny nonzero $y_0$ eventually dominates. Only points on the horizontal axis converge in the second panel.
 
-Eigenvalues: $\det(A-\lambda I) = \lambda^2 + 1 = 0$ → $\lambda = \pm i$.
+**Repeated roots need a second check.** Both $-I$ and $\begin{pmatrix}-1&1\\0&-1\end{pmatrix}$ have the repeated root $-1$. The first preserves every direction. For the second, $y=y_0e^{-t}$ and $(e^tx)'=y_0$, so $x=(x_0+y_0t)e^{-t}$. The extra $t$ matches the repeated-root spring in 19D.
 
-Eigenvectors: For $\lambda = i$: $\begin{pmatrix} -i & 1 \\ -1 & -i \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$ → $v_2 = iv_1$. So $\vec{v} = \begin{pmatrix} 1 \\ i \end{pmatrix}$.
+## 5. Two coupled masses, two frequencies
 
-General solution (real form): $\vec{x}(t) = c_1\begin{pmatrix} \cos t \\ -\sin t \end{pmatrix} + c_2\begin{pmatrix} \sin t \\ \cos t \end{pmatrix}$.
+Two unit masses between walls are joined by three identical unit springs, one at each outer end and one between them. Displacements from rest are $x_1,x_2$. The coupling stretches by $x_2-x_1$. The two force balances are
 
-Trajectories are **ellipses** — pure oscillation, no growth or decay. The eigenvalues being purely imaginary ($\pm i\omega$) means the system is a **center**.
+$$
+x_1''=-2x_1+x_2,\qquad x_2''=x_1-2x_2.
+$$
 
-![Center — pure oscillation in phase space](graphs/0721/19E/center-phase-portrait.png)
+A complete initial state needs four numbers, both displacements and both velocities. With $v_i=x_i'$ the first-order system has the form
 
-*Graph 19E-2: ⬢ 3D view of the harmonic oscillator's state space $(x, \dot{x}, t)$. The trajectory spirals up the time axis as a helix. ⬡ 2D projection onto the $(x, \dot{x})$ plane — a closed ellipse (center). ⬝ 1D time trace $x(t)$ — pure cosine. Three views of the same motion.*
+$$
+\frac{d}{dt}\begin{pmatrix}x_1\\x_2\\v_1\\v_2\end{pmatrix}
+=
+\begin{pmatrix}0&0&1&0\\0&0&0&1\\-2&1&0&0\\1&-2&0&0\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\\v_1\\v_2\end{pmatrix}.
+$$
 
-> **🔗 Bridge to 12A1 (Complex Numbers)**: In 12A1, you learned that multiplying by $i$ rotates by $90^\circ$, and $e^{i\theta}$ is a rotation matrix. Complex eigenvalues $\lambda = \alpha \pm i\beta$ in ODEs are the same idea: the real part $\alpha$ scales (growth/decay), the imaginary part $\beta$ rotates. The rotation matrix $\begin{pmatrix}\cos\beta t & -\sin\beta t \\ \sin\beta t & \cos\beta t\end{pmatrix}$ from 12C1 is exactly what $e^{i\beta t}$ does — and it's hiding inside the solution $e^{\alpha t}\cos(\beta t)$. Complex numbers, rotation matrices, and oscillatory ODE solutions are three languages for the same geometry.
->
-> **🔗 Bridge to 12C2 (Parametric Curves)**: The trajectory $\vec{x}(t) = e^{\alpha t}(c_1\cos\beta t + c_2\sin\beta t)$ in the phase plane is itself a **parametric curve** (12C2). As $t$ varies, the point $(x_1(t), x_2(t))$ traces a spiral — just like the parametric curves you drew in 12C2. The difference: in 12C2 you chose the curve; here the ODE chooses it for you.
+The same sum and difference used for the two rooms simplify the motion.
 
----
+$$
+s=x_1+x_2,\quad d=x_1-x_2,\qquad
+s''=-s,\quad d''=-3d.
+$$
 
-## Example 6: Damped Oscillator — Spiral Sink
+In the same-direction motion the middle spring keeps its length. In opposite-direction motion it stretches, raising the angular frequency from 1 to $\sqrt3$. These two independent patterns are called normal modes.
 
-$m\ddot{x} + c\dot{x} + kx = 0$, with $c^2 < 4mk$ (underdamped). State-space form:
+Release the first mass from 1 and the second from 0 with both velocities zero. Then $s(0)=d(0)=1$ and
 
-$\dot{\vec{y}} = \begin{pmatrix} 0 & 1 \\ -k/m & -c/m \end{pmatrix}\vec{y}$.
+$$
+x_1=\frac{\cos t+\cos(\sqrt3 t)}2,\qquad
+x_2=\frac{\cos t-\cos(\sqrt3 t)}2.
+$$
 
-For $m=1, c=1, k=2$: $A = \begin{pmatrix} 0 & 1 \\ -2 & -1 \end{pmatrix}$. Eigenvalues: $\lambda = -\frac{1}{2} \pm i\frac{\sqrt{7}}{2}$.
+The room model gave first derivatives of the two modes. Here the very same spatial patterns obey second-order equations. An exchange process equalizes concentrations. Inertia lets the masses pass through their resting positions.
 
-The real part $-\frac{1}{2}$ is the **decay rate**. The imaginary part $\frac{\sqrt{7}}{2}$ is the **oscillation frequency**.
+## 6. A pendulum has more than one equilibrium
 
-General solution: $\vec{x}(t) = e^{-t/2}\left[c_1\begin{pmatrix} \cos(\omega t) \\ \cdots \end{pmatrix} + c_2\begin{pmatrix} \sin(\omega t) \\ \cdots \end{pmatrix}\right]$, $\omega = \sqrt{7}/2$.
+A damped pendulum in scaled units obeys $\dot\theta=\omega$, $\dot\omega=-\sin\theta-\omega$. Set both rates to zero. The hanging position $(0,0)$ and upright position $(\pi,0)$ are equilibria, repeated every full turn.
 
-Trajectories spiral into the origin — a **stable spiral**. The real part of the eigenvalue determines stability: negative → stable, positive → unstable, zero → center.
+For a small displacement $u$ from $\theta_*$, approximate $\sin(\theta_*+u)$ by $\sin\theta_*+u\cos\theta_*$. The local state $(u,\omega)$ then has matrix
 
----
+$$
+J=\begin{pmatrix}0&1\\-\cos\theta_*&-1\end{pmatrix}.
+$$
 
-## Part C: The Phase Portrait Zoo — 2D Linear Systems
+At the bottom $T=-1,D=1$, giving an inward spiral. At the top $T=-1,D=-1$, giving a saddle. A single nonlinear law produces different local portraits.
 
----
+This matrix is the **Jacobian**. Each row lists the slopes of one rate with respect to the state variables. For a smooth system, if no eigenvalue has zero real part, the linearization determines the local stability type in the sense of attraction, repulsion or a saddle. It does not predict how far a large disturbance can travel.
 
-## Example 7: The Six Canonical Portraits
+### When a centre is inconclusive
 
-For $\dot{\vec{x}} = A\vec{x}$ with $A$ a $2\times2$ matrix, the eigenvalues completely determine the geometry:
+In a scaled predator–prey model $\dot x=x(1-y)$ and $\dot y=y(x-1)$, the positive equilibrium is $(1,1)$. Linearization gives $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. The eigenvalues are purely imaginary. Check a second quantity before concluding that the nonlinear paths close.
 
-| Eigenvalues | Name | Portrait | Physical Example |
-|:---|:---|:---|:---|
-| $\lambda_1 < 0 < \lambda_2$ (real, opposite signs) | **Saddle** | ⬡ trajectories approach along stable direction, flee along unstable | Inverted pendulum (upright equilibrium) |
-| $\lambda_1 < \lambda_2 < 0$ (real, both negative) | **Stable Node** | ⬡ all trajectories → origin, tangent to slow eigen-direction | Overdamped oscillator |
-| $0 < \lambda_1 < \lambda_2$ (real, both positive) | **Unstable Node** | ⬡ all trajectories → infinity | Population explosion with two growth rates |
-| $\lambda = \alpha \pm i\beta$ with $\alpha < 0$ | **Stable Spiral** | ⬡ swirl into origin | Underdamped oscillator |
-| $\lambda = \alpha \pm i\beta$ with $\alpha > 0$ | **Unstable Spiral** | ⬡ swirl outward | Self-excited oscillation (violin string) |
-| $\lambda = \pm i\beta$ (purely imaginary) | **Center** | ⬡ closed ellipses | Undamped harmonic oscillator |
+For $x,y>0$ let $H=x-\ln x+y-\ln y$. The chain rule gives
 
-**Trace-determinant plane**: For $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, $\tau = \text{tr}(A) = a+d$, $\Delta = \det(A) = ad-bc$.
+$$
+\dot H=(x-1)(1-y)+(y-1)(x-1)=0.
+$$
 
-Eigenvalues: $\lambda = \frac{\tau \pm \sqrt{\tau^2 - 4\Delta}}{2}$. The discriminant $\tau^2 - 4\Delta$ splits the plane:
+Each term $z-\ln z$ has a strict minimum at 1 and grows without bound at both positive-domain ends. Nearby nonminimum levels are closed curves surrounding $(1,1)$. The vector field is nonzero on each such curve, so trajectories go around them. The conserved quantity supplies the evidence that linearization alone could not provide.
 
-- $\Delta < 0$: **Saddle** (eigenvalues have opposite signs)
-- $\Delta > 0$, $\tau^2 > 4\Delta$: **Node** (real distinct)
-- $\Delta > 0$, $\tau^2 < 4\Delta$: **Spiral** (complex conjugate)
-- $\Delta > 0$, $\tau = 0$: **Center** (purely imaginary)
+## 7. Can the measurements distinguish two models?
 
-![Phase portrait zoo — all six types](graphs/0721/19E/phase-portrait-zoo.png)
+Return to the tracer experiment. A technician records the following rounded readings in mg per cubic metre.
 
-*Graph 19E-3: ⬢ 3D view — each portrait is a slice of the $(x_1, x_2, t)$ space. ⬡ 2D $(x_1, x_2)$ phase planes for all six types. ⬝ 1D time traces $x_1(t)$ beneath each — saddle (diverges), node (monotone), spiral (oscillatory decay). The eigenvalue pair dictates everything.*
+| Minute | Room 1 | Room 2 |
+|---|---|---|
+| 0 | 8.00 | 2.00 |
+| 1 | 6.10 | 3.90 |
+| 2 | 5.41 | 4.59 |
+| 3 | 4.65 | 4.35 |
 
-> **🔗 Bridge to 12C1 (Geometric Transformations)**: The matrix $A$ in $\dot{\vec{x}} = A\vec{x}$ is a **linear transformation** (12C1). Solving the system means finding the transformation $e^{At}$ that maps initial conditions to future states. Just as 12C1 decomposed transformations into rotation, scaling, and reflection, the eigenvalue decomposition $A = PDP^{-1}$ decomposes the dynamics into independent 1D behaviors along eigen-directions. Rotation in phase space = complex eigenvalues = the rotation matrices from 12C1.
->
-> **🔗 Bridge to 12C3 (Coordinate Systems)**: Diagonalizing $A$ by computing $P^{-1}AP = D$ is a **change of coordinates** (12C3). The columns of $P$ are the eigenvectors — they form a new basis aligned with the system's natural motions. In this new coordinate system $\vec{y} = P^{-1}\vec{x}$, the system decouples: $\dot{y}_1 = \lambda_1 y_1$, $\dot{y}_2 = \lambda_2 y_2$. Each coordinate evolves independently. This is exactly the insight of 12C3: **choose the right coordinates and the problem simplifies.**
+**Pause before calculating.** Did the fan simply change speed after minute 2? Choose a measurement that could rule out that explanation.
 
----
+The first two gaps shrink from 6 to 2.20 to 0.82. For an exchange coefficient $k$ in each room, $d'=-2kd$. The first interval gives $k=-\ln(2.20/6)/2\approx0.502$ per minute. This predicts a gap of about 0.81 at minute 2, close to the measured 0.82.
 
-## Example 8: Reading Stability from the Trace and Determinant
+At minute 3 the gap is 0.30, still close to the original prediction $6e^{-3}$. Yet the total is now 9.00. Any exchange-only model with equal fixed volumes preserves the sum, even if $k$ changes with time. Rounding each value to the nearest 0.01 cannot account for a loss of 1.00 in the sum.
 
-You don't always need to compute eigenvalues explicitly. For a $2\times2$ system:
+A real loss to the outside and a common downward shift in the instrument readings could both explain the discrepancy. Test the instruments against a reference sample before fitting a leak rate. The difference estimates exchange. The sum tests the assumption that the rooms form a closed system.
 
-- **Stable** (all trajectories → 0): $\tau < 0$ AND $\Delta > 0$
-- **Unstable** (trajectories → ∞): $\tau > 0$ OR $\Delta < 0$
-- **Center** (undamped oscillation): $\tau = 0$ AND $\Delta > 0$
+## What we just did
 
-$A = \begin{pmatrix} -1 & 2 \\ -2 & -1 \end{pmatrix}$: $\tau = -2$, $\Delta = 1+4 = 5$. $\tau < 0$, $\Delta > 0$ → stable. $\tau^2 - 4\Delta = 4-20 = -16 < 0$ → spiral. **Stable spiral.** Computation confirms: $\lambda = -1 \pm 2i$.
+Choose enough state variables to determine all next rates. Find the equilibria, then look for combinations that move independently. Check one arrow directly to orient a portrait. Distinguish a conserved direction from an attracting one, and a continuous rate from a discrete multiplier.
 
----
+The five chapters now form a complete investigation. A balance gives a rate law. A suitable variable exposes a solvable equation. A numerical method extends prediction to harder inputs. A phase portrait tests whether the predicted motion fits the structure of the model.
 
-## Part D: Nonlinear Systems — Linearize with the Jacobian
+## Basic drills
 
----
+**B1.** For $\dot x=y$, $\dot y=-9x-2y$, evaluate the state velocity at $(1,-1)$ and describe its direction.
 
-## Example 9: The Pendulum — Two Equilibria, Two Stories
+<details>
+<summary>Hint</summary>
 
-$\ddot{\theta} = -\frac{g}{L}\sin\theta$. Let $x_1 = \theta$, $x_2 = \dot{\theta}$.
+Substitute the two coordinates in order.
 
-$\dot{x}_1 = x_2$, $\dot{x}_2 = -\frac{g}{L}\sin x_1$.
+</details>
 
-This is a **nonlinear** system. It has two equilibria: $(0,0)$ (hanging down) and $(\pi,0)$ (inverted).
+[Worked solution](solutions/19E-solutions.md#b1)
 
-Near each equilibrium, approximate $\sin x_1$ by its tangent line.
+**B2.** Two equal rooms in Example 1 start at 12 and 4. Find their limiting concentrations and their initial rates.
 
-**At $(0,0)$**: $\sin x_1 \approx x_1$. System: $\dot{\vec{x}} \approx \begin{pmatrix} 0 & 1 \\ -g/L & 0 \end{pmatrix}\vec{x}$.
-$\tau = 0$, $\Delta = g/L > 0$ → **Center**. Small oscillations, period $2\pi\sqrt{L/g}$.
+<details>
+<summary>Hint</summary>
 
-**At $(\pi,0)$**: Let $y_1 = x_1 - \pi$. $\sin(y_1+\pi) = -\sin y_1 \approx -y_1$.
-System: $\dot{\vec{y}} \approx \begin{pmatrix} 0 & 1 \\ g/L & 0 \end{pmatrix}\vec{y}$.
-$\Delta = -g/L < 0$ → **Saddle**. Any tiny push sends it falling away.
+The sum is constant and the gap decays.
 
-![Pendulum phase portrait — center and saddle](graphs/0721/19E/pendulum-phase-portrait.png)
+</details>
 
-*Graph 19E-4: ⬢ 3D energy surface of the pendulum $E = \frac{1}{2}\dot{\theta}^2 - \frac{g}{L}\cos\theta$. ⬡ 2D phase portrait: centers at $(2n\pi, 0)$ (stable hanging), saddles at $((2n+1)\pi, 0)$ (unstable inverted). The separatrix (red curve) divides oscillatory from whirling motion. ⬝ 1D potential $U(\theta) = -\cos\theta$ with equilibrium points marked.*
+[Worked solution](solutions/19E-solutions.md#b2)
 
----
+**B3.** Classify the origin for $\dot x=-3x$, $\dot y=2y$. Which starts approach it?
 
-## Example 10: The General Linearization Recipe
+<details>
+<summary>Hint</summary>
 
-For a nonlinear system $\dot{\vec{x}} = \vec{F}(\vec{x})$ with equilibrium $\vec{x}^*$ (where $\vec{F}(\vec{x}^*) = \vec{0}$):
+Write the two scalar solutions.
 
-1. Compute the **Jacobian matrix** $J$ of $\vec{F}$ at $\vec{x}^*$ (Session 26A)
-2. The linearized system near $\vec{x}^*$ is $\dot{\vec{y}} = J\vec{y}$ where $\vec{y} = \vec{x} - \vec{x}^*$
-3. Eigenvalues of $J$ determine local stability (Session 26B)
+</details>
 
-**The Hartman-Grobman theorem** guarantees: as long as no eigenvalue has zero real part, the nonlinear phase portrait near equilibrium is **topologically equivalent** to the linearized portrait. A saddle stays a saddle. A spiral stays a spiral.
+[Worked solution](solutions/19E-solutions.md#b3)
 
----
+**B4.** Convert $x'''+2x''-x'+3x=0$ to a first-order system. How many initial readings are needed?
 
-## Example 11: Chemistry — Reaction Network Stability
+<details>
+<summary>Hint</summary>
 
-The Brusselator (a model chemical oscillator):
+Use consecutive derivatives as coordinates.
 
-$\dot{x} = a - (b+1)x + x^2y$
-$\dot{y} = bx - x^2y$
+</details>
 
-Equilibrium: $x^* = a$, $y^* = b/a$.
+[Worked solution](solutions/19E-solutions.md#b4)
 
-Jacobian at equilibrium: $J = \begin{pmatrix} b-1 & a^2 \\ -b & -a^2 \end{pmatrix}$.
+## Intermediate drills
 
-$\tau = b-1-a^2$, $\Delta = a^2$.
+**I1.** For $A=\begin{pmatrix}-3&1\\1&-3\end{pmatrix}$ solve $\dot X=AX$ from $(2,0)$.
 
-For $a=1, b=3$: $\tau = 1$, $\Delta = 1$. $\tau > 0$ → unstable. $\tau^2 - 4\Delta = 1-4 < 0$ → spiral. **Unstable spiral** — concentrations oscillate with growing amplitude, settling into a limit cycle (chemical oscillation!).
+<details>
+<summary>Hint</summary>
 
-**This is how chemists predict oscillating reactions.** The Jacobian eigenvalues $\lambda = \frac{1}{2} \pm i\frac{\sqrt{3}}{2}$ tell you: the steady state is unstable, expect oscillations (Belousov-Zhabotinsky reaction, Briggs-Rauscher).
+Test $(1,1)$ and $(1,-1)$.
 
----
+</details>
 
-## Part E: Physics Bridge — Coupled Oscillators as Eigenvalue Problems
+[Worked solution](solutions/19E-solutions.md#i1)
 
----
+**I2.** For $A=\begin{pmatrix}1&-3\\3&1\end{pmatrix}$ classify the origin, determine rotation and give the trajectory from $(1,0)$.
 
-## Example 12: Two Coupled Pendulums — Complete Analysis
+<details>
+<summary>Hint</summary>
 
-Two identical pendulums (mass $m$, length $L$) coupled by a weak spring (constant $\kappa$). Small-angle approximation:
+Separate uniform growth from the rotation matrix.
 
-$\ddot{\theta}_1 = -\frac{g}{L}\theta_1 + \frac{\kappa}{m}(\theta_2 - \theta_1)$
-$\ddot{\theta}_2 = -\frac{g}{L}\theta_2 + \frac{\kappa}{m}(\theta_1 - \theta_2)$
+</details>
 
-Define $\omega_0^2 = g/L$, $\varepsilon = \kappa/m$. In matrix form for $\ddot{\vec{\theta}} = -K\vec{\theta}$:
+[Worked solution](solutions/19E-solutions.md#i2)
 
-$K = \begin{pmatrix} \omega_0^2 + \varepsilon & -\varepsilon \\ -\varepsilon & \omega_0^2 + \varepsilon \end{pmatrix}$.
+**I3.** Solve $\dot x=-2x+y$, $\dot y=-2y$ from $(0,3)$. When does $x$ attain its maximum for $t\ge0$?
 
-State-space: $\dot{\vec{y}} = \begin{pmatrix} 0 & I \\ -K & 0 \end{pmatrix}\vec{y}$, but we can find normal modes directly from $K$.
+<details>
+<summary>Hint</summary>
 
-**Eigenvalues of $K$**: $\lambda_1 = \omega_0^2$ (eigenvector $(1,1)$ — in-phase, pendulum together, spring unstretched). $\lambda_2 = \omega_0^2 + 2\varepsilon$ (eigenvector $(1,-1)$ — out-of-phase, spring stretches, higher frequency).
+Solve for $y$ before multiplying the first equation by $e^{2t}$.
 
-**Normal mode frequencies**: $\omega_1 = \sqrt{\lambda_1} = \omega_0$, $\omega_2 = \sqrt{\lambda_2} = \sqrt{\omega_0^2 + 2\kappa/m}$.
+</details>
 
-**General motion**: $\vec{\theta}(t) = (A_1\cos\omega_1 t + B_1\sin\omega_1 t)\begin{pmatrix}1\\1\end{pmatrix} + (A_2\cos\omega_2 t + B_2\sin\omega_2 t)\begin{pmatrix}1\\-1\end{pmatrix}$.
+[Worked solution](solutions/19E-solutions.md#i3)
 
-The coupled system decoupled into two **independent** oscillators in the eigen-directions. This is the universal pattern: coupled → find eigenvalues → decoupled normal modes.
+**I4.** For the coupled masses in Example 5 start from $(x_1,x_2)=(2,-2)$ at rest. Find both positions and the period.
 
-> **Up to here**: $\dot{\vec{x}} = A\vec{x}$ is the universal form for linear systems. Solution: $\vec{x}(t) = \sum c_i e^{\lambda_i t}\vec{v}_i$. Phase portraits classify all 2D behavior by eigenvalues (saddle, node, spiral, center). Nonlinear systems linearize via the Jacobian near equilibria. Physics: coupled oscillators → eigenvalue problem → normal modes. Chemistry: reaction Jacobian → stability → oscillations.
+<details>
+<summary>Hint</summary>
 
----
+The sum starts at zero with zero derivative.
 
-## Common Mistakes
+</details>
 
-### Mistake 1: Confusing the state vector with the physical variable
+[Worked solution](solutions/19E-solutions.md#i4)
 
-**Wrong**: Treating $(x_1, x_2)$ as two independent physical quantities when one is actually the derivative of the other. **Right**: The state vector $(x, \dot{x})$ packages position AND velocity. The phase portrait is a parametric plot — read the direction of motion from $\dot{x}_1$ (the second component).
+## Advanced drills
 
-### Mistake 2: Forgetting that complex eigenvalues come in conjugate pairs
+**A1.** Two well-mixed rooms have volumes 100 and 200 cubic metres and exchange 10 cubic metres per minute in each direction. Initial concentrations are 9 and 0 mg per cubic metre. Find the common limit and time scale of the gap.
 
-**Wrong**: Writing a solution with only one complex exponential. **Right**: Real solutions require both $e^{(\alpha+i\beta)t}$ and $e^{(\alpha-i\beta)t}$. Combine them into $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$.
+<details>
+<summary>Hint</summary>
 
-### Mistake 3: Linearizing at the wrong point
+Track total tracer mass and subtract the two concentration equations.
 
-**Wrong**: Computing the Jacobian at the initial condition instead of at the equilibrium. **Right**: Linearization is valid ONLY near an equilibrium point where $\vec{F}(\vec{x}^*) = \vec{0}$. The Jacobian must be evaluated at $\vec{x}^*$.
+</details>
 
-### Mistake 4: Assuming a center in the linearization means a center in the nonlinear system
+[Worked solution](solutions/19E-solutions.md#a1)
 
-Linear centers are **structurally unstable**. A small nonlinearity can turn a center into a stable or unstable spiral. The pendulum's downward equilibrium is genuinely a nonlinear center (energy conserved). But the Lotka-Volterra predator-prey center can be destroyed by small modifications.
+**A2.** Classify the origin as $a$ varies in $\dot x=y$, $\dot y=-4x-ay$. Include the transitions.
 
----
+<details>
+<summary>Hint</summary>
 
-## What We Just Did
+The determinant stays 4. Track the trace and discriminant.
 
-```
-(1) State-space representation: n-th order ODE → n first-order ODEs.
-    ẋ = Ax where x is the state vector (position + velocity, concentrations, etc.).
+</details>
 
-(2) Solution via eigenvalues: x(t) = Σ cᵢ e^{λᵢt} vᵢ.
-    Real λ → exponential growth/decay along eigen-direction.
-    Complex λ = α±iβ → e^{αt}(oscillation at frequency β).
+[Worked solution](solutions/19E-solutions.md#a2)
 
-(3) Phase portraits: 6 types determined by eigenvalues (saddle/node/spiral/center, stable/unstable).
-    τ-Δ plane: τ=tr(A), Δ=det(A) classify without computing eigenvalues.
+**A3.** Consider $\dot x=-y-x(x^2+y^2)$ and $\dot y=x-y(x^2+y^2)$. Why does the linear prediction miss the long-run motion?
 
-(4) Nonlinear linearization: ẋ=F(x), equilibrium x*, Jacobian J at x*.
-    Near x*: ẏ ≈ Jy. Eigenvalues of J → local stability/oscillation.
+<details>
+<summary>Hint</summary>
 
-(5) Physics: Coupled oscillators → eigenvalue problem of K → normal modes.
-    Chemistry: Reaction Jacobian → stable/unstable/oscillatory steady states.
-```
-## Basic Drill (10)
+Differentiate $R=x^2+y^2$.
 
-**D1.** Convert $y'' + 3y' + 2y = 0$ to state-space form. Write $A$.
-**D2.** $\dot{\vec{x}} = \begin{pmatrix} -1 & 0 \\ 0 & -2 \end{pmatrix}\vec{x}$. Write the general solution. (Diagonal — read eigenvalues directly.)
-**D3.** $\dot{\vec{x}} = \begin{pmatrix} 0 & 1 \\ -4 & 0 \end{pmatrix}\vec{x}$. Find eigenvalues. Center, spiral, or node?
-**D4.** Compute $\tau$ and $\Delta$ for $A = \begin{pmatrix} 1 & 2 \\ -3 & 1 \end{pmatrix}$. Classify without solving for eigenvalues.
-**D5.** $\dot{\vec{x}} = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}\vec{x}$. Find eigenvalues and eigenvectors. Write the general solution.
-**D6.** For $\dot{x}_1 = x_2$, $\dot{x}_2 = -x_1 - x_2$, compute $\tau$ and $\Delta$. What type of portrait?
-**D7.** Linearize $\dot{x} = x(1-x)$, $\dot{y} = -y + x$ around the equilibrium $(1,1)$. Find the Jacobian.
-**D8.** The eigenvalues of a Jacobian at equilibrium are $\{-0.5+2i, -0.5-2i\}$. Stable or unstable? Spiral or node?
-**D9.** A $2\times2$ matrix has $\tau = 0$, $\Delta = -4$. What type of portrait?
-**D10.** Convert the coupled system $\dot{u} = 2u - v$, $\dot{v} = u + 2v$ into matrix form. Find eigenvalues.
+</details>
 
----
+[Worked solution](solutions/19E-solutions.md#a3)
 
-## Advanced Drill (10)
+**A4.** A reversible reaction converts species A to B at rate $2a$ and B to A at rate $b$, with concentrations initially $(a,b)=(6,0)$. Derive the system and solve using a conserved quantity. What would separate measurements of only $a+b$ reveal about the rates?
 
-**A1.** Find all equilibria of $\ddot{x} + \dot{x} - x + x^3 = 0$. Write as a first-order system, linearize around each equilibrium, and classify.
-**A2.** For the nonlinear system $\dot{x} = x - xy$, $\dot{y} = -y + xy$, find all three equilibria. Compute the Jacobian at each and classify. One equilibrium gives a center in the linearization — what does this imply about the actual nonlinear behavior?
-**A3.** Prove that if $\vec{v}$ is an eigenvector of $A$ with eigenvalue $\lambda$, then $\vec{x}(t) = e^{\lambda t}\vec{v}$ is a solution of $\dot{\vec{x}} = A\vec{x}$.
-**A4.** The ODE $\ddot{x} + a\dot{x} + bx = 0$ becomes $\dot{\vec{y}} = \begin{pmatrix} 0 & 1 \\ -b & -a \end{pmatrix}\vec{y}$ in state space. Map the $(a,b)$ parameter plane to the 6 phase portrait types. Where is the boundary between node and spiral? Between stable and unstable?
-**A5.** Show that the trace-determinant criterion $\tau < 0$, $\Delta > 0$ is equivalent to "both eigenvalues have negative real part" (Routh-Hurwitz for $n=2$).
-**A6.** The system $\dot{x} = \mu x - y - x(x^2+y^2)$, $\dot{y} = x + \mu y - y(x^2+y^2)$ undergoes a Hopf bifurcation at $\mu = 0$. (a) Convert to polar: let $x = r\cos\theta, y = r\sin\theta$ and find $\dot{r}, \dot{\theta}$. (b) What happens to the radius for $\mu < 0$, $\mu = 0$, $\mu > 0$?
-**A7.** Compute the matrix exponential $e^{At}$ for $A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ using the series definition. Show it equals $\begin{pmatrix} \cos t & \sin t \\ -\sin t & \cos t \end{pmatrix}$ — a rotation matrix.
-**A8.** For $\ddot{x} = x - x^3$, find all equilibria in state space. Linearize around each. Classify. Sketch the phase portrait showing the homoclinic orbits (curves that start and end at the saddle).
-**A9.** For the system $\dot{\vec{x}} = A\vec{x}$, show that $V(\vec{x}) = \vec{x}^\mathsf{T}P\vec{x}$ is a Lyapunov function if $A^\mathsf{T}P + PA = -Q$ with $Q$ positive definite. For $A = \begin{pmatrix} -1 & 2 \\ -1 & -1 \end{pmatrix}$, solve $A^\mathsf{T}P + PA = -I$ for $P$. Is $P$ positive definite? What does this prove about stability?
-**A10.** A $3\times3$ linear system $\dot{\vec{x}} = A\vec{x}$ has eigenvalues $\{-1, -2, -3\}$. Describe the long-term behavior. Now suppose the eigenvalues are $\{-1, 2i, -2i\}$. Describe the long-term behavior in this case. Which directions persist forever?
+<details>
+<summary>Hint</summary>
 
-> Solutions: [Solutions](solutions/19E-solutions.md)
+Each conversion removes exactly what it adds to the other species.
 
----
+</details>
 
-## Today's Procedure
+[Worked solution](solutions/19E-solutions.md#a4)
 
-```
-Step 1: Identify the state variables. n-th order → n first-order. Physical: position+velocity.
-        Write ẋ = Ax (linear) or ẋ = F(x) (nonlinear).
+## Vocabulary
 
-Step 2: For linear system: find eigenvalues λ of A. det(A−λI)=0.
-        For each λ, find eigenvector v: (A−λI)v=0.
-        General solution: x(t) = Σcᵢe^{λᵢt}vᵢ.
-        Complex λ=α±iβ → real form: e^{αt}(C₁cos(βt)+C₂sin(βt)).
+- **Phase plane** · a plot whose two coordinates describe one state at an instant.
+- **Eigenmode** · an independent pattern of evolution associated with an eigenvalue and its direction.
+- **Asymptotic stability** · sufficiently nearby starts remain close and converge to the equilibrium.
+- **Linearization** · the first-order approximation to a vector field near a chosen state.
+- **Jacobian** · the matrix of first partial derivatives of the rate functions.
 
-Step 3: Classify portrait. Compute τ=tr(A), Δ=det(A).
-        Δ<0→saddle. Δ>0,τ²>4Δ→node. Δ>0,τ²<4Δ→spiral. τ=0,Δ>0→center.
-        τ<0→stable, τ>0→unstable.
-
-Step 4: For nonlinear: find equilibria (F(x*)=0). Compute Jacobian J at x*.
-        Near x*: ẏ≈Jy. Eigenvalues of J → local stability.
-        Physics: K matrix → eigenvalues → normal mode ω².
-        Chemistry: reaction Jacobian → stability → oscillations (Hopf bifurcation).
-```
-
----
-
-## How to Read These Symbols
-
-| Symbol | Reads as | Meaning |
-|:---:|:---:|------|
-| $\dot{\vec{x}}$ | "x dot" | time derivative of state vector — dx/dt |
-| $\dot{\vec{x}} = A\vec{x}$ | "x dot equals A x" | linear dynamical system in state-space form |
-| $A$ | "A" / "system matrix" | coefficient matrix — n×n for n-dimensional system |
-| $\lambda$ | "lambda" / "eigenvalue" | growth/decay rate + oscillation frequency — λ = α ± iβ |
-| $\vec{v}$ | "v" / "eigenvector" | direction of pure exponential motion — A v = λ v |
-| $\det(A-\lambda I)$ | "determinant of A minus lambda I" | characteristic polynomial — roots are eigenvalues |
-| $\tau = \operatorname{tr}(A)$ | "tau equals trace of A" | sum of diagonal = sum of eigenvalues: τ = λ₁ + λ₂ |
-| $\Delta = \det(A)$ | "Delta equals determinant of A" | product of eigenvalues: Δ = λ₁·λ₂ |
-| $J$ | "J" / "Jacobian matrix" | J_{ij} = ∂F_i/∂x_j — linearization of nonlinear system at equilibrium |
-| $\vec{F}(\vec{x})$ | "F of x" / "vector field" | right-hand side of nonlinear system ẋ = F(x) |
-| $\vec{x}^*$ | "x star" / "equilibrium point" | F(x*) = 0 — system at rest |
-| saddle / node / spiral / center | "saddle" / "node" / "spiral" / "center" | six canonical 2D phase portraits determined by eigenvalues |
-| Hartman-Grobman | "Hartman-Grobman theorem" | near equilibrium, nonlinear phase portrait ≈ linearized portrait |
-| $e^{At}$ | "e to the A t" / "matrix exponential" | solution operator — maps initial state to state at time t |
-| $P^{-1}AP = D$ | "P inverse A P equals D" | diagonalization = coordinate change (🔗 12C3) to eigenbasis |
-| rotation in phase plane | complex eigenvalues (🔗 12A1, 12C1) | $\lambda = \alpha \pm i\beta$ → spiral or center |
-
-
----
-
-## Terminology
-
-| What we call it | Math term | Notation |
-|:---:|:---:|:---:|
-| vector of positions and velocities | state vector | $\vec{x} = (x_1, \ldots, x_n)^\mathsf{T}$ |
-| first-order matrix ODE | linear dynamical system | $\dot{\vec{x}} = A\vec{x}$ |
-| growth/decay + oscillation rate | eigenvalue | $\lambda = \alpha \pm i\beta$ (🔗 12A1: complex = rotation + scaling) |
-| direction of pure exponential motion | eigenvector | $\vec{v}$ |
-| 2D plot of $(x_1, x_2)$ trajectories | phase portrait | (physics/math) |
-| sum of diagonal = sum of eigenvalues | trace | $\tau = \text{tr}(A)$ |
-| product of eigenvalues | determinant | $\Delta = \det(A)$ |
-| Jacobian at equilibrium | linearization matrix | $J = \partial\vec{F}/\partial\vec{x}|_{\vec{x}^*}$ |
-| parameter value where stability changes | bifurcation point | (physics/chemistry) |
-| independent vibrational patterns | normal modes | (physics/chemistry) |
-| coordinate change to eigenbasis | diagonalization (🔗 12C3) | $A = PDP^{-1}$ |
+[19A](19A-ode-modeling.md) · [19B](19B-first-order-solution.md) · [19C](19C-advanced-first-order.md) · [19D](19D-higher-order-numerical.md) · **19E**

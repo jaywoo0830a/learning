@@ -1,105 +1,81 @@
-# Solutions — 19A: ODE Modeling
+# Solutions — 19A — Building a rate model
 
-> Back to [19A](../19A-ode-modeling.md)
+[Return to the chapter](../19A-ode-modeling.md)
 
-## Basic Drills
+## Basic drills
 
-### D1. (9.1 #6) $y'+y=2\sin x$, $y=\sin x-\cos x$?
+### B1
 
-$y'=\cos x+\sin x$. $y'+y=\cos x+\sin x+\sin x-\cos x=2\sin x$. ✓
+> A store receives 8 W and loses 0.25 W per joule stored. Write its equation, find its balance level and predict its rate at 20 J.
 
-### D2. (9.1 #7) $y'+2y=2e^x$, $y=\frac{2}{3}e^x+e^{-2x}$?
+The balance is $S'=8-0.25S$. Setting it to zero gives 32 J. At 20 J the loss is 5 W, leaving a gain of 3 J/s.
 
-$y'=\frac{2}{3}e^x-2e^{-2x}$. $y'+2y=\frac{2}{3}e^x-2e^{-2x}+\frac{4}{3}e^x+2e^{-2x}=2e^x$. ✓
+### B2
 
-### D3. (9.1 #9) $xy'-y=0$, $y=\sqrt{x}$?
+> A cup at 65 °C in a 25 °C room initially cools at 4 °C/min. Predict the rate at 35 °C under the same gap law.
 
-$y'=\frac{1}{2\sqrt{x}}$. $xy'-y=\frac{x}{2\sqrt{x}}-\sqrt{x}=\frac{\sqrt{x}}{2}-\sqrt{x}$. Note: the ref exercise may use $2xy'-y=0$ instead. Verify by substitution.
+The coefficient is $4/40=0.1$ per minute. The gap at 35 °C is 10 °C, so $T'=-1$ °C/min.
 
-### D4. (9.1 #18a) $x^2y'+xy=1$, $y=(\ln x+C)/x$?
+### B3
 
-$y'=\frac{1-\ln x-C}{x^2}$. $x^2y'+xy=1-\ln x-C+\ln x+C=1$. ✓
+> A 50 L tank receives 2 L/min at 3 g/L. It drains at the same rate. Write the salt balance and find its equilibrium mass.
 
-### D5. (9.1 #19b) $y'=-y^2$, $y=1/(x+C)$?
+If $M$ is in grams, $M'=6-2M/50$. At balance $M=150$ g, giving the same concentration as the inlet.
 
-$y'=-\frac{1}{(x+C)^2}=-y^2$. ✓
+### B4
 
-### D6. (9.2 #9) $y'=\frac{1}{2}y$ direction field.
+> For $y'=4-y$, test $y=4+3e^{-t}$ against the equation and the condition $y(0)=1$.
 
-Slope $=y/2$. On $y=0$: horizontal. Above: rising. Below: falling. Solutions: $Ce^{x/2}$.
+Both $y'$ and $4-y$ equal $-3e^{-t}$, so the equation holds. The curve starts at 7. The required curve is $4-3e^{-t}$.
 
-### D7. (9.2 #10) $y'=x-y+1$ direction field.
+## Intermediate drills
 
-Nullcline $y=x+1$ (slope=0). Above: negative. Below: positive. Solutions approach $y=x+1$.
+### I1
 
-### D8. (9.1 #19a) $y'=-y^2$?
+> A circuit has $4I'+2I=10$ and $I(0)=0$ in SI units. Give its target, time scale and current after one time scale.
 
-$y'=-y^2\leq 0$ always. Every solution is non-increasing.
+$I'=(5-I)/2$. The target is 5 A and the time scale is 2 s. At 2 s the current is $5(1-e^{-1})\approx3.16$ A.
 
-### D9. (9.1 #19d) $y'=-y^2$, $y(0)=0.5$?
+### I2
 
-$y=1/(x+C)$. $0.5=1/C$ → $C=2$. $y=1/(x+2)$.
+> A population grows by 25% every two days. Find a constant continuous growth coefficient matching the observations, then its doubling time.
 
-### D10. (9.2 #11) $y'=y-2x$, through $(1,0)$?
+$r=\ln(1.25)/2$ per day. Doubling needs $\ln 2/r=2\ln 2/\ln(1.25)\approx6.21$ days.
 
-At $(1,0)$: slope $=-2$. Nullcline $y=2x$.
+### I3
 
-### D11. (9.2 #19a) Euler, $h=0.2$, $y'=y$, $y(0)=1$?
+> For $P'=0.3P(1-P/60)$, find the maximum growth rate and the signs on both sides of 60 for positive $P$.
 
-$y_1=1.2$, $y_2=1.44$. Exact $e^{0.4}\approx1.4918$.
+The rate is $4.5-0.005(P-30)^2$, largest at 30 with value 4.5 per time unit. It is positive below 60 and negative above 60, so 60 attracts positive states.
 
-### D12. (9.2 #21) Euler, $h=0.5$, $y'=y-2x$, $y(1)=0$?
+### I4
 
-$y_1=-1$, $y_2=-3$, $y_3=-7$, $y_4=-15$.
+> At $t=1$, a slope field has $y'=t-y$. Compare the slopes at heights 0, 1 and 2. Is $y=t$ a solution?
 
----
+The slopes are $1,0,-1$. On $y=t$ the field prescribes zero, while the line has slope 1. The line marks where solutions flatten.
 
-## Advanced Drills
+## Advanced drills
 
-### A1. (9.1 #13) $tdy/dt=y+t^2\sin t$, $y(\pi)=0$, $y=-t\cos t-t$?
+### A1
 
-$y'=-\cos t+t\sin t-1$. $ty'=-t\cos t+t^2\sin t-t=y+t^2\sin t$. ✓ $y(\pi)=0$. ✓
+> A device follows $S'=P-kS$. The rate is 5 J/s at 2 J and 1 J/s at 10 J. Recover $P,k$ and predict the balance level.
 
-### A2. (9.1 #14) $y'-2y=1-2x$, $y(0)=5$, $y=5e^{2x}+x$?
+$P-2k=5$ and $P-10k=1$ imply $8k=4$. Thus $k=0.5$ per second, $P=6$ W and the balance level is $P/k=12$ J.
 
-$y'=10e^{2x}+1$. $y'-2y=1-2x$. ✓ $y(0)=5$. ✓
+### A2
 
-### A3. (9.1 #15) $2y''+y'-y=0$, $y=e^{rx}$?
+> Replace the harvest in Example 4 by 9.6 tonnes per week. Find both balances and classify them. What happens at a harvest of 10.1?
 
-$2r^2+r-1=0$ → $r=1/2$ or $r=-1$. Family $y=ae^{x/2}+be^{-x}$ works by linearity.
+$0.4-0.004(P-50)^2=0$ gives 40 and 60. The signs are negative, positive, negative, so 40 repels and 60 attracts. At 10.1 even the maximum net rate is negative. The stock declines until removal must stop.
 
-### A4. (9.1 #26) Coffee 95°C, room 20°C.
+### A3
 
-(a) Fastest at $t=0$. Rate decreases as $T\to 20$. (b) $dT/dt=-k(T-20)$, $T(0)=95$.
+> A vessel obeys $h'=-2\sqrt h$ with $h(0)=9$. Verify a formula up to emptying and extend it physically.
 
-### A5. (9.1 #27) Learning curve $dP/dt=k(M-P)$.
+$h=(3-t)^2$ satisfies $h'=-2(3-t)=-2\sqrt h$ for $0\le t\le3$. Set $h=0$ for $t\ge3$. Both one-sided slopes at 3 are zero, so the joined curve is differentiable.
 
-(a) Fastest at start. (b) Diminishing returns. (c) Rises to $M$.
+### A4
 
-### A6. (9.2 #25) $y'+3x^2y=6x^2$, $y(0)=3$.
+> A well-mixed 100 L tank initially contains fresh water. Inflow is 5 L/min at 2 g/L and outflow is 3 L/min. A student uses Example 2 unchanged. Correct the model and identify a physical stopping time if the tank holds 140 L.
 
-(b) $y=2+e^{-x^3}$: $y'+3x^2y=6x^2$. ✓ $y(0)=3$. ✓ Exact $y(1)=2+e^{-1}\approx2.368$.
-
-### A7. (9.2 #27) RC circuit $R=5$, $C=0.05$, $E=60$.
-
-$Q'+4Q=12$. Equilibrium $Q=3$ C. Limiting charge = 3 C.
-
-### A8. (9.2 #28) Coffee 95°C, room 20°C, cools 1°C/min at 70°C.
-
-(a) $-1=-50k$ → $k=0.02$. (b) Euler with $T'=-0.02(T-20)$, $h=2$.
-
-### A9. (9.1 #28) Von Bertalanffy $dL/dt=k(L_\infty-L)$.
-
-(a) $dL/dt=k(L_\infty-L)$. (b) Approaches $L_\infty$ like Newton cooling.
-
-### A10. (9.2 #17) $y'=y^3-4y$.
-
-Equilibria: $0,\pm2$. Limit exists for $c\in[-2,2]$.
-
-### A11. (9.2 #19c) Euler errors for $y'=y$, $y(0)=1$.
-
-Error roughly halves when $h$ halves (first-order method).
-
-### A12. (9.1 #19c) Solution not in $y=1/(x+C)$?
-
-$y\equiv 0$. Lost solution from dividing by $y^2$.
+Volume is $100+2t$ L. The salt balance is $M'=10-3M/(100+2t)$ with $M(0)=0$. Capacity is reached at 20 min. Further evolution depends on the overflow or shutdown rule.

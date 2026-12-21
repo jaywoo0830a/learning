@@ -1,351 +1,285 @@
-# Session 19B: First-Order Solution Methods
+# Session 19B — Solving first-order equations
 
-**Phase 2 — Classical Techniques | 65 min**
+**Phase 2 · Differential equations · 90 min**
 
-*Prerequisites: 19A (ODE modeling), 16A/B (integration techniques)*
+[19A](19A-ode-modeling.md) · **19B** · [19C](19C-advanced-first-order.md) · [19D](19D-higher-order-numerical.md) · [19E](19E-linear-systems-phase-portraits.md)
 
-> 💡 **Stuck?** Every problem has a collapsible **Hint** below it — click it only when you need a nudge.
+A rate meter reports $S'=6-S$ and the store starts empty. How many seconds until it holds 5 J? A slope field gives a rough answer. We want a formula, a deadline and a check on when the formula applies.
 
-> **Source.** Every example and drill below is drawn from Stewart, *Calculus*, Chapter 9 (Sections 9.3–9.5). Each item cites its section and exercise number.
+*Before you start* · Bring the balance laws from [19A](19A-ode-modeling.md), the product rule and the integration techniques from [16B](16B-advanced-integration.md).
 
----
+## 1. Separate a shrinking gap
 
-## Part A: Separable Equations
+Set $G=6-S$. Then $G'=-S'=-G$ and $G(0)=6$. The constant solution $G=0$ would describe a store that starts at equilibrium. Record it before dividing by $G$.
 
----
+On an interval where $G\ne0$, the chain rule gives $(\ln|G|)'=G'/G=-1$. Integrate from 0 to $t$. Using the starting value inside the ratio keeps the logarithm dimensionless.
 
-## Example 1: The Separation Method (§9.3)
+$$
+\ln\left|\frac{G(t)}{6}\right|=-t
+\quad\Longrightarrow\quad G(t)=6e^{-t},
+\qquad S(t)=6-6e^{-t}.
+$$
 
-If $\frac{dy}{dx} = g(x)h(y)$: separate → $\int \frac{dy}{h(y)} = \int g(x)\,dx$.
+The positive starting gap selects the positive sign. For 5 J the remaining gap is 1 J, so $t=\ln 6\approx1.792$ s. For 6 J the gap would have to vanish. The exponential never does so at finite time.
 
-**Always isolate $dy/dx$ first, then separate.**
+**Try the same steps with a different starting level.** At 9 J the initial gap is $-3$ J. It stays negative and $S=6+3e^{-t}$ approaches 6 from above. Losing that sign would put the whole trajectory on the wrong side of equilibrium.
 
-**§9.3 Ex 1**: $\frac{dy}{dx} = \frac{x^2}{y^2}$. Separate: $\int y^2\,dy = \int x^2\,dx$. $\frac{y^3}{3} = \frac{x^3}{3} + C$. $y^3 = x^3 + C'$.
+## 2. A fraction that turns limited growth into exponential growth
 
-With $y(0) = 2$: $8 = 0 + C'$ → $C' = 8$. $y = \sqrt[3]{x^3 + 8}$.
+For the service in 19A, $P'=0.4P(1-P/100)$ with $P(0)=10$. First set aside $P=0$ and $P=100$. We are inside $0<P<100$, so the factors are positive. Rearrange using partial fractions.
 
-**§9.3 Ex 5**: $\frac{dy}{dx} = xy$. Separate: $\int \frac{dy}{y} = \int x\,dx$. $\ln|y| = \frac{x^2}{2} + C$. $y = Ae^{x^2/2}$.
+$$
+\frac{100P'}{P(100-P)}
+=\frac{P'}{P}+\frac{P'}{100-P}
+=0.4.
+$$
 
-**§9.3 Ex 3**: $\frac{dy}{dx} = \frac{6x^2}{2y + \cos y}$. Separate: $\int (2y + \cos y)\,dy = \int 6x^2\,dx$. $y^2 + \sin y = 2x^3 + C$.
+The plus sign in the middle is easy to miss. The derivative of $-\ln(100-P)$ is positive when $P$ is increasing. Integrating yields
 
-This gives an **implicit solution** — we can't solve for $y$ explicitly, but the relation defines $y$ as a function of $x$.
+$$
+\ln\frac{P}{100-P}=0.4t+\ln\frac{10}{90}.
+$$
 
----
+Thus the ratio of users to nonusers grows exponentially even though the count levels off. Solving for $P$ gives
 
-## Example 2: Separable with Initial Value (§9.3 Ex 7, Ex 9)
+$$
+\frac{P}{100-P}=\frac{e^{0.4t}}9,
+\qquad P(t)=\frac{100}{1+9e^{-0.4t}}.
+$$
 
-**§9.3 Ex 7**: $\frac{dy}{dx} = \frac{x}{y}$, $y(0) = -3$. Separate: $y\,dy = x\,dx$. $\frac{y^2}{2} = \frac{x^2}{2} + C$.
+![The population reaches 50 when the log ratio crosses zero]({{graph:19b-odds}})
 
-$y(0)=-3$: $\frac{9}{2} = 0 + C$ → $C = \frac{9}{2}$. $y^2 = x^2 + 9$. Since $y(0) = -3 < 0$, take the negative root: $y = -\sqrt{x^2 + 9}$.
+*Find the halfway time on each panel.* At $P=50$ the ratio is 1 and its logarithm is zero. Both panels give $t=\ln(9)/0.4\approx5.49$ weeks. This is also the time of fastest growth, as predicted from the rate graph in 19A.
 
-**§9.3 Ex 9**: $\frac{dy}{dx} = \frac{2x}{1+2y}$, $y(2) = 0$. Separate: $\int(1+2y)\,dy = \int 2x\,dx$. $y + y^2 = x^2 + C$.
+**A data test.** With a proposed ceiling of 100, plot $\ln(P/(100-P))$ against time. A persistent bend in that plot calls the constant coefficient or the proposed ceiling into question. Values exactly at either endpoint need separate treatment.
 
-$y(2)=0$: $0 + 0 = 4 + C$ → $C = -4$. $y + y^2 = x^2 - 4$.
+## 3. What if the source changes with time?
 
-**Domain restriction**: the solution exists only where $1+2y \neq 0$, i.e., $y \neq -1/2$. The initial condition $y(2)=0$ is safe.
+The input to a different store rises as $P(t)=2t$ W, with $t$ in seconds. The loss coefficient is 1 per second and $S(0)=0$. Its equation is $S'+S=2t$. The term $2t-S$ cannot be split into a product of a time factor and a state factor.
 
-![Separable solution families]({{graph:19b-1-separable-family}})
+Try multiplying the equation by a function $\mu(t)$. We want the left side $\mu S'+\mu S$ to equal the product derivative $\mu S'+\mu'S$. That happens if $\mu'=\mu$. Choose $\mu=e^t$.
 
-*Graph 19B-1: Implicit solution families from separation. Left — $y' = x/y$ gives $y^2 = x^2 + C$ (hyperbolas); the initial condition $y(0)=-3$ picks $C=9$ and the **negative branch** $y=-\sqrt{x^2+9}$. Right — $\frac{dy}{dx}=\frac{x^2}{y^2}$ gives $y^3=x^3+C$; $y(0)=2$ picks $C=8$.*
+$$
+(e^tS)'=2te^t,\qquad
+e^tS(t)-S(0)=\int_0^t 2se^s\,ds=2(t-1)e^t+2.
+$$
 
----
+One integration by parts gives the last expression. Divide by $e^t$ to get $S=2t-2+2e^{-t}$. Its derivative is $2-2e^{-t}$. Adding $S$ recovers $2t$, and $S(0)=0$.
 
-## Example 3: Mixing Problems with Separable ODE (§9.3 Ex 13–16)
+![The rising balance level and the actual store, followed by the gap that approaches two joules]({{graph:19b-ramp}})
 
-**§9.3 Ex 13**: A tank contains 200 L of fluid with 30 g of salt. Brine with 1 g/L enters at 4 L/min; the solution leaves at 4 L/min. Find $A(t)$.
+*Read the gap.* Freezing the input at the current value would give a balance level $2t$ J. The actual energy trails it by $2(1-e^{-t})$ J. The gap approaches 2 J while the store keeps growing. There is no constant equilibrium for the full time-dependent equation.
 
-Rate in = $1 \times 4 = 4$ g/min. Rate out = $\frac{A}{200} \times 4 = \frac{A}{50}$.
+### Recover the weighting rule in 16C2
 
-$$\frac{dA}{dt} = 4 - \frac{A}{50} = \frac{200 - A}{50}.$$
+For $S'+kS=P(t)$ and constant $k>0$, the same product argument gives
 
-Separable: $\int \frac{dA}{200-A} = \int \frac{dt}{50}$. $-\ln|200-A| = \frac{t}{50} + C$.
+$$
+S(t)=S(0)e^{-kt}+\int_0^t e^{-k(t-s)}P(s)\,ds.
+$$
 
-$A(0)=30$: $-\ln 170 = C$. $200 - A = 170e^{-t/50}$. $A(t) = 200 - 170e^{-t/50}$.
+The first term is what survives from the initial store. The integral adds the surviving part of every later deposit. Setting $P=6$, $k=1$ and $S(0)=0$ reproduces Example 1. With the source switched off, the first term alone remains if we reset the clock at shutdown.
 
-As $t \to \infty$: $A \to 200$ g (the concentration approaches 1 g/L).
+## 4. One tank, two possible unknowns
 
-**§9.3 Ex 16** — variable volume: A tank initially has 100 L. Brine (1 g/L) enters at 3 L/min; mixture leaves at 2 L/min. Volume grows: $V(t) = 100 + t$.
+A 100 L tank starts with fresh water. Brine enters at 5 L/min with 2 g/L of salt. The well-mixed outflow is 3 L/min. The tank holds 140 L. At what concentration does it reach the rim?
 
-Rate out = $\frac{A}{100+t} \times 2$. The ODE: $\frac{dA}{dt} = 3 - \frac{2A}{100+t}$.
+The volume is $V=100+2t$, valid through minute 20. For mass $M$ in grams the balance from 19A is
 
-This is a **linear** ODE (not separable) — solved with the integrating factor in Part B.
+$$
+M'+\frac{3}{100+2t}M=10,\qquad M(0)=0.
+$$
 
----
+The integrating factor is $\exp(\int_0^t 3/(100+2s)\,ds)=(V/100)^{3/2}$. Multiplication would turn the left side into a product derivative. There is also a shorter route.
 
-## Part B: Linear First-Order — The Integrating Factor
+Let $c=M/V$ be the concentration. Differentiating $M=cV$ accounts for the growing volume.
 
----
+$$
+Vc'+2c=10-3c,\qquad
+\frac{c'}{2-c}=\frac5{100+2t}.
+$$
 
-## Example 4: Standard Form and the Factor (§9.5)
+Integrating from the fresh start gives $-\ln((2-c)/2)=(5/2)\ln(V/100)$. Therefore
 
-**Standard form**: $y' + P(x)y = Q(x)$. **Integrating factor**: $\mu(x) = e^{\int P(x)\,dx}$.
+$$
+c(t)=2\left[1-\left(\frac{100}{100+2t}\right)^{5/2}\right],
+\qquad M(t)=V(t)c(t).
+$$
 
-Multiply ODE by $\mu$: $\frac{d}{dx}(\mu y) = \mu Q$. Integrate: $y = \frac{1}{\mu}\int \mu Q\,dx + \frac{C}{\mu}$.
+At the rim, $c(20)\approx1.138$ g/L and $M(20)\approx159.3$ g. The inlet supplied 200 g. About 40.7 g left through the outlet.
 
-**Why it works** (§9.5): $\mu' = \mu P$, so $(\mu y)' = \mu y' + \mu' y = \mu(y'+Py) = \mu Q$. The left side becomes an exact derivative.
+**Check the exponent.** The mass equation contains the outflow rate 3. The concentration equation contains the inflow rate 5. The missing 2 is the volume change. Choosing a different unknown changes which cancellation is visible.
 
-**Method — Solve a linear first-order ODE in 5 steps:**
+## 5. Where must a formula stop?
 
-(1) **Standard form**: rewrite as $y' + P(x)y = Q(x)$.
-(2) **Integrating factor**: $\mu = e^{\int P\,dx}$.
-(3) **Multiply** both sides by $\mu$.
-(4) **Recognize** the left side as $(\mu y)'$.
-(5) **Integrate** and solve for $y$.
+An idealized positive feedback obeys $y'=y^2$, $y(0)=2$. The equilibrium $y=0$ does not fit. Along the nonzero solution, $(1/y)'=-1$, so
 
----
+$$
+\frac1y=\frac12-t,\qquad y(t)=\frac2{1-2t}.
+$$
 
-## Example 5: Integrating Factor in Action (§9.5 Ex 1, Ex 3, Ex 5)
+![A positive solution diverges at one half while its reciprocal reaches zero]({{graph:19b-horizon}})
 
-**§9.5 Ex 1**: $y' + 2xy = x$. $P(x)=2x$, $\mu = e^{\int 2x\,dx} = e^{x^2}$.
+The formula has a negative branch for $t>1/2$. That branch also satisfies the equation, but no continuous solution through the starting point can cross the vertical asymptote. The largest mathematical interval containing zero is $(-\infty,1/2)$. A forward prediction uses $0\le t<1/2$.
 
-$e^{x^2}y' + 2xe^{x^2}y = xe^{x^2}$. Left side = $(e^{x^2}y)'$.
+Compare the tank. Its formula remains finite after 20 minutes, yet the apparatus has reached capacity. Always check both the mathematical interval and the operating conditions.
 
-$e^{x^2}y = \int xe^{x^2}dx = \frac{1}{2}e^{x^2} + C$. $y = \frac{1}{2} + Ce^{-x^2}$.
+## What we just did
 
-**§9.5 Ex 3**: $xy' + y = x^2$. Divide by $x$: $y' + \frac{1}{x}y = x$. $P = 1/x$, $\mu = e^{\ln x} = x$.
+| After isolating the derivative | First move | Protect against |
+|---|---|---|
+| $y'=a(t)b(y)$ | Find roots of $b$ before integrating $y'/b(y)$ | Lost equilibria and signs |
+| $y'+p(t)y=q(t)$ | Multiply by $\mu=e^{\int p(t)\,dt}$ | Omitting the final division by $\mu$ |
+| A changing denominator is a physical volume | Try the amount and the concentration | Forgetting the derivative of volume |
+| A formula has poles or a device has limits | Select the interval containing the initial time | Jumping to another branch |
 
-$(xy)' = x^2$. $xy = \frac{x^3}{3} + C$. $y = \frac{x^2}{3} + \frac{C}{x}$.
+The two method families overlap. For $y'=a-by$ with constant coefficients, either separation or a product derivative works. For a general linear equation on an interval of continuous coefficients, choosing $\mu(t)=\exp(\int_{t_0}^t p(s)\,ds)$ makes $\mu(t_0)=1$. The initial condition enters directly when integrating $(\mu y)'=\mu q$.
 
-**§9.5 Ex 5**: $y' + 3y = e^{-x}$. $P=3$, $\mu = e^{3x}$. $(e^{3x}y)' = e^{2x}$.
+## Basic drills
 
-$e^{3x}y = \frac{1}{2}e^{2x} + C$. $y = \frac{1}{2}e^{-x} + Ce^{-3x}$.
+**B1.** Solve $y'=-3y$ with $y(0)=5$. When is half the initial amount left?
 
-As $x\to\infty$: $y \to 0$ (both terms decay). The particular solution $y_p = \frac{1}{2}e^{-x}$ is the "steady" behavior; $Ce^{-3x}$ is the transient.
+<details>
+<summary>Hint</summary>
 
-![Integrating factor — transient vs steady]({{graph:19b-2-integrating-factor}})
+Work with $y(t)/5$.
 
-*Graph 19B-2: Solutions of $y' + 3y = e^{-x}$: $y = \frac{1}{2}e^{-x} + Ce^{-3x}$ for $C = 2, 0.8, -0.4$. No matter what $C$ is, the transient $Ce^{-3x}$ dies out fast and every curve collapses onto the steady part $\frac{1}{2}e^{-x}$ (dashed red).*
+</details>
 
----
+[Worked solution](solutions/19B-solutions.md#b1)
 
-## Example 6: The Logistic Equation — Full Derivation (§9.3, §9.4)
+**B2.** For $y'=y(4-y)$, which solutions would division by $y(4-y)$ remove? Classify each using nearby signs.
 
-$\frac{dP}{dt} = kP(1-P/L)$. This is separable!
+<details>
+<summary>Hint</summary>
 
-$$\int \frac{dP}{P(1-P/L)} = \int k\,dt.$$
+Test a negative value, a value between the roots and one above both.
 
-**Partial fractions** (§9.3, 🔗 16B): $\frac{1}{P(1-P/L)} = \frac{1}{P} + \frac{1/L}{1-P/L}$.
+</details>
 
-$$\int\left(\frac{1}{P} + \frac{1/L}{1-P/L}\right)dP = \ln|P| - \ln|1-P/L| = kt + C.$$
+[Worked solution](solutions/19B-solutions.md#b2)
 
-$$\ln\left|\frac{P}{1-P/L}\right| = kt + C \quad\Longrightarrow\quad \frac{P}{1-P/L} = Ae^{kt}.$$
+**B3.** Find an integrating factor for $ty'+2y=t^2$ on $t>0$. Show the resulting product derivative.
 
-Solve for $P$: $P = \frac{L}{1+Be^{-kt}}$ where $B = \frac{L-P_0}{P_0}$.
+<details>
+<summary>Hint</summary>
 
-**Verify**: $P(0) = \frac{L}{1+B} = \frac{L}{1+(L-P_0)/P_0} = \frac{L}{L/P_0} = P_0$. ✓
+Divide by $t$ first.
 
-**Inflection**: $P = L/2$ (fastest growth). **Carrying capacity**: $P \to L$ as $t \to \infty$.
+</details>
 
----
+[Worked solution](solutions/19B-solutions.md#b3)
 
-## Part C: Equilibrium, Stability, and Interval of Validity
+**B4.** A store has $S'=6-S$ with $S(0)=9$. When does it first reach 7 J?
 
----
+<details>
+<summary>Hint</summary>
 
-## Example 7: Equilibrium Solutions and Stability (§9.4)
+Track the excess above 6 J.
 
-For $\frac{dy}{dt} = f(y)$, equilibrium where $f(y)=0$.
+</details>
 
-$y' = y(1-y)$: equilibria at $y=0,1$. $y=0$ unstable (small positive pushes away). $y=1$ stable (nearby solutions converge to 1).
+[Worked solution](solutions/19B-solutions.md#b4)
 
-**General method**: at each equilibrium $y^*$, check the sign of $f'(y^*)$:
-- $f'(y^*) < 0$: stable (restoring force).
-- $f'(y^*) > 0$: unstable (amplifying force).
+## Intermediate drills
 
-For $f(y) = y(1-y)$: $f'(y) = 1-2y$. $f'(0) = 1 > 0$ → unstable. $f'(1) = -1 < 0$ → stable.
+**I1.** Solve $y'=2t(1+y^2)$ with $y(0)=1$ and give the largest open interval through zero.
 
----
+<details>
+<summary>Hint</summary>
 
-## Example 8: Interval of Validity — Where Does the Solution Work? (§9.3)
+Integrate to an angle and locate the nearest poles on both sides.
 
-When you solve an ODE, the solution may only be valid on a **specific interval**. The general solution formula might suggest a wider domain, but the actual solution with initial conditions might blow up at finite $x$.
+</details>
 
-$y' = y^2$, $y(0)=1$. Separate: $\int y^{-2}dy = \int dx$ → $-\frac{1}{y} = x + C$. With $y(0)=1$: $C = -1$.
+[Worked solution](solutions/19B-solutions.md#i1)
 
-$-\frac{1}{y} = x - 1$ → $y = \frac{1}{1-x}$.
+**I2.** Solve $y'+2y=4t$ with $y(0)=3$. Check the initial slope.
 
-**This solution is only valid for $x < 1$.** At $x=1$, $y\to\infty$ (vertical asymptote). The solution doesn't "stop" at $x=1$ — it blows up.
+<details>
+<summary>Hint</summary>
 
-**General rule**: the **interval of validity** is the largest interval containing $x_0$ where the solution exists and is differentiable. It stops at the nearest singularity of the ODE or the solution.
+A linear particular solution can also help check the integrating factor calculation.
 
-![Interval of validity — finite-time blow-up]({{graph:19b-4-interval-validity}})
+</details>
 
-*Graph 19B-4: The solution $y = 1/(1-x)$ of $y'=y^2$, $y(0)=1$ (shaded region). It blows up at $x=1$, so the interval of validity is $(-\infty, 1)$ — even though the formula also defines a (separate) branch for $x > 1$.*
+[Worked solution](solutions/19B-solutions.md#i2)
 
----
+**I3.** A service has ceiling 200 and starts with 40 users. After 3 weeks it has 100. Assuming logistic growth, find the coefficient and the count at week 6.
 
-## Example 9: Mixing with Variable Volume (§9.3 Ex 16, §9.5)
+<details>
+<summary>Hint</summary>
 
-From Example 3: $V(t) = 100 + t$, $\frac{dA}{dt} = 3 - \frac{2A}{100+t}$. Rewrite:
+Compare the ratios of users to nonusers every three weeks.
 
-$$A' + \frac{2}{100+t}A = 3.$$
+</details>
 
-$P(t) = \frac{2}{100+t}$, $\mu = e^{\int\frac{2}{100+t}dt} = e^{2\ln(100+t)} = (100+t)^2$.
+[Worked solution](solutions/19B-solutions.md#i3)
 
-$((100+t)^2 A)' = 3(100+t)^2$. Integrate: $(100+t)^2 A = (100+t)^3 + C$.
+**I4.** A store starts empty and satisfies $S'+S=4$ until second 2. Then the source goes off. Find $S(3)$ and say which of $S,S'$ jumps at shutdown.
 
-$A(t) = (100+t) + \frac{C}{(100+t)^2}$. $A(0)=30$: $30 = 100 + C/10000$ → $C = -700000$.
+<details>
+<summary>Hint</summary>
 
-$A(t) = (100+t) - \frac{700000}{(100+t)^2}$.
+Use the level at shutdown as the next initial value.
 
-As $t\to\infty$: $A \approx 100+t$ (the amount grows because the tank is filling up), but the **concentration** $A/V = A/(100+t) \to 1$ g/L (approaches the inflow concentration).
+</details>
 
-![Mixing — fixed vs variable volume]({{graph:19b-3-mixing}})
+[Worked solution](solutions/19B-solutions.md#i4)
 
-*Graph 19B-3: Mixing problems. Left — fixed volume (§9.3 Ex 13): $A(t) = 200 - 170e^{-t/50}$ approaches the steady state $200$ g. Right — variable volume (§9.3 Ex 16): the amount $A(t)$ tracks the growing volume $V(t) = 100+t$, while the concentration $A/V \to 1$ g/L.*
+## Advanced drills
 
----
+**A1.** A 60 L tank contains 30 g of salt. Fresh water enters at 2 L/min and mixed liquid leaves at 4 L/min. Find mass and concentration before emptying.
 
-## What We Just Did
+<details>
+<summary>Hint</summary>
 
-```
-(1) Separable: dy/dx = g(x)h(y) → ∫dy/h(y) = ∫g(x)dx. Always check for lost solutions.
+The same volume change appears in both the coefficient and the stopping time.
 
-(2) Linear first-order: y'+P(x)y=Q(x). Integrating factor μ=e^{∫Pdx}.
-    Multiply by μ → (μy)' = μQ → integrate → solve for y.
+</details>
 
-(3) Logistic dP/dt = kP(1−P/L) is separable: partial fractions → P = L/(1+Be^{−kt}).
+[Worked solution](solutions/19B-solutions.md#a1)
 
-(4) Equilibrium: f(y)=0. Stability: f'(y*)<0 → stable, f'(y*)>0 → unstable.
+**A2.** Solve $ty'+2y=t^2$ with $y(1)=1$. Which initial value at 1 would instead give a solution smooth through 0?
 
-(5) Interval of validity: solution exists until it hits a singularity (blow-up).
+<details>
+<summary>Hint</summary>
 
-(6) Variable-volume mixing: if V(t) changes, rate out = (A/V)×flow → linear ODE.
-```
+Inspect the coefficient of the inverse power.
 
----
+</details>
 
-## Common Mistakes
+[Worked solution](solutions/19B-solutions.md#a2)
 
-### Mistake 1: Forgetting the lost solution in separation
+**A3.** For $y'=y^2$ with $y(0)=-2$, compare the forward behaviour and maximal interval with Example 5.
 
-When separating $\frac{dy}{dx} = g(x)h(y)$, dividing by $h(y)$ loses any constant solution where $h(y)=0$. Always check: is $y = c$ (constant) a solution? For $y' = y(1-y)$, $y=0$ and $y=1$ are constant solutions lost by dividing.
+<details>
+<summary>Hint</summary>
 
-### Mistake 2: Integrating factor — not in standard form first
+Use $(1/y)'=-1$ and keep the initial sign.
 
-$xy' + y = x^2$ is NOT in standard form. Divide by $x$ first: $y' + \frac{1}{x}y = x$. Then $P = 1/x$.
+</details>
 
-### Mistake 3: Absolute values in logarithms
+[Worked solution](solutions/19B-solutions.md#a3)
 
-$\int \frac{dy}{y} = \ln|y| + C$, not $\ln y + C$. The absolute value matters when $y$ can be negative. But when solving $y' = ky$ with $y(0) > 0$, you know $y > 0$ always, so $|y| = y$.
+**A4.** Two empty stores have $S'+S=P(t)$ and the same total input of 6 J over two seconds. A receives 6 W only in the first second. B receives 6 W only in the last. Compare the final energies and explain the ratio.
 
-### Mistake 4: Logistic — wrong $B$ or wrong inflection
+<details>
+<summary>Hint</summary>
 
-$B = \frac{L-P_0}{P_0}$, not $\frac{P_0}{L-P_0}$. The inflection is at $P = L/2$, not at $P = L$.
+Shift the same one-second charging experiment by one second.
 
----
+</details>
 
-## Basic Drills
+[Worked solution](solutions/19B-solutions.md#a4)
 
-> All problems from Stewart, *Calculus*, Ch.9. (section 9.x #n).
+## Vocabulary
 
-**D1.** (9.3 #1) Solve $\frac{dy}{dx} = 3x^2y^2$.
+- **Separable equation** · the time and state factors can be placed on opposite sides before integration.
+- **Integrating factor** · a multiplier that exposes a product derivative or a total differential.
+- **Logistic growth** · growth proportional to both the current population and the unfilled fraction.
+- **Maximal interval** · the largest connected time interval through the initial point on which that solution exists.
 
-**D2.** (9.3 #5) Solve $xyy' = x^2 + 1$.
+[19C](19C-advanced-first-order.md) develops the idea behind switching from mass to concentration. A suitable variable can reveal a much simpler equation.
 
-**D3.** (9.3 #8) Solve $\frac{dy}{dx} = 2x(y^2+1)$.
-
-**D4.** (9.3 #13) Solve $y' = xe^y$, $y(0) = 0$.
-
-**D5.** (9.3 #17) Solve $\frac{du}{dt} = \frac{2t + \sec^2 t}{2u}$, $u(0) = -5$.
-
-**D6.** (9.3 #20) Solve $\frac{dy}{dx} = \frac{x\sin x}{y}$, $y(0) = -1$.
-
-**D7.** (9.5 #5) Solve $y' + y = 1$.
-
-**D8.** (9.5 #7) Solve $y' = x - y$.
-
-**D9.** (9.5 #9) Solve $xy' + y = \sqrt{x}$.
-
-**D10.** (9.5 #12) Solve $y' - 3x^2y = x^2$.
-
-**D11.** (9.4 #1) $\frac{dP}{dt} = 0.04P(1-P/1200)$, $P(0)=60$. Find carrying capacity, $k$, and $P(t)$.
-
-**D12.** (9.4 #6) $\frac{dP}{dt} = 0.4P - 0.001P^2$, $P(0)=50$. Find carrying capacity and $P'(0)$.
-
-> Solutions: [Solutions](solutions/19B-solutions.md#basic-drill)
-
----
-
-## Advanced Drills
-
-**A1.** (9.3 #23) Solve $y' = x + y$ by substitution $u = x + y$.
-
-**A2.** (9.3 #24) Solve $xy' = y + xe^{y/x}$ by substitution $v = y/x$.
-
-**A3.** (9.3 #25) (a) Solve $y' = 2x\sqrt{1-y^2}$. (b) Solve IVP $y(0)=0$. (c) Does $y(0)=2$ have a solution?
-
-**A4.** (9.5 #17) Solve $xy' + y = 3x^2$, $y(1) = 4$.
-
-**A5.** (9.5 #23) Solve $xy' = y + x^2\sin x$, $y(\pi) = 0$.
-
-**A6.** (9.5 #24) Solve $(x^2+1)\frac{dy}{dx} + 3x(y-1) = 0$, $y(0) = 2$.
-
-**A7.** (9.5 #28) Solve $xy' + y = -xy^2$ (Bernoulli, $n=2$).
-
-**A8.** (9.4 #5) Pacific halibut: $\frac{dy}{dt} = ky(1-y/M)$, $M=8\times10^7$, $k=0.71$. (a) Biomass after 1 year if $y(0)=2\times10^7$. (b) Time to reach $4\times10^7$.
-
-**A9.** (9.4 #7) Logistic: initial 1000, carrying 10000, grows to 2500 after 1 year. Population after 4 years?
-
-**A10.** (9.5 #31) RL circuit: $E=40$ V, $L=2$ H, $R=10\,\Omega$, $I(0)=0$. (a) Find $I(t)$. (b) Current after 0.1 s.
-
-**A11.** (9.5 #33) RC circuit: $R=5$, $C=0.05$, $E=60$, $Q(0)=0$. Find charge and current at time $t$.
-
-**A12.** (9.3 Torricelli #1) Cylindrical tank: height 2 m, radius 1 m, hole radius 1 inch. (a) Show $dh/dt = -0.0004\sqrt{20h}$. (b) Find $h(t)$. (c) Drain time?
-
-> Solutions: [Solutions](solutions/19B-solutions.md#advanced-drill)
-
----
-
-## Today's Procedure
-
-```
-Step 1: Classify — is it separable? Linear? Neither?
-         Separable: dy/dx = g(x)h(y). Linear: y'+P(x)y = Q(x).
-
-Step 2: Separable — divide by h(y) (check lost solutions!), integrate both sides.
-         Don't forget +C and absolute values in ln.
-
-Step 3: Linear — rewrite in standard form y'+Py=Q. Compute μ=e^{∫Pdx}.
-         Multiply, recognize (μy)', integrate, solve for y.
-
-Step 4: Logistic — it's separable! Partial fractions → P = L/(1+Be^{−kt}).
-         Inflection at P = L/2. Carrying capacity = L.
-
-Step 5: Check — initial conditions, interval of validity (look for blow-up),
-         long-term behavior (what happens as t→∞?).
-```
-
----
-
-## How to Read These Symbols
-
-| Symbol | Reads as | Meaning |
-|:---:|:---:|------|
-| $\frac{dy}{dx} = g(x)h(y)$ | "d y d x equals g of x times h of y" | separable ODE — split y and x to opposite sides |
-| $\int \frac{dy}{h(y)}$ | "integral of d y over h of y" | integration with respect to y after separation |
-| $y' + P(x)y = Q(x)$ | "y prime plus P of x y equals Q of x" | standard form of a first-order linear ODE |
-| $\mu(x)$ | "mu of x" / "integrating factor" | $\mu = e^{\int P dx}$ — multiplies ODE to make left side an exact derivative |
-| $\frac{d}{dx}(\mu y)$ | "d d x of mu y" | derivative of product — left side becomes this after multiplying by $\mu$ |
-| $\ln\|y\|$ | "natural log of absolute y" | absolute value is essential — domain of ln is positive numbers only |
-| $y \equiv 0$ | "y is identically zero" | zero everywhere — the trivial equilibrium solution |
-| $\lim_{t\to\infty}$ | "limit as t goes to infinity" | long-term behavior of the solution |
-| equilibrium | "equilibrium" / "steady state" | constant solution where $y'=0$ — no change over time |
-| interval of validity | "interval of validity" | largest interval containing $x_0$ where solution exists |
-| blow-up / singularity | "blow-up" / "finite-time singularity" | solution $\to \pm\infty$ at finite $x$ (e.g., $y=1/(1-x)$) |
-| separable / linear | "separable" / "linear" | ODE classification — determines solution method |
-
----
-
-## Terminology
-
-| What we call it | Math term | Notation |
-|:---:|:---:|:---:|
-| separate y and x | separable equation | $\frac{dy}{dx}=g(x)h(y)$ |
-| multiply by $\mu$ to make left side exact | integrating factor | $\mu(x) = e^{\int P(x)dx}$ |
-| standard form for first-order linear | linear first-order ODE | $y' + P(x)y = Q(x)$ |
-| constant solution where $y'=0$ | equilibrium / steady state | $f(y)=0$ |
-| nearby solutions converge to it | stable equilibrium | (attractor) |
-| nearby solutions move away | unstable equilibrium | (repellor) |
-| largest interval where solution exists | interval of validity | contains $x_0$, excludes singularities |
-| logistic with constant removal | harvesting model | $P' = kP(1-P/L) - H$ |
+[19A](19A-ode-modeling.md) · **19B** · [19C](19C-advanced-first-order.md) · [19D](19D-higher-order-numerical.md) · [19E](19E-linear-systems-phase-portraits.md)
