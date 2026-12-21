@@ -12,7 +12,7 @@ verify/
 │   ├── katex.py           # 마크다운 + KaTeX 구문 검사
 │   └── katex_commands.py  # KaTeX 지원 명령/환경 목록
 └── answers/
-    └── 14D.py             # 14D가 주장하는 모든 수치 (112개)
+    └── 14D.py             # 14D의 분야별 모형과 연습문제 검산
 ```
 
 ## 실행

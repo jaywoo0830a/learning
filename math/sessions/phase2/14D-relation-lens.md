@@ -1,385 +1,351 @@
-# Session 14D: Derivative Interpretation I — The Relation Lens
+# Session 14D — The Relation Lens
 
-**Phase 2 — Classical Techniques | 100 min**
+**Phase 2 · Classical techniques · 75 min**
 
-*The calculus in this session is trivial — that is the point. The exercise is reading: a derivative is first a fraction $\frac{dy}{dx}$ carrying y-units per x-unit, and "y is related to x" is a sentence missing its number $\frac{dy}{dx}$. You will learn the unit lens (write the units — they name the meaning), the relationship lens (how much is y related to x, with units y/x), the sign lens (the sign of $f'$ is an arrow, never a position), the variable jail (a letter means only what its lock says), and the motion signs of $v$ and $a$ together. Science, engineering, and economics all speak this language; by the end you will hear it fluently.*
+*How far can a prediction travel from one field to another?*
 
-**Prerequisites**: 14A (basic derivatives), 14B (product/chain rules), 14C (higher derivatives)
+A driver and a network engineer each say, “If we go 20% faster, we will finish 20% sooner.” One moves a vehicle. The other moves data. Can a single calculation settle both claims?
 
-*Prerequisite for: [14D1 — Derivative Interpretation](14D1-derivative-interpretation.md), [14D1A — Implicit Relations](14D1A-derivative-interpretation.md), [14D1B — Product & Quotient Rules](14D1B-product-quotient-interpretation.md), [14D2 — Advanced Derivative Interpretation](14D2-advanced-derivative-interpretation.md)*
+Start with the derivative rules in [14B](14B-advanced-differentiation.md) and the second derivative in [14C](14C-higher-derivatives.md). For each pair below, write down **what changes, what stays fixed and what prediction the two systems share**.
 
-> 💡 **Stuck?** Every problem has a collapsible **Hint** below it — click it only when you need a nudge.
+## 1. A highway and a data cable
 
----
+A driver has 120 km left. A server has 600 MB left to send. Assume constant speed on the road, constant throughput on the link and no fixed delays.
 
-## Example 1: The Units of a Derivative — Name the Meaning First
+| | Highway | Data cable |
+|---|---|---|
+| Fixed amount | 120 km | 600 MB |
+| Adjustable rate | $v$ km/h | $b$ MB/s |
+| Time required | $T(v)=120/v$ hours | $D(b)=600/b$ seconds |
+| Starting point | 60 km/h gives 2 h | 30 MB/s gives 20 s |
+| After a 20% increase | 72 km/h gives $5/3$ h | 36 MB/s gives $50/3$ s |
 
-A derivative is a fraction: $dy/dx$ carries **y-units per x-unit**. Writing the units forces the meaning out.
+The driver saves 20 minutes out of 120. The server saves $10/3$ seconds out of 20. Both save **one sixth** of the original time. Why did a 20% increase in rate save only about 16.7% in time?
 
-| Quantity (y) | Units | Derivative | Units | One-sentence meaning |
-|:---:|:---:|:---:|:---:|:---|
-| position $s(t)$ | m | $s'(t)$ | m/s | "each second adds about $s'$ meters" |
-| cost $C(q)$ | \$ | $C'(q)$ | \$/unit | "each extra unit costs about $C'$ dollars" |
-| population $P(t)$ | people | $P'(t)$ | people/yr | "each year adds about $P'$ people" |
-| temperature $T(h)$ vs altitude | °C | $dT/dh$ | °C/km | "each km higher is $dT/dh$ degrees colder" |
-| balloon volume $V(t)$ | m³ | $dV/dt$ | m³/s | "each second pumps in $dV/dt$ cubic meters" |
+The slopes at the two starting points look quite different.
 
-**The unit check**: units that look wrong mean the formula is wrong. If a "speed" comes out in m·s instead of m/s, the computation failed before the answer was read.
+$$
+T'(60)=-\frac{120}{60^2}=-\frac1{30}
+\quad\text{and}\quad
+D'(30)=-\frac{600}{30^2}=-\frac23.
+$$
 
-**Worked**: $s(t) = \frac12 t^2$ meters. $s'(t) = t$, so at $t=2$: $s'(2) = 2$ m/s. Read it as a sentence: "at $t=2$, each extra second adds about 2 meters of position." The number 2 alone means nothing — 2 m/s is the whole story.
+The first is in hours per km/h. The second is in seconds per MB/s. Even converting the driver's output to minutes changes the first number from $-1/30$ to $-2$. Comparing their magnitudes would tell us little.
 
-![Units of the derivative: m/s for position, dollars per unit for cost]({{graph:14d-01-derivative-units}})
+Instead, mark each starting rate as 1 and each starting time as 1. On the road let $u=v/60$. On the link let $u=b/30$. At the same multiplier $u>0$ the two predictions coincide.
 
-*Graph 14D-1: Left — position vs time, tangent slope 4 m/s. Right — cost vs quantity, tangent slope 28 \$/unit. The same geometric object (a tangent) says completely different sentences depending on its units.*
+$$
+\frac{T(60u)}{T(60)}=\frac{120/(60u)}{120/60}
+=\frac1u
+=\frac{D(30u)}{D(30)}.
+$$
 
----
+![Road and transfer times on their own scales, with both starting points marked]({{graph:14d-fixed-work}})
 
-### The Relationship Lens — "How Much Is y Related to x?" Has a Unit
+*Read the marked points from left to right.* In both panels the rate doubles and time halves. The graphs use different units. Dividing by the starting values puts the two marked pairs at $(1,1)$ and $(2,1/2)$.
 
-Everyday language says "temperature is related to altitude," "demand is related to price," "income is related to education." The word *related* hides a question — **how much?** — and calculus answers it with one symbol. If $y$ is a function of $x$, then
+The slope of $1/u$ at 1 is $-1$. That gives the driver's reasoning a limited use. A **small** 1% rate increase saves approximately 1% of the time. For a 20% step, the tangent predicts a remaining fraction of $0.8$, while the curve gives $1/1.2=5/6$. Each extra unit of speed saves less time than the one before.
 
-$$\frac{dy}{dx}\ \text{ has units }\ \left[\frac{y}{x}\right]$$
+**Where the analogy breaks.** Add a fixed 10 s handshake to the transfer. Doubling throughput now changes total time from 30 s to 20 s. Only the part spent sending bytes gets cut in half. A traffic light has the same effect on a trip.
 
-The derivative **is** the degree of relatedness, and its units name the relation:
+## 2. A circular floor and a moving cart
 
-| "x and y are related…" | Function | Degree of relation | Units | The sentence, with its number |
-|:---|:---:|:---:|:---:|:---|
-| temperature ↔ altitude | $T(h)$ | $\frac{dT}{dh} = -6.5$ | °C/km | "each km of altitude buys 6.5 °C of cold" |
-| demand ↔ price | $q(p)$ | $\frac{dq}{dp} = -10$ | units/\$ | "each dollar of price costs 10 units of demand" |
-| distance ↔ fuel | $d(f)$ | $\frac{dd}{df}$ | km/L | "each liter of fuel buys so many km" |
-| mass ↔ volume | $m(V)$ | $\frac{dm}{dV}$ | kg/m³ | "each cubic meter weighs so many kg" (density!) |
+A builder increases a circular floor's radius from 3 m to 3.3 m. A lab cart of mass 4 kg speeds up from 5 m/s to 5.5 m/s. Before calculating, predict which output grows by the larger percentage, floor area or kinetic energy.
 
-**The relation is the function; the degree is the derivative.** "$y$ is related to $x$" is the *global* statement that a function $y(x)$ exists. $\frac{dy}{dx}$ is the *local* statement — how strong the relation is *right here*, at this value of $x$.
+| | Floor | Cart |
+|---|---|---|
+| Formula | $A=\pi r^2$ | $K=\frac12 mv^2$ |
+| Local slope | $dA/dr=2\pi r$ | $dK/dv=mv$ at fixed mass |
+| At the starting point | $6\pi$ square metres per metre | $20$ joules per m/s |
+| What the slope measures | Circumference | Magnitude of momentum |
 
-**Sign and size are the direction and strength of the relation.** Positive derivative: the two quantities move together; negative: in opposite directions. Large $|\frac{dy}{dx}|$: strongly related at this point; small: weakly. Because it is local, one pair can be strongly related here and weakly there — a single "correlation number" cannot say that; a derivative can.
+The floor gains a thin ring. Its area is nearly the circumference times the added width. The cart gains energy as its speed changes. In this one-dimensional motion, the slope with respect to speed equals the magnitude of momentum.
 
-**Zero derivative is not "no relation."** $y = x^3$ is related to $x$ everywhere, yet at $x=0$ the local degree is exactly 0 — momentarily flat (the same lesson as 14D1's A9). "Related" is a global fact; $\frac{dy}{dx}$ measures its strength at a point.
+For the floor, multiply the starting slope by the step. The estimate is $6\pi(0.3)=1.8\pi$ square metres, or 20% of the initial $9\pi$. The cart estimate is $20(0.5)=10$ J, also 20% of the initial 50 J.
 
-**The relation is symmetric; the rate is not.** "x and y are related" points both ways, but $\frac{dy}{dx}$ (units y/x) and $\frac{dx}{dy}$ (units x/y) are different questions — and locally they are **reciprocals**. Choosing the numerator is choosing *whose response per unit of whose driver* — the "with respect to WHAT" question, applied to relationships. Mileage (km/L) and fuel consumption (L/km) are the same relation, read in two directions.
+![The shared square law and its tangent, followed by the error as a function of the fractional step]({{graph:14d-square}})
 
-**Comparing relations across domains needs the percentage form.** Raw $\frac{dy}{dx}$ carries units, so the "income–education relation" and the "temperature–altitude relation" cannot be compared number-to-number. Strip the units and the relation becomes **elasticity** (14D1 Example 6): $E = \frac{x}{y}\frac{dy}{dx}$ is dimensionless — it reads "1% of x buys $E$% of y". The unit lens says *how much*; elasticity says *how strongly, scale-free*.
+*Why does the tangent miss by the same fraction?* Give either input a fractional increase $s$. Its new value is $1+s$ times the old one. Both output ratios are
 
-**The mindset, in one sentence**: *"y is related to x" is a sentence missing its number — $\frac{dy}{dx}$ in units of y per x is that number. Write the units, and the vagueness disappears.*
+$$
+(1+s)^2=1+2s+s^2.
+$$
 
-### The Sign Lens — Where the Number Sits vs Where It Goes
+At $s=0.1$, the linear term contributes 20% and the remainder adds one percentage point. Both outputs grow by **21%**. The exact gains are $1.89\pi$ square metres and 10.5 J.
 
-Every lens so far read the *derivative's* sign as direction. Now turn the question around and hunt the misconception that undoes them all: **the sign of $f'$ says nothing about the sign of $f$.** They live on different axes — $f$ marks where the number sits on the number line; $f'$ marks where it is going next. Reading one from the other is the most common misread in this session's territory. Two models make the split vivid before any trap is sprung: air temperature $T(h) = 20 - 6.5h$ sits at a warm $+13.5$ °C at $h = 1$ km while the arrow reads $T' = -6.5$ °C/km — a positive number with a negative arrow; and gravitational potential $U(r) = -\frac{GM}{r}$ sits negative everywhere while $U' = +\frac{GM}{r^2} > 0$ climbs toward zero — a negative number with a positive arrow.
+**Change the question.** If the builder instead buys 10% more floor area, the radius multiplier is $\sqrt{1.1}\approx1.0488$. The same reasoning gives the speed a cart can reach with 10% more kinetic energy at fixed mass. The direction of the question matters.
 
-**The four false inferences, and what actually follows.**
+## 3. An enzyme and a light sensor
 
-| False inference | The counterexample | The correction |
-|:---|:---|:---|
-| $f'>0$ ⟹ $f>0$ — "rising, so it must be above zero" | balance $B(t) = -800 + 50t$ at $t=10$: $B = -300$ (in debt), yet $B' = 50 > 0$ | **rising from below**: the arrow points up while the number sits negative — a debt being climbed out of |
-| $f'<0$ ⟹ $f<0$ — "falling, so it must be below zero" | coffee $T(t) = 85 - 3t$ at $t=10$: $T = 55$ (hot), yet $T' = -3 < 0$ | **falling from above**: the arrow points down while the number sits positive — cooling, but still hot |
-| $f'=0$ ⟹ $f=0$ or "it stopped" | ball $s(t) = 5 + 20t - 4.9t^2$ at the peak ($t \approx 2.04$): $v = 0$, yet $s \approx 25.4$ m | **flat for an instant**: the relation pauses; the number sits wherever it sits. $f'=0$ reads "momentarily flat" — never "zero", never "stopped" |
-| $\|f'\|$ big ⟹ $\|f\|$ big — "a steep arrow means a big number" | $f(x) = 1000x$ at $x=0$: $f = 0$ with $f' = 1000$; and $g(x) = 100$: $g = 100$ with $g' = 0$ | **the arrow's size is its own axis** — a giant arrow at zero, and a giant number with no arrow |
+An enzyme processes a substrate at rate $R(c)=80c/(4+c)$ micromoles per minute. Concentration $c$ is measured in millimoles per litre. A light sensor produces $U(I)=6I/(2+I)$ volts at calibrated intensity $I$. Use nonnegative inputs and keep the enzyme amount and sensor settings fixed.
 
-**The two questions, kept apart.** "Where is the number?" is answered by $f$; "where is it going?" by the sign of $f'$. All four combinations are legal, and each has a live model:
+At $c=4$ the enzyme achieves 40 of its limiting 80. At $I=2$ the sensor delivers 3 of its limiting 6. These halfway points give us useful scales even though neither device ever reaches its ceiling at a finite input.
 
-| $f$ (sits) | $f'$ (goes) | Live model | One sentence |
-|:---:|:---:|:---|:---|
-| positive | positive | savings with interest | "ahead, moving further ahead" |
-| positive | negative | coffee cooling | "above zero, sinking" |
-| negative | positive | debt being paid off | "below zero, climbing" |
-| negative | negative | debt growing | "below zero, sinking deeper" |
+Let $u$ count multiples of the halfway input. Divide each output by its ceiling.
 
-**The word trap.** "Negative" does two jobs at once: a *negative balance* ($f < 0$) is a fact about position, while a *negative slope* ($f' < 0$) is a fact about direction. Language lets the word leak from one axis to the other — "it's falling" starts to mean "it's low." The discipline: before saying "negative," name the axis. A negative balance can be climbing; a negative slope can be cooling a pot that is still hot.
+$$
+\frac{R(4u)}{80}=\frac{u}{1+u}=\frac{U(2u)}6.
+$$
 
-**The flat trap: $f' = 0$ promises flatness — nothing more.** It does not promise $f = 0$ (the ball in the table sits 25.4 m up), it does not promise a stop ($x^3$ passes straight through zero), and it does not even promise a peak or a valley — $f(x) = (x-1)^3 + 2$ is flat at $x=1$ with $f = 2$, yet it is neither a maximum nor a minimum there. Flat is flat; that is the entire promise.
+At twice the halfway input both outputs reach two thirds of the ceiling. To get to 90%, solve $u/(1+u)=0.9$. It takes **nine** times the halfway input, so $c=36$ or $I=18$.
 
-**Why the confusion is natural — and the one-line fix.** Everyday language fuses direction into position: "it is low, so it is falling" feels right, and it is wrong. The fix is to keep the axes separate: $f'$ is a *degree of relation* (units $f$ per $x$), not a reading of $f$'s position. Read every derivative sentence twice: first "where is it?" (sign of $f$), then "where is it going?" (sign of $f'$). When the two disagree — a debt climbing, coffee sinking — nothing is wrong; both facts are true on their own axes.
+![The fraction of capacity rises while the gain from an extra unit falls]({{graph:14d-capacity}})
 
-### The Variable Jail — A Letter Means Only What Its Lock Says
+*Look at the slope on the left and the height on the right.* For $z=u/(1+u)$ we get $z'=1/(1+u)^2$. At $u=1$ the slope is $1/4$. At $u=3$ it is $1/16$. An equal small step in $u$ now buys only a quarter of the response.
 
-The nastiest trap of the session: **one formula supports several different relations, and which one you are reading is decided by which letters you lock up — not by the letters themselves.** A letter is not born "variable" or "constant"; it is declared. Misread the declaration and the whole interpretation tangles.
+Here the vertical scale is the ceiling, unlike the starting value in the highway example. A slope of $1/4$ at the halfway point means a step of $0.01$ in $u$ adds about $0.0025$ of capacity. Relative to the **current** output of $0.5$, that is about 0.5%.
 
-**The anchor: the heater, reread.** $P = \frac{V^2}{R}$ contains three letters and supports two locks:
+**What can we infer?** This model lets us transfer a calibration calculation to an enzyme experiment. The agreement of the curves alone cannot establish how the sensor is built or which molecular steps occur.
 
-- **Lock the voltage** ($V = 120$ fixed): the driver is $R$, the response is $P$. $P(R) = \frac{14400}{R}$, so $\frac{dP}{dR} = -\frac{14400}{R^2} = -4$ W/Ω at $R = 60$ — "bigger resistance, less power."
-- **Lock the resistance** ($R = 60\,\Omega$ fixed): the driver is $V$, the response is $P$. $P(V) = \frac{V^2}{60}$, so $\frac{dP}{dV} = \frac{2V}{60} = 4$ W/V at $V = 120$ — "higher voltage, more power."
+### A different connection when one output becomes the next input
 
-Same letters, same formula, opposite verdicts — because the lock, not the letter, carries the meaning. "$V$ is fixed at 120" is not a detail; it *is* the sentence.
+Suppose the sensor feeds a data logger. The logger assigns 200 counts per volt and rounds to the nearest whole count. Trace the signal from optics through electronics to the stored number.
 
-**The nastiest lock-mix: $t$ as duration vs $t$ as the flowing clock.** One letter, two roles, both live in this session:
+$$
+I \longrightarrow U(I) \longrightarrow N=200U(I) \longrightarrow \text{rounded count}.
+$$
 
-- A 120 km trip at $v$ km/h: $t(v) = \frac{120}{v}$ — here $t$ is the trip's **duration**: a response bought by speed. "At 60 km/h, each extra km/h shaves 2 minutes off the trip."
-- The motion stories: $s(t) = vt$ — here $t$ is the **flowing clock**: a driver that buys meters. "Each second of driving buys $v$ meters."
+At $I=2$, the sensor gives 3 V, so the logger stores 600. Before rounding, the two conversions multiply.
 
-Duration is read from outside — the whole trip, one number. Flowing time is read from inside — the running coordinate of the current instant. A problem that keeps both in play ("the trip takes $T$ hours; at the instant $t$, …") is asking you to hold two jails open at once, and that is exactly where readings tangle.
+$$
+\frac{dN}{dI}
+=\underbrace{200}_{\text{counts per volt}}
+\underbrace{\frac{12}{(2+I)^2}}_{\text{volts per light unit}}
+=150\ \text{counts per light unit at } I=2.
+$$
 
-**The minus reads the relation, never the quantity's nature.** In the duration jail, $\frac{dt}{dv} = -\frac{120}{v^2} < 0$ says the duration *number* shrinks as speed grows — it does not say time "runs backwards." A reversed relation is a shrinking total, not a reversed clock: the sign of a derivative flips only the direction of the relation, never what the quantity is. The duration jail in the drills is built on exactly this trap.
+The volt units cancel. A small increase of 0.01 light unit predicts about 1.5 extra counts before rounding. The formula gives $N(2.01)\approx601.496$, so the logger actually stores 601. The rounded record is a staircase. Its slope is zero between jumps and undefined at the jumps.
 
-**The jail checklist, before differentiating anything:**
+The enzyme and sensor share a shape. The sensor and logger share a physical signal. In the first comparison we rescale axes to transfer a prediction. In the second we multiply slopes to follow a change through connected devices.
 
-1. **Lock the parameters** — which letters are frozen numbers (the 120 V, the 120 km, the 200 m of fence)?
-2. **Name the driver** — which letter moves first?
-3. **Name the response** — which letter answers?
+## 4. Cooling coffee and a discharging capacitor
 
-Then, and only then, write the function and differentiate. The jail *is* the interpretation.
+A cup starts at 80 °C in a 20 °C room. Its temperature after $t$ minutes is $T(t)=20+60e^{-t/10}$. A capacitor starts at 12 V and discharges as $V(s)=12e^{-s/2}$ after $s$ seconds. Assume constant room temperature and fixed circuit components.
 
-## Example 2: The Motion Story — Signs of $v$ and $a$ Together
+After 10 minutes the coffee is about 42.1 °C. After 2 seconds the capacitor is about 4.41 V. Dividing the coffee temperature by 80 gives about 0.526. Dividing voltage by 12 gives about 0.368. Did the analogy fail?
 
-$s(t) = t^3 - 6t^2 + 9t$ (meters, seconds, from 14C). $v(t) = s'(t) = 3(t-1)(t-3)$, $a(t) = s''(t) = 6t - 12$.
+The coffee approaches 20 °C. Measure the **gap** above that level. Differentiating both records reveals what controls the rate.
 
-**Reading the sign of $v$**: $v>0$ = moving forward, $v<0$ = moving backward, $v=0$ = turning around (at $t=1$ and $t=3$).
+$$
+T'(t)=-\frac{T(t)-20}{10},
+\qquad
+V'(s)=-\frac{V(s)}2.
+$$
 
-**Reading the sign of $a$**: $a$ and $v$ have the **same sign** = speeding up. Opposite signs = slowing down. Negative $a$ is *not* automatically "decelerating" — it depends on the direction.
+At 80 °C the cup cools at 6 °C/min. At 50 °C the gap is half as large and the cooling rate is 3 °C/min. The capacitor follows the same rule for its voltage above zero.
 
-| Interval | $v$ | $a$ | Story |
-|:---:|:---:|:---:|:---|
-| $0 < t < 1$ | $+$ | $-$ | forward, slowing |
-| $1 < t < 2$ | $-$ | $-$ | backward, speeding up |
-| $2 < t < 3$ | $-$ | $+$ | backward, slowing |
-| $t > 3$ | $+$ | $+$ | forward, speeding up |
+![Cooling towards room temperature and discharge towards zero, each marked after one time constant]({{graph:14d-gap}})
 
-The two turning points ($t=1, 3$) and the one acceleration switch ($t=2$) chop time into exactly four stories.
+*Compare one clock step in each system.* Let $u=t/10$ for the cup and $u=s/2$ for the capacitor. Then
 
-![Motion story from signs of v and a]({{graph:14d-02-motion-story}})
+$$
+\frac{T(10u)-20}{80-20}=e^{-u}=\frac{V(2u)}{12}.
+$$
 
-*Graph 14D-2: Top — $v(t)$ and $a(t)$ with zero crossings marked. Bottom — the motion timeline built purely from signs.*
+One such step leaves $1/e$ of either gap. Half the gap remains at $u=\ln 2$, so the coffee reaches 50 °C in $10\ln 2$ minutes and the capacitor reaches 6 V in $2\ln 2$ seconds.
 
-**Lens reading**: velocity is position's degree of relation to time, acceleration is velocity's — the timeline reads the two relations' signs against each other: same sign means the relation is strengthening.
+**A unit check that catches a modelling error.** Converting Celsius to Kelvin shifts both the cup and the room by the same amount. Their difference survives the conversion. The ratio of the raw Celsius readings would change.
 
----
+## 5. What if two systems agree only here?
 
-## Basic Drills
+A shop has two proposals for how weekly demand changes with price. In both, $u$ is price divided by today's price and $z$ is demand divided by today's demand. Compare them for $0.5\le u\le 2$.
 
-*Goal: one clean move per item, at speed. Each item asks for a single sentence — and the sentence is wrong unless the units are printed with the number. Budget: 40 seconds each.*
+$$
+z_A(u)=\frac1u,\qquad z_B(u)=2-u.
+$$
 
-> **The bank at a glance.** **Basic** (B1–B4): the relation lens, the two locks, the sign lens, and flow-versus-level — one clean move each. **Intermediate** (I1–I4): a secant against a tangent, an optimum found by sign change, a double zero against a simple zero, and a two-link chain solved twice. **Advanced** (A1–A4): a forced stationary inflection, a three-link chain eliminated, a family built to order, and a submitted solution to repair. Solutions: [Solutions](solutions/14D-solutions.md#basic-drills).
+At today's price, both predict $z=1$ and $z'=-1$. A small experiment near that price might struggle to distinguish them. Model A has the same shape as the fixed-distance travel time in Example 1. Can the shop borrow the prediction that doubling the input halves the output?
 
-**B1.** A 120 km trip takes $t(v) = \frac{120}{v}$ minutes at speed $v$ km/h.
-Compute $\frac{dt}{dv}$ at $v=60$. Then say which of these two sentences the number licenses: "each extra km/h shaves about 2 seconds off the trip" or "each extra km/h shaves about 33 seconds off the trip."
+![Two demand curves touch at today's price and separate as price moves away]({{graph:14d-touch}})
+
+*Check a second price.* At $u=1.5$ one model predicts $2/3$ of current sales, the other $1/2$. At $u=2$ they predict half and zero. The gap is
+
+$$
+z_A-z_B=\frac{1-2u+u^2}{u}=\frac{(u-1)^2}{u}.
+$$
+
+The squared factor explains the close agreement near 1. Their second derivatives at 1 are 2 and 0. Model A flattens as price rises. Model B keeps the same slope.
+
+A shared value and slope justify transferring a first-order estimate near the test point. A prediction about doubling requires evidence about the curve over a wider interval. To choose a model in practice, compare measurements away from the contact point while controlling other influences on sales.
+
+## What we just did
+
+We compared models and followed a signal through a chain of devices. For the road and the server, dividing a fixed amount by a rate gave the same equation. For the cup and the capacitor, subtracting the resting level and rescaling the clock revealed the same curve. For the two demand proposals, only the local linear predictions agreed at the test point.
+
+| Pattern | Quantities to compare | Prediction that travels | Assumption to check |
+|---|---|---|---|
+| Fixed work | Time relative to its starting value | Double the rate, halve the active time | Work stays fixed and delays are separated |
+| Square law | Area or energy relative to its starting value | Multiply the input by $u$, multiply the output by $u^2$ | Geometry and mass stay fixed in their respective models |
+| Saturation | Output as a fraction of capacity | Nine halfway inputs give 90% of capacity | The response follows $u/(1+u)$ |
+| Exponential decay | Gap relative to its initial size | Equal scaled time steps remove equal fractions of the remaining gap | Resting level and decay coefficient stay fixed |
+
+### A common ruler for local changes
+
+For positive reference values $x_0$ and $y_0=f(x_0)$, write $u=x/x_0$ and $z=f(x_0u)/y_0$. The chain rule gives
+
+$$
+\left.\frac{dz}{du}\right|_{u=1}=\frac{x_0 f'(x_0)}{f(x_0)}.
+$$
+
+This number is the **elasticity** at the reference point. In Example 1 it is $-1$. In Example 2 it is $2$. In Example 3 it is $1/2$ at the halfway input. For a power law $y=Cx^n$ with $x>0$ and $C>0$, the same calculation gives $n$ everywhere.
+
+Use this comparison when ratios have meaning. At a zero output the formula is undefined. If the zero of the scale is arbitrary, first ask whether a gap is the meaningful quantity. A zero slope can also occur in a genuine relationship, as $y=x^3$ shows at $x=0$.
+
+### Run the comparison yourself
+
+1. Name the input, output, units and fixed conditions in each field.
+2. Choose a useful zero and scale. State what a coordinate of 1 represents on each axis.
+3. Compare the resulting formulas. If only slopes match, mark the point of agreement.
+4. Make one prediction in the new field. Restore its units and identify one change that could invalidate it.
+
+## Basic drills
+
+**B1.** A pump fills a 900 L tank at 45 L/min. A printer produces 300 pages at 15 pages/min. With no delays, find both times and the new times if each rate rises by 25%. What is fixed?
 
 <details>
 <summary>Hint</summary>
 
-Differentiate first, then match the *size* of the number to the sentence. The units tell you that the answer must be minutes per km/h; take care that $\frac{1}{30}$ minute is 2 seconds, not 33.
+Compute the time multiplier before changing the numbers.
 
 </details>
 
-**B2.** A heater of resistance $R$ ohms runs at fixed voltage $V=120$ V, so its power is $P = \frac{V^2}{R}$ watts.
-Compute $\frac{\partial P}{\partial V}$ and $\frac{\partial P}{\partial R}$ at $R=10$, then read each as a sentence with its units.
+[Worked solution](solutions/14D-solutions.md#b1)
+
+**B2.** A disk radius and a cart speed each decrease by 10%. Give the tangent prediction and the exact percentage change in area and kinetic energy. Keep mass fixed.
 
 <details>
 <summary>Hint</summary>
 
-Each letter gets its own lock: one differentiation holds $R$ fixed, the other holds $V$ fixed. The power itself is $P=1440$ W before either rate is written.
+Put a negative step into the square law.
 
 </details>
 
-**B3.** A hiker's altitude profile is $j(x) = 3(x-2)^2 + 5$ hundred meters, $x$ km east of the trailhead.
-Read the pair $\left(j, j'\right)$ at $x=2$ and at $x=0$ separately, and say which of the two readings a walker actually feels.
+[Worked solution](solutions/14D-solutions.md#b2)
+
+**B3.** Use the enzyme and sensor from Example 3. Find both inputs required for 75% of capacity and report the actual outputs.
 
 <details>
 <summary>Hint</summary>
 
-At $x=2$ one of the two numbers vanishes. Ask whether a vanishing number describes where the walker *is* or how the ground is *tilted*.
+Solve for the common input multiplier first.
 
 </details>
 
-**B4.** A battery charges at $r(t) = 6 - \frac{t}{2}$ liters per minute for $t$ minutes, starting from empty.
-Find the charge $S(t)$. Then decide whether the battery is filling or draining at $t=6$ and at $t=12$ — and whether the *charge* is ever negative on $0 \le t \le 12$.
+[Worked solution](solutions/14D-solutions.md#b3)
+
+**B4.** The coffee in Example 4 reaches 35 °C. What fraction of the initial gap remains? What capacitor voltage corresponds to that stage?
 
 <details>
 <summary>Hint</summary>
 
-Two different quantities are in play: the flow $r$ and the accumulated charge $S$. One of them reaches zero at $t=12$; check what the other is doing at that same instant.
+Subtract the room temperature first.
 
 </details>
 
----
+[Worked solution](solutions/14D-solutions.md#b4)
 
-## Intermediate Drills
+## Intermediate drills
 
-*Goal: two or three sub-steps in a forced order, with one decision to make. Do the sub-parts in the order given — each answer feeds the next. Budget: 3 minutes each.*
-
-**I1.** A vendor's monthly sales are $B(p) = \frac{900}{p}$ thousand units at price $p$ dollars.
-
-- **I1.1** Estimate the rate at $p=30$ by two points: $\frac{B(31)-B(30)}{1}$.
-- **I1.2** Compute the exact rate $\frac{dB}{dp}$ at $p=30$. Which direction did the estimate err, and by how much?
-- **I1.3** Compute $\frac{dB}{dp}$ at $p=60$. A colleague claims that doubling the price halves the rate. Decide whether the claim is true, and correct it with the number you just computed.
-- **I1.4** State the one sentence that is right at *every* $p$, and the one that is right only at $p=30$.
+**I1.** At the starting rates in Example 1, estimate the time saved by a 1% rate increase in each field using derivatives. Check the exact fraction saved.
 
 <details>
 <summary>Hint</summary>
 
-The exact rate is $-\frac{900}{p^2}$, and the two-point estimate is a secant, not a tangent. For the colleague's claim, compare the two rates as a *ratio*, not by eye.
+A 1% step means 0.6 km/h or 0.3 MB/s.
 
 </details>
 
-**I2.** A packaging line's monthly cost runs as $C(x) = \frac{x^3}{12} + \frac{24}{x}$ thousand dollars, where $x$ is the lot size in hundreds of boxes. The first term is machine time (it grows with the lot); the second is changeover overhead (it is spread thinner as the lot grows).
+[Worked solution](solutions/14D-solutions.md#i1)
 
-- **I2.1** Differentiate. Write $C'(x)$ as a single fraction.
-- **I2.2** Find the one positive $x$ where $C'=0$, in exact form. (It is not a whole number — a clean fourth root is fine.)
-- **I2.3** Test $C''$ at that point and decide whether it is a minimum. Then compute $C$ at $x=4$, $6$, and $12$ to confirm by comparison.
-- **I2.4** Each term owns the derivative's sign on one side: name which term rules at small $x$ and which at large $x$, and explain why the optimum is where control passes between them.
+**I2.** A server takes $D(b)=10+600/b$ seconds. Compute its elasticity at 30 MB/s. A trip takes 15 minutes of waiting and 30 minutes of driving. Does it have the same local percentage response to speed?
 
 <details>
 <summary>Hint</summary>
 
-Combine over one denominator before solving. The derivative's sign is decided by its numerator alone, so find where the numerator changes sign — and use $C'$'s sign on either side rather than $C$'s values alone.
+Only the active part changes with speed.
 
 </details>
 
-**I3.** A function is $g(x) = x^3 - 12x + 16$.
+[Worked solution](solutions/14D-solutions.md#i2)
 
-- **I3.1** Factor $g$ completely, then list the zeros of $g$, of $g'$, and of $g''$ as three separate rows.
-- **I3.2** One zero of $g$ is also a zero of $g'$. Say what the graph is doing there, and why "the value is 0" and "the arrow is 0" coinciding does *not* mean they report the same thing.
-- **I3.3** At $x=0$ the second derivative vanishes. Report $g(0)$ and state whether a zero of the *degree of the degree* predicts anything about where $g$ sits.
-- **I3.4** Find an $x$ where $g>0$ while $g'<0$. Write the two sentences in order — where it sits, then where it goes — and note which of the two a sign-only reader would get backwards.
+**I3.** For the sensor in Example 3 compare $dU/dI$ and elasticity at $I=2$ and $I=6$. Which quantity predicts the response to an extra 0.1 unit? Which predicts the percentage response to a 1% increase?
 
 <details>
 <summary>Hint</summary>
 
-A repeated factor in $g$ is exactly what makes $g'$ vanish at the same spot. The three rows are independent ledgers: share the arithmetic, never the conclusions.
+Use $U'=12/(2+I)^2$ in the ratio $IU'/U$.
 
 </details>
 
-**I4.** A sand pile is filled to depth $d$ metres. The sand mass is $m = 1600d$ kg, and the hauling cost is $K = \frac{2}{5}m + \frac{m^2}{100000}$ dollars.
+[Worked solution](solutions/14D-solutions.md#i3)
 
-- **I4.1** Write the two links with their units, then chain them to get $\frac{dK}{dd}$.
-- **I4.2** Evaluate $\frac{dK}{dd}$ at $d=5$ and at $d=10$. Why is the answer not constant, even though $\frac{dm}{dd}$ is?
-- **I4.3** Get the same answer a second way: substitute $m$ into $K$ first, then differentiate in $d$. Show the two routes agree.
-- **I4.4** Name which letter is locked in each of the two routes, and say what goes wrong if you lock the *wrong* one.
+**I4.** A capacitor follows $V=12e^{-s/2}$. A second device follows $W=5+8e^{-t/6}$ with time in seconds and output in volts. At what time does the second device match the stage of the first after 4 s? Give both readings.
 
 <details>
 <summary>Hint</summary>
 
-The inner link is linear, so all the variation lives in the outer link — and the outer link is evaluated at the *current* mass. Route two turns the composition into a single polynomial in $d$.
+Compare remaining fractions of the initial gaps.
 
 </details>
 
-## Advanced Drills
+[Worked solution](solutions/14D-solutions.md#i4)
 
-*Goal: justify, construct, and repair. No hint is given for the reasoning — the check step is part of the question. Budget: 8–12 minutes each.*
+## Advanced drills
 
-**A1.** Consider the family $f(x) = x^4 + ax^3 + bx^2$.
-
-- **A1.1** Impose both conditions "$f$ is flat at $x=2$" and "$f$ changes concavity at $x=2$" at once. Solve for $(a,b)$ and show the pair is forced — there is no second solution.
-- **A1.2** With your $(a,b)$, factor $f'$ and $f''$ completely. Identify every critical point and classify it.
-- **A1.3** Show that $x=2$ is a point of inflection that is *not* an extremum: give the two signs of $f'$ immediately on either side, and the two signs of $f''$.
-- **A1.4** A student concludes: "the arrow is zero and the concavity flips, so the mountain must turn into a valley there." State precisely what the arrow and the concavity each report, and where the student's inference breaks.
+**A1.** A resistor dissipates $P=V^2/R$. Compare the effect of a 10% resistance increase under fixed voltage and under fixed current, using $V=IR$. Which earlier formula fits each case?
 
 <details>
-<summary>Check</summary>
+<summary>Hint</summary>
 
-Two linear conditions in $(a,b)$ give one pair; verify by substituting back into both derivatives rather than trusting the algebra. For the classification, the *sign change* of $f'$ is the test — not its vanishing.
+Substitute the fixed condition before choosing a curve.
 
 </details>
 
-**A2.** A waffle stand sets price $P$ dollars. Weekly sales follow $q = 400 - 5P$ waffles, one batch is $w = \frac{q}{40}$ batches, and the gas bill is $G = 2 + w^2$ therms.
+[Worked solution](solutions/14D-solutions.md#a1)
 
-- **A2.1** Write the three links with units, and chain them to get $\frac{dG}{dP}$.
-- **A2.2** Evaluate $\frac{dG}{dP}$ at $P=40$, at $P=60$, and at $P=80$. Explain the pattern of magnitudes, and say what the vanishing at $P=80$ means about the two ends of the chain.
-- **A2.3** Obtain $\frac{dG}{dP}$ a second way: eliminate $q$ and $w$ first, then differentiate in $P$. Confirm the formula $G(P)$ you get, and the same three values.
-- **A2.4** State the price at which raising the price *reduces* the gas bill, and the price at which it no longer matters. Justify each from your function, not from the numbers alone.
+**A2.** A shop wants to distinguish the two demand models of Example 5. Among $u=0.9,1.1,1.5$, which test gives the largest absolute gap? If each model allows a measurement error of at most 0.02 in $z$, which tests give disjoint prediction intervals?
 
 <details>
-<summary>Check</summary>
+<summary>Hint</summary>
 
-The middle link is linear, so the whole curvature comes from the last one — evaluated at the current batch count. Compare the chained formula with the composite; a sign error in one of the three links shows up as a mismatch.
+Each interval has radius 0.02. Compare the gap to twice that radius.
 
 </details>
 
-**A3.** Design a quartic $F(x) = x^4 + ax^3 + bx^2 + cx + d$ that meets **all four** requirements at once: it is flat at $x=1$; it changes concavity at $x=1$; it passes through $(1,4)$; and it is not constant.
+[Worked solution](solutions/14D-solutions.md#a2)
 
-- **A3.1** Impose the four conditions and solve. Show that one parameter stays free, and name the free parameter.
-- **A3.2** Pin the free parameter to the value that makes the *quadratic term vanish*, and write $F$. Then check by direct substitution that all four requirements hold.
-- **A3.3** Report $F'(1)$, $F''(1)$, and $F'''(1)$. Explain why the third derivative is the one that proves the concavity really flips.
-- **A3.4** The family also contains a member with integer coefficients that still fails one of the requirements — the trap member $c=-4$. Compute its $F'''$ at $x=1$, factor $F$, and explain what has gone wrong: is $x=1$ an inflection there?
-- **A3.5** For your pinned $F$, find every critical point, classify each, and then explain why "$F$ is flat at $x=1$" is compatible with "$F$ is increasing through $x=1$."
-- **A3.6** Count: four conditions, five coefficients. State the general principle this illustrates about how many constraints a stationary inflection costs.
+**A3.** A device follows $Y(x)=Lx/(a+x)$ with positive constants. At input 4 the output is 30 and elasticity is $1/4$. Recover $a$ and $L$. Use the enzyme analogy to predict the input for 90% of capacity.
 
 <details>
-<summary>Check</summary>
+<summary>Hint</summary>
 
-Four conditions on five letters leaves one degree of freedom — check the count before solving. A stationary inflection is proved by the *odd* derivative that does not vanish; compute $F'''$ rather than arguing from the picture.
+Find elasticity symbolically. The ceiling cancels.
 
 </details>
 
-**A4.** Here is a piece of submitted work. A workshop produces widgets at $w = 4h$ from $h$ hours, and costs $C = 60 + 3w + \frac{w^2}{50}$ dollars.
+[Worked solution](solutions/14D-solutions.md#a3)
 
-> "Hours to widgets loses 4 widgets per hour, and widgets to dollars gains $\frac{w}{25}+3$ dollars per widget. So hours to dollars is the ratio:
-> $$\frac{dC}{dh} = \frac{dw/dh}{dC/dw} = \frac{4}{\frac{w}{25}+3}\ \text{dollars per hour.}$$
-> At $h=5$ that is about \$1.05 per hour."
-
-- **A4.1** Locate the error. Not the arithmetic — the *structure*. Say exactly which two operations were conflated.
-- **A4.2** Run the units of the submitted expression through the dimensional check, and state what kind of quantity it actually is.
-- **A4.3** Compute $\frac{dC}{dh}$ correctly by the chain, then again by substituting $w=4h$ into $C$ and differentiating in $h$. Show the two routes agree at $h=5$.
-- **A4.4** Explain, from the units, why the submitted number and the correct number cannot even be compared as "small."
-- **A4.5** Repair the student's claim so that it becomes true. State plainly whether the ratio they computed can be kept.
+**A4.** A cooling object falls from 90 °C to 60 °C in 5 min and to 45 °C in the next 5 min. Assume a constant resting level and exponential decay of the gap. Find the resting level and predict the reading after 15 min. Give a voltage model with zero resting level, initial voltage 8 V and the same fraction remaining every 5 seconds.
 
 <details>
-<summary>Check</summary>
+<summary>Hint</summary>
 
-The inversion of a chain reverses the order as well as inverting each link. Test any candidate repair by plugging $h=5$ and checking it lands on $\frac{76}{5}$ dollars per hour.
+Successive drops have the same ratio as successive gaps.
 
 </details>
 
-> Solutions: [Solutions](solutions/14D-solutions.md#basic-drills)
+[Worked solution](solutions/14D-solutions.md#a4)
 
----
+## Vocabulary
 
-## What We Just Did
+- **Reference value** · the value represented by 1 on a scaled axis.
+- **Dimensionless ratio** · a comparison in which the numerator and denominator have matching units.
+- **Elasticity** · the local percentage change in output per one percent change in input.
+- **Time constant** · the time for an exponentially decaying gap to reach $1/e$ of its initial size.
+- **Local agreement** · two models give the same value and slope at a chosen point, leaving their behaviour elsewhere open.
 
-```
-(1) Units: a derivative is y-units per x-unit. Write them first — they name the meaning.
-(2) Relations: "y is related to x" is a sentence missing its number — dy/dx,
-    in units of y per x, is that number. Sign = direction, size = strength, local at a point.
-(3) Motion: sign of v = direction; v and a same sign = speeding up.
-(4) Sign: f' is the arrow, f is the position — f' > 0 does not mean f > 0,
-    f' < 0 does not mean f < 0, f' = 0 means "flat here", never "zero" and never "stopped".
-(5) Jail: a letter means only what its lock says — lock the parameters, name the
-    driver, then read. Same formula, different lock = a different relation (the heater).
-(6) Duration: a total divided by a rate is a lifetime — a duration (response), never
-    a reversed clock; the minus shrinks the duration number, and it never crosses zero.
-(7) Patterns: the jail scales to every quantity — level vs flow, depth vs height,
-    price vs demand, mileage vs consumption; the sign flips the relation, never the
-    quantity's nature.
-(8) Drivers: the independent variable is a jail of its own — altitude, price, radius,
-    temperature, distance, dose; "per driver" is never automatically "per second."
-```
+## Where this leads
 
----
+In [14D1](14D1-derivative-interpretation.md), return to the sensor and ask what a slope means in volts per unit. In [14D2](14D2-advanced-derivative-interpretation.md), let two inputs move together and separate their contributions to revenue.
 
-## Today's Procedure
-
-| When you see... | Do this... |
-|:---|:---|
-| A derivative with real-world quantities | Write units first (y-units per x-unit), then sign, then size |
-| "How related is y to x?" | The relation is a function $y(x)$; its degree is $dy/dx$ with units [y/x] — sign = direction, size = strength |
-| A motion problem | Factor $v$ for turning points; compare signs of $v$ and $a$ for speeding/slowing |
-| A derivative sign tempting you to read the value | Two questions, two axes: "where does the number sit?" ($f$) vs "where is it going?" ($f'$) — all four position × direction combinations are legal |
-| One formula, several letters | Write the jail first: lock the parameters, name the driver and response — the lock carries the meaning, not the letter (the heater's $P=V^2/R$) |
-| A rate eating a total (tank, battery, trip, download) | Name the jail: the lifetime is a DURATION (a response), and the flowing clock is elsewhere — the minus shrinks the duration, never reverses time |
-| A quantity whose sign looks like its nature (depth, debt, deficit) | Split the axes: the minus in the VALUE is a real position (depth); the minus in the DEGREE is a direction — same symbol, two jobs |
-| A degree with a non-time driver (per km, per dollar, per meter of depth) | Name the driver: the units already say it — m²/m, L/km, kPa/m; "per X" means X is the jail, never a clock by default |
-
----
-
-## How to Read These Symbols
-
-| Symbol | Reads as | Meaning |
-|:---:|:---:|------|
-| $f'(x)$, $\frac{dy}{dx}$ | "f prime of x" / "d y d x" | instantaneous rate — y-units per x-unit |
-| $dy/dx$ | "d y d x" | the degree of relation between two domains — y-units per x-unit |
-| m/s, \$/unit, °C/km | "meters per second…" | the units that name the meaning of the derivative |
-| $v$, $a$ | "velocity" / "acceleration" | $s'$ and $s''$ — sign of $v$ = direction; $v$ and $a$ same sign = speeding up |
-| $f > 0$ vs $f' > 0$ | "the number sits above zero" vs "the number is going up" | position vs direction — independent axes |
-| locked $V = 120$ | "voltage frozen at 120" | a parameter — the lock that turns $P = V^2/R$ into $P(R)$ |
-
----
-
-## Terminology
-
-| What we call it | Math term | Notation |
-|:---:|:---:|:---:|
-| degree of relation between x and y | derivative of y with respect to x | $\frac{dy}{dx}$, units y/x |
-| moving forward / backward | sign of velocity | $v>0$ / $v<0$ |
-| where the number sits vs where it goes | sign of $f$ vs sign of $f'$ | $f>0$ / $f'>0$ |
-| freezing a letter | declaring a parameter | $V = 120$ fixed |
-| driver / response | independent / dependent variable | $P(R)$ with $V$ locked |
-| lifetime of a total under a rate | duration (a response, never a reversed clock) | $T(r) = \frac{400}{r}$, units time |
-| level vs flow | value (a position) vs degree (a rate) | $5\cdot10^6$ m³ vs $30$ m³/s |
-| the driver's identity | the independent variable's jail | per km, per \$, per kelvin — "per X" reads the jail |
+Later, [16C1](16C1-integral-interpretation.md) asks how much of a record a rate can recover. In [16C2](16C2-advanced-integral-interpretation.md), the decaying gap from the coffee cup reappears as the fraction of an energy deposit that survives until a deadline.

@@ -1,276 +1,57 @@
-# Solutions — 14D1: Derivative Interpretation
+# Solutions — 14D1 — What does a slope measure?
 
-> Back to [14D1 — Derivative Interpretation](../14D1-derivative-interpretation.md)
-## Basic Drills
+[Return to the chapter](../14D1-derivative-interpretation.md)
 
-### D1.
+## Basic drills
 
-> **Answer**: (a) mi/hr (b) \$/item (c) bacteria/min (d) N/m
+### B1
 
-**Lens reading**: four degrees of relation, four unit-names: distance to time, cost to items, population to time, force to distance. Each unit IS a relation, read aloud.
+Substitution gives $40+24-9=55$ L. The flow $8-2t$ is $2$ L/min. Its derivative is $-2$ L/min². The tank is still filling.
 
-### D2.
+### B2
 
-$v = 3(t-1)(t-3)$. The sign is negative between the roots.
+It descends. A small positive time step makes its negative velocity closer to zero, so speed decreases at 1 m/s².
 
-> **Answer**: backward on $1 < t < 3$
+### B3
 
-**Lens reading**: $v$'s sign is the direction of position's relation to time. Between the roots the relation is negative — each second buys negative meters — so the particle moves backward.
+The average is $12/4=3$ kg/m. The local value is $1+4=5$ kg/m. The far end is denser.
 
-### D3.
+### B4
 
-$L(x) = 1 + x$ at $a=0$: $e^{0.05} \approx 1.05$ (true $1.051271\ldots$). On $[0,0.05]$, $f''=e^x$ is largest at the right end: $M = e^{0.05} \approx 1.0513$. Bound: $\frac{1.0513}{2}(0.05)^2 \approx 0.00131$; true error $0.00127$ ✓.
+$\Delta U\approx0.4(-0.3)=-0.12$ V. The voltage falls.
 
-> **Answer**: $e^{0.05} \approx 1.05$, error $\le 0.00131$
+## Intermediate drills
 
-**Lens reading**: near 0, $e^x$'s degree of relation to $x$ is 1 — each unit of $x$ buys about one unit of $e^x$. The error bound prices the relation's curvature ($f''=e^x$) against the step squared.
+### I1
 
-### D4.
+The tangent gives $2.6+0.2(0.5)=2.7$ m. The exact value is $2.7-0.05(0.5)^2=2.6875$ m. The error is $+0.0125$ m.
 
-$f'(x) = 2x-4 < 0$ on $(-\infty,2)$ and $>0$ on $(2,\infty)$.
+### I2
 
-**(b)** Reversed relation on $(-\infty,2)$ — each unit of $x$ buys a loss of $f$; forward on $(2,\infty)$ — each unit buys a gain; the degree vanishes at $x=2$, where the relation pauses at the minimum.
+$t(4-t)=0$ gives 0 and 4 s. Velocities are $+4$ and $-4$ m/s. Both speeds are 4 m/s.
 
-> **Answer**: (a) $f$ decreases on $(-\infty,2)$, increases on $(2,\infty)$, minimum at $x=2$; (b) reversed → forward, degree zero at $x=2$
+### I3
 
-**Lens reading**: $f' = 2x-4$ is $f$'s degree of relation to $x$ — negative where each unit of $x$ buys less $f$ (falling), positive where it buys more (rising), zero at $x=2$ where the relation pauses at the minimum.
+$12/(I+2)^2=(12/16)/4$ requires $(I+2)^2=64$. Only $I=6$ is admissible.
 
-### D5.
+### I4
 
-$\frac{dA}{dr} = 2\pi r = 6\pi \approx 18.85$ at $r=3$.
+There are about $2000(0.3)=600$ waiting. Expect $2000(0.06)(0.25)=30$ arrivals, about $30/600=5\%$ of those waiting.
 
-> **Answer**: $6\pi$ cm² per cm — the circumference; each extra cm of radius adds ≈ 18.85 cm² of area
+## Advanced drills
 
-**Lens reading**: the circle's area relates to its radius at degree $6\pi$ — each cm of radius buys $6\pi$ cm², and that degree is the circumference: growth enters through the boundary.
+### A1
 
-### D6.
+$x=t^2$ has velocity $2t$, which changes sign. For $x=t^3$ the velocity $3t^2$ is positive on both sides. Both pause at zero.
 
-$C'(q) = 0.2q+1$, so $C'(10) = 3$ \$/unit. $C(10) = 70$; estimate $C(11) \approx 73$. Exact $C(11) = 73.1$; actual jump $= 3.1$. The $0.1$ gap is $\frac12 C''(10)\cdot 1^2 = \frac12(0.2) = 0.1$ ✓.
+### A2
 
-> **Answer**: $C'(10) = \$3$/unit; estimate \$73 vs exact \$73.10
+Net flow is $10(0.6-0.1t)=6-t$. Adding 4 gives $10-t$ cubic metres per minute. It ranges from 10 to 2 and stays feasible.
 
-**Lens reading**: $C'(10)=3$ is cost's degree of relation to quantity — the next item buys \$3 of cost. The exact difference \$3.10 shows the relation strengthening as $q$ moves: the degree itself grows, and that growth is $C''$.
+### A3
 
-### D7.
+The cut has mass $3s+0.1s^2$. The error is $0.1s^2$ kg, so $0.1s^2\le0.001$ gives $0\le s\le0.1$ m.
 
-$\frac{dK}{dv} = mv = 2\cdot 4 = 8$; units $\mathrm{J}/(\mathrm{m/s}) = \mathrm{kg\,m/s}$.
+### A4
 
-> **Answer**: 8 kg·m/s — momentum; "each m/s of speed buys 8 J/(m/s) of kinetic energy"
-
-**Lens reading**: $\frac{dK}{dv} = mv = 8$ is energy's degree of relation to speed — each m/s of speed buys 8 kg·m/s of energy, and that degree has a name: momentum.
-
-### D8.
-
-$\frac{dV}{dr} = 4\pi r^2 = 16\pi \approx 50.3$ at $r=2$.
-
-> **Answer**: $16\pi$ cm³ per cm — the sphere's surface area
-
-**Lens reading**: the sphere's volume relates to its radius at degree $16\pi$ — each cm of radius buys $16\pi$ cm³, and the degree is the surface area: the boundary through which growth arrives.
-
-### D9.
-
-$AC'(q) = 1 - \frac{25}{q^2} = 0$ → $q=5$. $AC(5) = 20$. Total cost $C = q\cdot AC = 10q+q^2+25$, so $MC = C' = 10+2q = 20$ at $q=5$ ✓.
-
-> **Answer**: minimum of $AC$ at $q=5$, value 20; $MC(5)=20=AC(5)$
-
-**Lens reading**: average cost's relation to $q$ is $(MC-AC)/q$ — negative while the next unit is cheaper than the average (drag), zero where they meet at $q=5$ (the relation pauses at the average's minimum), positive after.
-
-### D10.
-
-$q=60$, $E = \frac{20}{60}(-2) = -\frac23$. $|E| < 1$ → inelastic.
-
-> **Answer**: $E = -\frac23$ (inelastic) — a price rise increases revenue
-
-**Lens reading**: $E=-\frac23$ is demand's percentage degree of relation to price — 1% of price buys only $\frac23$% of demand, so price and revenue are still related forward: raise the price.
-
-### D11.
-
-**(a)** $\frac{dd}{df}$ — **km/L**: "each liter of fuel buys $\frac{dd}{df}$ kilometers of driving" (its reciprocal, L/km, is the same relation read from the other direction — consumption).
-
-**(b)** $\frac{dm}{dV}$ — **kg/m³**: "each cubic meter of the substance carries $\frac{dm}{dV}$ kilograms" — density is a degree of relation between mass and volume.
-
-**(c)** $\frac{dC}{dq}$ — **\$/item**: "each extra item costs about $\frac{dC}{dq}$ dollars" — marginal cost is a degree of relation between cost and quantity.
-
-> **Answer**: km/L (mileage) · kg/m³ (density) · \$/item (marginal cost) — three relations, three named degrees
-
-**Lens reading**: three relations, three named degrees — km/L, kg/m³, \$/item. Each is "how much B per unit A", and each name is a unit: the relation's signature.
-
----
-
-## Advanced Drills
-
-### A1.
-
-$\Delta A = \pi(r+dr)^2 - \pi r^2 = \pi\big(r^2 + 2r\,dr + (dr)^2\big) - \pi r^2 = 2\pi r\,dr + \pi(dr)^2$.
-
-Divide by $dr$ and let $dr\to 0$: $\frac{dA}{dr} = 2\pi r$. The ring picture: the added area is a band of length $2\pi r$ (the circumference) and width $dr$ — area $2\pi r\,dr$. The leftover $\pi(dr)^2$ is a tiny corner square, negligible because it is *quadratic* in $dr$: shrinking $dr$ by 10 shrinks the band by 10 but the corner by 100.
-
-> **Answer**: $\frac{dA}{dr}=2\pi r$; ring area = circumference × width, corner term vanishes
-
-**Lens reading**: area's degree of relation to radius is the circumference — growth enters through the boundary, and the leftover corner $(dr)^2$ is the second-order term the local relation ignores.
-
-### A2.
-
-**(a)** $\Delta V = \frac{4}{3}\pi\big[(r+dr)^3 - r^3\big] = \frac{4}{3}\pi\big[3r^2 dr + 3r(dr)^2 + (dr)^3\big]$. The leading term is $4\pi r^2\,dr$ — a shell of area $4\pi r^2$ and thickness $dr$.
-
-**(b)** With half-side $u = \frac{s}{2}$: $V = 8u^3$, so $\frac{dV}{du} = 24u^2 = 6(2u)^2 = 6s^2$ — the full surface area. The difference: growing $s$ by $ds$ moves only **3 faces** outward (the cube thickens on three sides), adding $3s^2 ds$; growing the half-side moves **all 6 faces** outward by $du$ each, adding $6s^2\,du$. The derivative measures whichever growth direction you feed it.
-
-> **Answer**: shell volume $4\pi r^2 dr$; half-side derivative = $6s^2$ = full surface area
-
-**Lens reading**: the degree of relation between volume and a growth dimension is the surface facing that dimension. Grow the side and 3 faces answer ($3s^2$); grow the half-side and all 6 do ($6s^2$) — which boundary the relation sees depends on which driver you choose.
-
-### A3.
-
-**(a)** $\frac{dK}{dt} = \frac{dK}{dv}\cdot\frac{dv}{dt} = mv\cdot a$. With $F=ma$: $\frac{dK}{dt} = Fv$.
-
-**(b)** $\big[\frac{dK}{dv}\big] = \frac{\mathrm{J}}{\mathrm{m/s}} = \mathrm{kg\,m/s}$ — momentum. $\big[\frac{dK}{dt}\big] = \frac{\mathrm{J}}{\mathrm{s}} = \mathrm{W}$ — power.
-
-**(c)** Power is force × velocity because both factors scale the delivery rate: twice the force delivers twice the energy per second, and twice the speed covers twice the distance per second, so twice the work per second.
-
-**(d)** Degree to $v$: "each m/s of speed buys $mv$ J/(m/s) of kinetic energy" — momentum. Degree to $t$: "each second buys $Fv$ joules" — power. One quantity, two drivers, two named degrees.
-
-> **Answer**: $\frac{dK}{dt} = Fv$; units momentum vs power; power = force × velocity
-
-**Lens reading**: kinetic energy is related to speed with degree momentum ($mv$), and to time through the chain: momentum × acceleration = $Fv$, power. Two drivers, one chain, two named degrees.
-
-### A4.
-
-**(a)** Tangent at 0: $f'(0)=\cos 0=1$, so $L(x) = x$. $\sin(0.2) \approx 0.2$ (true $0.198669$).
-
-**(b)** $\sin x = x - \frac{x^3}{3!}\cos c$ for some $c$ between 0 and $x$, so $|R| \le \frac{|x|^3}{6}$ since $|\cos c|\le 1$. The error is **cubic** because the $x^2$ term of the Taylor expansion is zero — sine is odd. At $x=0.2$: bound $\frac{0.008}{6} \approx 0.00133$; true error $0.00133$ ✓.
-
-**(c)** The bound blows up like $|x|^3/6$, and for $x=2$ it is $\frac83 \approx 1.33$ — the tangent model is useless far from 0 (and indeed $\sin 2 \approx 0.91$).
-
-> **Answer**: $\sin 0.2 \approx 0.2$ with error $\le \frac{0.2^3}{6} \approx 0.00133$; the model is local
-
-**Lens reading**: near 0, sine's degree of relation to $x$ is 1 and almost uniform — but only locally. The cubic error is the relation's curvature: sine bends, and far from 0 the local degree stops describing the relation.
-
-### A5.
-
-$MC = 3q^2-18q+30$, $AC = q^2-9q+30+\frac{25}{q}$.
-
-$MC = AC$ → $2q^2 - 9q - \frac{25}{q} = 0$ → $2q^3 - 9q^2 - 25 = 0$. Factor: $(q-5)(2q^2+q+5) = 0$. The quadratic has discriminant $1-40<0$ — only $q=5$ is real.
-
-Verify minimum: $AC'(q) = 2q-9-\frac{25}{q^2}$; at $q=5$: $10-9-1=0$ ✓. $AC'' = 2+\frac{50}{q^3} > 0$ → minimum.
-
-Interpretation: at $q=5$, $MC = AC = 15$ — the next unit costs exactly what units cost on average. Below 5 each new unit is cheaper than the average and drags it down; above 5 each new unit is dearer and pushes the average up.
-
-> **Answer**: $q=5$, $MC=AC=15$ = minimum average cost
-
-**Lens reading**: the average's relation to quantity pauses exactly where the next unit's degree (MC) equals the average itself. Below, the next unit is cheaper and drags the average down; above, dearer and pushes it up — the relation's direction flips at $q=5$.
-
-### A6.
-
-**(a)** Product rule: $R'(p) = q + p\,q' = q\left(1 + \frac{p\,q'}{q}\right) = q\,(1+E)$.
-
-**(b)** $q=500-10p$: $R' = 500-20p = 0$ → $p=25$, $q=250$, $R=\$6250$.
-
-**(c)** With $q>0$, $R'=0 \iff E=-1$. Left of the peak ($E>-1$, inelastic) a price rise gains more per unit than it loses in volume; right of the peak ($E<-1$, elastic) it loses more volume than it gains.
-
-> **Answer**: $R'=q(1+E)$; max revenue at $p=25$, where $E=-1$
-
-**Lens reading**: revenue's degree of relation to price is the direct relation (volume at the current price, $q$) plus the indirect one (volume's own negative relation to price, $p\,q'$). At $E=-1$ the two relations cancel — revenue's relation to price pauses at the peak.
-
-### A7.
-
-**(a)** $\frac{dT}{dh} = -6.5$ °C/km. Per 100 m: $-0.65$ °C.
-
-**(b)** "Each kilometer higher, the air is 6.5 °C colder."
-
-**(c)** $20 - 6.5h = 0$ → $h = \frac{20}{6.5} \approx 3.08$ km.
-
-**(d)** At $h=1$: the number sits positive ($T = 13.5$ °C) while the arrow points down ($T' = -6.5$ °C/km) — "above zero, sinking." The value crosses zero at $h \approx 3.08$ km (freezing); the degree stays $-6.5$ throughout.
-
-> **Answer**: $-6.5$ °C/km ($-0.65$ °C per 100 m); freezing at ≈ 3.08 km
-
-**Lens reading**: temperature's degree of relation to altitude is $-6.5$ °C/km — a uniform relation: every kilometer buys 6.5 °C of cold. The freezing altitude is where the relation has run its course ($T=0$).
-
-### A8.
-
-**(a)** $m$ constant: $F = \frac{dp}{dt} = \frac{d}{dt}(mv) = m\frac{dv}{dt} = ma$.
-
-**(b)** $m(t)$ changing: $F = m\frac{dv}{dt} + v\frac{dm}{dt}$. First term: accelerating the mass that is already here. Second term: the momentum carried by the mass flow — mass leaving at speed $v$ subtracts momentum like money leaving an account. (The precise rocket story — the exhaust leaves at $v-u$, so the true thrust is $-u\frac{dm}{dt}$ — is worked out in [14D1B A1](../14D1B-product-quotient-interpretation.md#advanced-drill).)
-
-> **Answer**: $F=ma$; two channels: accelerate-current-mass + momentum-of-mass-flow (frame question → 14D1B A1)
-
-**Lens reading**: momentum's degree of relation to speed is the mass; its degree to mass is the velocity of the exchanged mass. The two channels are those two relations — and the full rocket story (the frame question, thrust $-u\dot m$) lives in 14D1B A1.
-
-### A9.
-
-The exact direction is: $f'(x) > 0$ on an interval ⟹ $f$ increasing there. The converse is false. For $f(x)=x^3$, $f'(0)=0$ but the function is increasing *everywhere*: between any two points $a<b$ there is a $c$ with $\frac{f(b)-f(a)}{b-a} = f'(c) = 3c^2 \ge 0$, and the quotient is positive whenever $a<b$. A zero derivative at a single point cannot force a flat spot — flatness needs the derivative zero on a whole interval. So "$f'=0$" is only a *candidate flag* for an extremum, and "$f'>0$" is a sufficient, not necessary, test.
-
-> **Answer**: $f'>0$ ⟹ increasing is exact; the converse fails at single points like $x=0$ of $x^3$
-
-**Lens reading**: $f'>0$ means the relation to $x$ is positive everywhere — each unit of $x$ buys more $f$. The converse fails at single points: the relation can pause for an instant ($x^3$ at 0) without ever reversing.
-
-### A10.
-
-$\frac{dV}{dr} = 2\pi r h = 2\pi(3)(10) = 60\pi \approx 188.5$ cm³ per cm — the **lateral surface** (the wrapped band around the cylinder).
-
-$\frac{dV}{dh} = \pi r^2 = 9\pi \approx 28.3$ cm³ per cm — the **base disk**.
-
-> **Answer**: $60\pi$ = lateral area (band), $9\pi$ = base area (disk)
-
-**Lens reading**: the cylinder's volume relates to radius through the lateral band ($2\pi rh$) and to height through the base disk ($\pi r^2$) — two drivers, two boundaries, and each degree is the surface facing that driver.
-
-### A11.
-
-**(a)** $\frac{dq}{dp} = -2$ units/\$ everywhere. $\frac{dp}{dq} = -\frac12$ \$/unit. Product: $(-2)\cdot(-\frac12) = 1$ ✓ — reciprocals, as the two directions of a relation locally always are.
-
-**(b)** "Each dollar of price costs 2 units of demand." "Each unit of demand the market is asked to absorb requires lowering the price by half a dollar." Same relation, two directions, two different numbers.
-
-**(c)** At $p=20$: $q=60$, $E = \frac{20}{60}(-2) = -\frac23$. Reading: "1% of price buys $-\frac23$% of demand" — a scale-free degree of relation. The raw $-2$ units/\$ is glued to dollars and units, so it cannot be laid next to $-6.5$ °C/km; the percentage form strips the domains and leaves only the strength of the relation.
-
-> **Answer**: $-2$ units/\$ ↔ $-\frac12$ \$/unit (reciprocals); $E = -\frac23$
-
-**Lens reading**: demand's relation to price is $-2$ units/\$; price's relation to demand is $-\frac12$ \$/unit — one relation, two directions, reciprocals. The percentage form $E=-\frac23$ is the scale-free strength, comparable across domains.
-
----
-
-## Deep Insight
-
-### DI1.
-
-For all $a,x$: $f(x)-f(a) = f'(a)(x-a)$, i.e. $\frac{f(x)-f(a)}{x-a} = f'(a)$ — the secant slope between any two points equals the slope at $a$. Holding $a$ fixed, the right side is constant in $x$, so $f$ is a straight line: $f(x) = mx+b$ (with $m = f'(a)$) — affine, so $f'' = 0$ everywhere. Conversely, if $f(x) = mx+b$, then $L_a(x) = f(a)+m(x-a) = ma+b+mx-ma = mx+b = f(x)$ ✓.
-
-The error bound in Example 1: $|f-L| \le \frac{M}{2}(x-a)^2$ with $M = \max|f''|$ — it vanishes for every $a,x$ exactly when $f''=0$ everywhere. The tangent model is perfect precisely for curvature-free functions: **all linearization error lives in $f''$.** That is why the bound is quadratic — it is the second derivative's fingerprint.
-
-> **Answer**: exactly the affine functions $f(x)=mx+b$ ($f''=0$); the error lives entirely in $f''$
-
-**Lens reading**: the tangent model claims $f$'s relation to $x$ is uniform — degree $f'$ constant. That holds exactly for affine $f$: any curvature means the relation's strength varies, and the linearization error is that curvature, priced by the squared step.
-
----
-
-## Answer Check
-
-| Problem | Answer |
-|:---:|:---|
-| P1 | L/min · people/yr · °C/m · kg/item |
-| P2 | turn $t=2,4$; speed flip $t=3$ |
-| P3 | $\sqrt{9.3}\approx3.05$, err $\le 0.000417$ |
-| P4 | \$44/unit · ≈\$668 vs 669 · $q=12$ |
-| P5 | $100\pi$ · $8/(100\pi)\approx0.0255$ cm/s |
-| P6 | $E=-1.5$, $-0.25$ · max rev \$5000 at $p=25$ |
-| D1 | mi/hr · \$/item · bacteria/min · N/m |
-| D2 | $(1,3)$ |
-| D3 | $1.05$, err $\le 0.00131$ |
-| D4 | dec→inc at 2; reversed→forward, degree zero at 2 |
-| D5 | $6\pi$ = circumference |
-| D6 | \$3/unit · ≈\$73 vs \$73.10 |
-| D7 | 8 kg·m/s = momentum (energy's degree to speed) |
-| D8 | $16\pi$ = surface area |
-| D9 | $q=5$, value 20, $MC=AC$ |
-| D10 | $E=-\frac23$ inelastic |
-| D11 | km/L · kg/m³ · \$/item |
-| A1 | $2\pi r$; corner $(dr)^2$ vanishes |
-| A2 | $4\pi r^2 dr$; half-side gives $6s^2$ |
-| A3 | $\frac{dK}{dt}=Fv$; power; two degrees, two drivers |
-| A4 | err $\le 0.00133$; local only |
-| A5 | $q=5$, $MC=AC=15$ |
-| A6 | $R'=q(1+E)$; $p=25$ |
-| A7 | $-0.65$ °C/100m; ≈3.08 km; proportional·reversed |
-| A8 | $F=ma$; channels $m\dot v + v\dot m$ (frame question → 14D1B A1) |
-| A9 | converse fails; $f'=0$ is only a flag |
-| A10 | $60\pi$ lateral · $9\pi$ base |
-| A11 | $-2$ units/\$ ↔ $-\frac12$ \$/unit; $E=-\frac23$ |
-| DI1 | affine functions $f=mx+b$ — $f''=0$ everywhere |
+$x=t^2-2t$ has velocity $2(t-1)$ and ends at 0. The position $y=1+(t-1)|t-1|$ has derivative $2|t-1|$, including zero at 1, and ends at 2. Speed loses direction.

@@ -1,552 +1,239 @@
-# Session 14D1: Derivative Interpretation — Reading Reality Through Rates
+# Session 14D1 — What does a slope measure?
 
-**Phase 2 — Classical Techniques | 60 min**
+**Phase 2 · Calculus in context · 60 min**
 
-*14D trained you to read a single derivative: its units, its sign, its size, and the shape of a power relation. This session reads what a derivative **builds**: the tangent as the best local model, the boundary of a growing shape, the next unit's cost, two laws inside one function, and the percentage strength of a demand relation. Every example here is 14D's relation lens pointed at a new target — name the driver and the response, read the degree, then ask what that degree **builds**.*
+**14D1** · [14D2 — Which changes reach the output?](14D2-advanced-derivative-interpretation.md) · [16C1 — What can a rate recover?](16C1-integral-interpretation.md) · [16C2 — What belongs in each slice?](16C2-advanced-integral-interpretation.md)
 
-**Prerequisites**: 14D (units & relations), 14A (basic derivatives), 14B (product/chain rules), 14C (higher derivatives), 15A (curve analysis)
+A technician reports that a reservoir is “filling at 4.” Before you size a pump, you need to know whether the sensor measures depth or volume, and which time unit the technician used. Start with a depth sensor.
 
-*Prerequisite for: [14D2 — Advanced Derivative Interpretation](14D2-advanced-derivative-interpretation.md), [14D1A — Implicit Relations](14D1A-derivative-interpretation.md), [14D1B — Product & Quotient Rules](14D1B-product-quotient-interpretation.md)*
+*Before you start* · Use the power rule and tangent lines from [14A](14A-derivative-fundamentals.md). Keep a column for units beside your calculations.
 
-> 💡 **Stuck?** Every problem has a collapsible **Hint** below it — click it only when you need a nudge.
+## 1. Can the water rise while the pump slows down?
 
----
+A vertical tank has a horizontal cross section of $10$ square metres. Its depth in metres after $t$ minutes is $h(t)=1+0.6t-0.05t^2$ for $0\le t\le 8$. There is one inlet and one outlet. A sensor reads 2.6 m at minute 4. Does that tell us which way the water is moving?
 
-## Part A: The Geometric Lens — The Tangent Is the Best Local Model
+Compare the readings on either side. At minutes 3 and 5 they are 2.35 and 2.75 m. The average rise is $(2.75-2.35)/2=0.20$ m/min. To isolate minute 4, shrink a forward step $s$.
 
-> **The procedure**: Near a point, the function IS (almost) its tangent line. Replace the function with the line, compute, and bound how wrong you are.
+$$
+\frac{h(4+s)-h(4)}{s}=0.2-0.05s \longrightarrow 0.2.
+$$
 
----
+The two answers agree here because the symmetric difference of a quadratic cancels its quadratic term. A one-minute **forward** step gives only 0.15 m of rise.
 
-## Example 1: Linearization — Engineering's Favorite Approximation
+![Depth peaks at minute six while the depth rate crosses zero]({{graph:14d1-depth}})
 
-The tangent line at $x=a$: $L(x) = f(a) + f'(a)(x-a)$. It is the **best linear model** of $f$ near $a$.
+*Read across at minute 4.* The depth curve still climbs. Its slope has already fallen from 0.6 to 0.2 m/min. At minute 6 the inlet and outlet balance. The water is deepest just then.
 
-Estimate $\sqrt{4.1}$ using $f(x)=\sqrt{x}$ at $a=4$:
-1. $f(4)=2$, $f'(x) = \frac{1}{2\sqrt{x}}$, so $f'(4) = \frac14$.
-2. $L(x) = 2 + \frac14(x-4)$.
-3. $L(4.1) = 2 + \frac{0.1}{4} = 2.025$. True value: $2.024845\ldots$
+Volume is $V=10h$, so $V'(4)=10(0.2)=2$ cubic metres per minute. That is **net** inflow. An inlet of 5 and an outlet of 3 would fit. So would 12 and 10. If the outlet stays at 4 cubic metres per minute, the inlet slows from 10 to 6 over the first four minutes and the water still rises. Without a second meter, a falling net rate alone cannot tell us whether the pump slowed.
 
-**How wrong?** The error is controlled by $f''$: $|f(4.1)-L(4.1)| \le \frac{M}{2}(0.1)^2$ where $M$ is the largest $|f''|$ on $[4,\,4.1]$. Here $f'' = -\frac{1}{4x^{3/2}}$, max magnitude at $x=4$: $M=\frac{1}{32}$. Bound: $\frac{1}{64}\cdot 0.01 \approx 0.000156$ — and the true error is $0.000154$. ✓
+## 2. Can a cart travel faster with negative acceleration?
 
-**The insight**: the error is **quadratic** in the step. Ten times smaller step → a hundred times smaller error. Engineers linearize because the price of the approximation is known and tiny when $f''$ is small.
+A cart travels along a rail. Its position in metres is $x(t)=8+4t-t^2$ for the first four seconds. Mark the positive direction to the right.
 
-![Linearization: tangent approximates sqrt near 4]({{graph:14d1-03-linearization}})
+| Time (s) | Position (m) | Velocity (m/s) | Acceleration (m/s²) |
+|---|---|---|---|
+| 1 | 11 | 2 | −2 |
+| 2 | 12 | 0 | −2 |
+| 3 | 11 | −2 | −2 |
 
-*Graph 14D1-1: The tangent at $x=4$ and the zoom showing the gap at $x=4.1$ — error ≈ 0.00015, exactly the size the $f''$ bound predicts.*
+The two visits to 11 m look identical in a photograph. Differentiating gives $v=4-2t$, so the second visit is leftward. At $t=3$, another tenth of a second changes velocity from $-2$ to $-2.2$ m/s. Speed increases.
 
-**Lens reading**: the true relation $f \leftrightarrow x$ has a degree that changes from point to point; the tangent replaces it with a *uniform* relation — a constant degree $f'(a)$ — over one small step. The error is the price of that uniformity: the relation's curvature ($f''$) times the step squared. Engineers trust the swap because both the local degree and the curvature are known, and the price is quadratic.
+![Signed velocity descends through zero and speed turns upward]({{graph:14d1-cart}})
 
----
+*Cover the right panel.* Reflect the part below zero upward to predict speed. The corner at 2 s belongs to speed. The velocity still has a well-defined slope there.
 
-## Example 2: Reading the Derivative's Graph — The Story of $f'$
+For $v\ne 0$, equal signs of $v$ and $a$ mean increasing speed. At a stop, inspect both sides. Compare this with the tank. A zero rate can occur at a large value of the original quantity.
 
-Given the graph of $f'(x) = 2x-4$ (a line), read the story of $f$ without knowing $f$:
+## 3. How much does a sensor reading tell us?
 
-- $f'(x) < 0$ on $(-\infty, 2)$: $f$ falls. $f'(x) > 0$ on $(2,\infty)$: $f$ rises. $f'(2)=0$: flat.
-- So $f$ has a **minimum** at $x=2$.
-- $f'$ itself is rising everywhere (its slope is $2>0$) → $f'' = 2 > 0$ → $f$ is concave up everywhere.
+A light sensor produces $U(I)=6I/(I+2)$ volts for light level $I\ge0$ measured in calibrated units. At $I=2$ the output is 3 V. At $I=10$ it is 5 V. Which setting makes a small change easier to detect?
 
-Two layers, two readings: the **height** of the $f'$ graph tells where $f$ rises/falls; the **slope** of the $f'$ graph tells where $f$ bends. A derivative graph is read twice — once as a sign chart, once as a slope.
+$$
+U'(I)=\frac{6(I+2)-6I}{(I+2)^2}=\frac{12}{(I+2)^2}.
+$$
 
-![Reading f′ twice: height gives direction, slope gives bending]({{graph:14d1-08-sign-story}})
+At 2 the gain is $0.75$ V per unit. At 10 it is $1/12$ V per unit. The same small light change gives roughly nine times as much signal at the lower setting.
 
-*Graph 14D1-2: One derivative graph, two readings. Left — read by **height**: $f'<0$ means $f$ falls, $f'>0$ means $f$ rises, and $f'=0$ marks the turn. Right — read by **slope**: because $f'$ climbs steadily ($f''=2>0$), the $f$ that produced it is concave up, so $x=2$ is a minimum and not a maximum.*
+![A saturating response and its tangent near light level two]({{graph:14d1-sensor}})
 
-> **How to think**: "Where is $f'$ positive?" is a question about $f$'s direction. "Where is $f'$ rising?" is a question about $f$'s curvature. Always know which of the two questions you are answering.
+*Try a step of 0.2 from 2.* The tangent predicts $3+0.75(0.2)=3.15$ V. The model gives $22/7\approx3.143$ V. The slope falls throughout the step, so the initial slope overstates the gain. For a step all the way to 10 the tangent predicts 9 V, beyond the 6 V ceiling.
 
-**Lens reading**: $f'(x)$ is the degree of $f$'s relation to $x$. A negative degree is a *reversed* relation — each unit of $x$ buys a loss of $f$; a positive degree is a forward one. The slope of the $f'$ graph is the second degree — how fast the relation itself strengthens — so one derivative graph is two relations stacked: read once by height, once by slope.
+## 4. How heavy is the cable near the cut?
 
----
+The first $x$ metres of a cable have mass $M(x)=2x+0.1x^2$ kilograms, measured from the left end. A five-metre length has mass 12.5 kg. Should a technician expect the next 10 cm to add 0.25 kg?
 
-## Part B: The Derivation Lens — Differentiating a Formula Creates Meaning
+That estimate uses the average $M(5)/5=2.5$ kg/m. The next piece comes from the thick end. Its local mass per metre is $M'(5)=2+0.2(5)=3$ kg/m. The estimate becomes $3(0.1)=0.30$ kg. Subtraction gives $M(5.1)-M(5)=0.301$ kg.
 
-> **The procedure**: Take a formula you trust from science, engineering, or economics. Differentiate it. The derivative is never just a computation — it is a new law with its own name and its own picture.
+![Slope from the origin and tangent at five metres give distinct mass densities]({{graph:14d1-cable}})
 
----
+*Compare the lines at 5 m.* Both pass through the same point. The line from the origin describes all five metres. The tangent describes the cut. In 16C1 we will start with a density profile and weigh a piece anywhere along the cable.
 
-## Example 3: Growing Round Objects — The Derivative of Area Is the Boundary
+## 5. What does a steep probability curve predict?
 
-Circle: $A = \pi r^2$. Differentiate: $\frac{dA}{dr} = 2\pi r$ — the **circumference**.
+Let $F(t)=1-e^{-t/4}$ be the fraction of parcels delivered within $t\ge0$ hours. Around hour 4, how many of 1,000 parcels should arrive in the next six minutes?
 
-Sphere: $V = \frac{4}{3}\pi r^3$. Differentiate: $\frac{dV}{dr} = 4\pi r^2$ — the **surface area**.
+Six minutes is 0.1 h. The slope $F'(4)=e^{-1}/4\approx0.092$ per hour gives about $1000(0.092)(0.1)=9.2$ arrivals. The exact expected count is $1000e^{-1}(1-e^{-0.025})\approx9.08$.
 
-**Why this is not a coincidence**: grow the circle from radius $r$ to $r+dr$. The added area is a thin ring of circumference $2\pi r$ and width $dr$: $\Delta A \approx 2\pi r\,dr$. Divide by $dr$: exactly $\frac{dA}{dr} = 2\pi r$. Growth happens **on the boundary**, and the derivative measures that boundary.
+The slope uses the original 1,000 parcels as its reference. Among parcels still waiting at hour 4, the fraction delivered over the same interval is $1-e^{-0.025}\approx2.47\%$. Changing the reference group changes the question.
 
-**The shape underneath**: $A = \pi r^2$ — the degree $2\pi r$ *grows* with $r$: the boundary lengthens as the driver grows. That is why a bigger circle buys more area per extra meter.
+## What we just did
 
-Cube sanity check: a cube of side $s$ has $V=s^3$, so $\frac{dV}{ds} = 3s^2$ — *not* $6s^2$. Why? Growing the side by $ds$ thickens only 3 of the 6 faces. If instead the cube grows by its **half-side** $u = s/2$, then $V = 8u^3$ and $\frac{dV}{du} = 24u^2 = 6s^2$ — the full surface area. The derivative with respect to *which* growth dimension you use sets the meaning. (This is a preview of A2.)
+| What moves along the horizontal axis? | What accumulates? | What does the slope give? |
+|---|---|---|
+| Time | Water volume | Net flow in cubic metres per minute |
+| Time | Signed position change | Velocity in metres per second |
+| Cable length | Mass | Local density in kilograms per metre |
+| Deadline | Delivered fraction | Probability density per hour |
 
-![The cube check: the driver decides how many faces count]({{graph:14d1-09-cube-driver}})
+The sensor adds a different use. Light is a setting we vary, and the slope measures how strongly the device responds. A clock is optional.
 
-*Graph 14D1-3: The cube check, drawn ($V=s^3$). Left — differentiating with respect to the side $s$ moves only the three faces whose normals point along $+x,+y,+z$, so the degree reads $3s^2$ (the dashed face is the hidden one, $z=s$). Right — differentiating with respect to the half-side $u=s/2$ moves both faces of every pair, so the very same solid reads $24u^2 = 6s^2$. The driver decides how many faces count.*
+For a small step, write $\Delta y\approx y'(a)\Delta x$. Read the units after multiplication. Check whether the slope rises or falls over the proposed interval before trusting the estimate.
 
-![Circle: ring area = circumference × dr]({{graph:14d1-04-circle-ring}})
+**Checkpoint.** A display shows a positive value, a negative slope and a positive second derivative. Sketch it. One possibility is $y=e^{-x}$. The display is falling more slowly as time passes.
 
-*Graph 14D1-4: The ring of width $dr$ has area ≈ $2\pi r\,dr$ — differentiating area gives the circumference.*
+## Basic drills
 
-![Sphere: shell volume = surface area × dr]({{graph:14d1-05-sphere-shell}})
-
-*Graph 14D1-5 (3D): A spherical shell of thickness $dr$ has volume ≈ $4\pi r^2\,dr$ — differentiating volume gives the surface area.*
-
-**Lens reading**: volume's degree of relation to a growth dimension is always the boundary facing that dimension. Choosing the driver is 14D's frame question: respect the side and only 3 faces answer ($3s^2$); respect the half-side and all 6 do ($6s^2$). Same object, different driver, different degree — the relation reads whichever driver you feed it.
-
----
-
-## Example 4: Marginal Cost — The Cost of the Next Unit
-
-$C(q) = q^2 + 4q + 144$ (dollars, $q$ = units produced).
-
-- $C'(q) = 2q + 4$ is **marginal cost**: the rate at which cost grows with each extra unit.
-- At $q=12$: $C'(12) = 28$ \$/unit. Sentence: "at 12 units, the next unit costs about \$28."
-- Check against the real next unit: $C(12)=336$, $C(13)=365$, actual increase \$29. The \$1 gap is the second-order effect ($\frac12 C'' \approx \frac12\cdot2 = 1$) — the marginal cost is a local slope, the actual jump is the slope plus curvature.
-
-**Marginal meets average**: average cost $AC = \frac{C(q)}{q} = q + 4 + \frac{144}{q}$.
-
-Set $MC = AC$: $2q+4 = q+4+\frac{144}{q}$ → $q^2 = 144$ → $q=12$. At $q=12$ both equal 28.
-
-**The law**: marginal cost crosses average cost exactly at the average's minimum. Check: $AC'(q) = 1 - \frac{144}{q^2} = 0$ at $q=12$. ✓ (The tangent's slope at the crossing equals the average height — that can only happen where the average stops falling.)
-
-![Marginal cost as tangent slope; MC crosses AC at AC's minimum]({{graph:14d1-06-marginal-cost}})
-
-*Graph 14D1-6: Left — the cost curve with its tangent at $q=12$; the tangent's slope is the cost of the next unit. Right — $MC$ and $AC$ cross at the minimum of $AC$.*
-
-**Lens reading**: $MC$ is the degree of the cost–quantity relation at the margin; $AC$ is the *uniform* degree that would deliver the same total cost spread over all units. They meet exactly where the average's relation to $q$ pauses: the next unit costs what units cost on average — and from that point the average turns upward.
-
----
-
-## Example 5: Physics — One Function, Two Meanings
-
-Kinetic energy $K = \frac12 mv^2$ (joules).
-
-**Differentiate with respect to $v$** (mass fixed): $\frac{dK}{dv} = mv$ — **momentum** ($p = mv$).
-
-**Differentiate with respect to $t$** (chain rule): $\frac{dK}{dt} = mv\,\frac{dv}{dt} = mva$ — and $F=ma$, so $\frac{dK}{dt} = Fv$ — **power** (watts).
-
-The same function $K$ gives two laws because there are two different "with respect to"s:
-- "How does energy change as speed changes?" → momentum.
-- "How fast is energy arriving?" → power.
-
-**Units check**: $[dK/dv] = \mathrm{J}/(\mathrm{m/s}) = \mathrm{kg\,m/s}$ — momentum ✓. $[dK/dt] = \mathrm{J/s} = \mathrm{W}$ — power ✓. The units pick out the right physical law.
-
-**Why power = force × velocity is natural**: pushing twice as hard ($2F$) delivers energy twice as fast, and pushing at twice the speed ($2v$) does too. Each factor scales the rate of energy delivery.
-
-![One formula, two laws: momentum when the driver is v, power when it is t]({{graph:14d1-10-energy-two-meanings}})
-
-*Graph 14D1-7: One formula, two laws ($m=2$ kg, $F=6$ N, so $a=F/m=3$ m/s²). Left — with respect to $v$ the tangent's slope is $mv=6$, and the units of that slope (kg·m/s) name it momentum. Right — with respect to $t$ the slope is $Fv=6\cdot 4.5=27$, and its units (J/s) name it power. The curve did not change; only the driver did.*
-
-**Lens reading**: one quantity, two relations, because there are two possible drivers. Respect speed and the degree is momentum ($mv$); respect time and the degree chains through acceleration into power ($Fv$). The frame question — "with respect to what?" — is the relation lens's first question, and here one formula manufactures two laws from it.
-
----
-
-## Example 6: Elasticity — When a Price Hike Still Raises Revenue
-
-Demand: $q(p) = 500 - 10p$ (units sold at price $p$).
-
-**Elasticity**: $E = \frac{p}{q}\cdot\frac{dq}{dp}$ — the % change in quantity per 1% change in price (see Terminology). Here $\frac{dq}{dp} = -10$, so $E = \frac{-10p}{500-10p}$.
-
-| $p$ | $q$ | $E$ | Meaning |
-|:---:|:---:|:---:|:---|
-| 20 | 300 | $-\frac23$ | inelastic: 1% price up → only 0.67% demand down |
-| 30 | 200 | $-\frac32$ | elastic: 1% price up → 1.5% demand down |
-| 25 | 250 | $-1$ | unit elastic — the turning point |
-
-**Revenue** $R = p\,q(p) = 500p - 10p^2$, so $R' = 500 - 20p = 0$ at $p=25$ — maximum revenue \$6250. Elasticity $E=-1$ is exactly where $R'=0$: to the left (inelastic) raising price raises revenue; to the right (elastic) raising price loses more demand than it gains.
-
-![Demand with elastic/inelastic regions; revenue maximized at E=-1]({{graph:14d1-07-elasticity}})
-
-*Graph 14D1-8: Left — demand with elastic and inelastic regions. Right — revenue peaks exactly where $E=-1$.*
-
-**Lens reading**: raw $\frac{dq}{dp}$ is demand's degree to price in units/\$; elasticity strips the units and reads the same relation in percentages — 1% of price buys $E$% of demand (14D's percentage form). Revenue's relation to price pauses exactly where the two percentage relations balance: at $E=-1$ the per-unit gain is eaten by the lost volume.
-
-> **Up to here**: the tangent is the best local model; differentiating area/volume gives the boundary; marginal cost is the next unit's price and crosses average cost at its minimum; $dK/dv$ is momentum while $dK/dt$ is power; elasticity $-1$ is the revenue peak. (The unit lens, relationship lens, sign lens, variable jail, and motion signs live in [14D](14D-relation-lens.md); products and quotients get their two-channel treatment in [14D1B](14D1B-product-quotient-interpretation.md).)
-
----
-
-## The Interpretation Checklist
-
-> When a derivative appears anywhere, run this checklist. It is the whole session in one box.
-
-```
-1. UNITS      → write y-units per x-unit. Wrong units = wrong formula. (14D)
-2. SIGN       → positive = growing, negative = shrinking. At 0, look for turning.
-3. SIZE       → the "each" sentence: "each extra x adds about f'(x) of y".
-4. GEOMETRY   → slope of the tangent; the best local (linear) model.
-5. RESPECT TO → "with respect to WHAT?" — dK/dv vs dK/dt are different laws.
-6. NEXT LEVEL → f'' refines the story: curvature, acceleration, error size.
-7. RELATION   → name the driver and the response — the degree dy/dx (units y/x) is the relation's strength here. (14D)
-```
-
----
-
-## Common Mistakes
-
-### Mistake 1: Dropping the units
-
-**Wrong**: "$C'(12) = 28$." **Right**: "$C'(12) = 28$ \$/unit." A number without units is not a derivative — it is half a sentence.
-
-### Mistake 2: Confusing marginal with average
-
-**Wrong**: "each of the 12 units costs \$28." **Right**: the 12th unit (the next unit) costs about \$28; the *average* cost at $q=12$ is $\frac{336}{12} = \$28$ only because $q=12$ happens to be the crossing point. In general $MC \neq AC$.
-
-### Mistake 3: Treating the linearization as exact
-
-**Wrong**: "$\sqrt{4.1} = 2.025$." **Right**: $2.025$ is an approximation with error $\approx 0.00015$, controlled by $f''$. The tangent is a model, not the truth — it is good exactly where $f''$ is small.
-
-### Mistake 4: "Negative acceleration = decelerating"
-
-**Wrong**: "at $t=1.5$, $a<0$, so the object is slowing down." **Right**: at $t=1.5$, $v<0$ *and* $a<0$ — the object moves backward and is speeding up (in the backward direction). Slowing down happens when $v$ and $a$ have opposite signs.
-
-![Speeding up or slowing down: v and a must share a sign]({{graph:14d1-11-motion-signs}})
-
-*Graph 14D1-9: $v(t)=t^2-4t+3$ with $a(t)=v'(t)=2t-4$. Left — the four phases, each one told by comparing the two signs. Right — the two graphs together: the answer flips every time either curve crosses zero, so at $t=1.5$ (where $v<0$ and $a<0$ agree) the object is speeding up, not slowing down.*
-
-### Mistake 5: Comparing elasticity without its sign
-
-**Wrong**: "$E = -1.5$ and $E=-0.25$, so the first is smaller — inelastic." **Right**: compare magnitudes: $|E| = 1.5 > 1$ is elastic. The sign is negative for normal goods (price up → demand down) and is not a size.
-
----
-
-## What We Just Did
-
-```
-(1) Geometry: the tangent is the best local model; error ~ (M/2)(x−a)², M = max |f''|.
-(2) Boundaries: dA/dr = 2πr (circumference), dV/dr = 4πr² (surface area) —
-    growth happens on the boundary; choose the growth dimension carefully.
-(3) Economics: MC = C', AC = C/q; MC crosses AC at AC's minimum.
-    Elasticity E=(p/q)(dq/dp); revenue is maximized where E = −1.
-(4) Physics: dK/dv = mv (momentum), dK/dt = Fv (power) — the "with respect to" sets the law.
-(5) The relation lens runs through all of it: name the driver, read the degree
-    (boundary, marginal, momentum/power, percentage), then say what the degree builds.
-
-(Units, relations, shapes, and motion signs — the unit lens of this series — live in 14D.)
-```
-## Basic Drills
-
-**D1.** Write the units of each derivative.
-
-- **A.** $s'(t)$, $s$ in miles, $t$ in hours.
-- **B.** $C'(q)$, $C$ in \$, $q$ in items.
-- **C.** $N'(t)$, $N$ in bacteria, $t$ in minutes.
-- **D.** $F'(x)$, $F$ in newtons, $x$ in meters.
+**B1.** A tank contains $V(t)=40+8t-t^2$ litres at minute $t$. Give the amount, net flow and change of flow at minute 3.
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-y-units ÷ x-units: mi/hr, \$/item, bacteria/min, N/m.
+Differentiate twice and keep the time units.
 
 </details>
 
-**D2.** $v(t) = 3t^2 - 12t + 9$ (m/s).
+[Worked solution](solutions/14D1-solutions.md#b1)
 
-- **A.** Factor $v(t)$.
-- **B.** When is the particle moving backward?
+**B2.** A lift has velocity $-3$ m/s and acceleration $1$ m/s². Up is positive. Describe its motion.
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-Factor $3(t-1)(t-3)$ and test the sign between the roots.
+What happens to the magnitude of the velocity?
 
 </details>
 
-**D3.** Linearize $f(x)=e^x$ at $a=0$.
+[Worked solution](solutions/14D1-solutions.md#b2)
 
-- **A.** Find $L(x)$ and estimate $e^{0.05}$.
-- **B.** Bound the error.
+**B3.** Mass up to $x$ metres is $x+0.5x^2$ kg. Compare average and local densities at 4 m.
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-$L(x) = 1+x$. On $[0,\,0.05]$, $f''=e^x$ is largest at the right endpoint.
+Divide by length once, differentiate once.
 
 </details>
 
-**D4.** A function has $f'(x) = 2x-4$.
+[Worked solution](solutions/14D1-solutions.md#b3)
 
-- **A.** Where does $f$ increase, where decrease, where is its minimum?
-- **B.** Read the relation in 14D's vocabulary: where is $f$'s relation to $x$ reversed, where forward, where does the degree vanish?
-
-**D5.** For a circle:
-
-- **A.** Compute $\frac{dA}{dr}$ at $r=3$.
-- **B.** Read the degree of the area–radius relation in one sentence (the number has a geometric name).
-
-**D6.** $C(q) = 0.1q^2 + q + 50$ (dollars).
-
-- **A.** Compute $C'(10)$.
-- **B.** Estimate $C(11)$ from $C(10)$.
-- **C.** Compute the exact $C(11)-C(10)$ and compare.
+**B4.** A sensor has gain 0.4 V per degree Celsius. Estimate the effect of a fall of 0.3 degrees.
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-$C'(10) = 3$ \$/unit, so $C(11) \approx C(10)+3$. The exact difference adds the $\frac12 C''$ term.
+Use a signed step.
 
 </details>
 
-**D7.** $K = \frac12 mv^2$ with $m=2$ kg, $v=4$ m/s.
+[Worked solution](solutions/14D1-solutions.md#b4)
 
-- **A.** Compute $\frac{dK}{dv}$.
-- **B.** Name the physical quantity and read the degree in one sentence with units.
+## Intermediate drills
+
+**I1.** Use the tank in Example 1. Estimate the depth at 4.5 min from minute 4 and find the signed error, estimate minus actual.
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-$\frac{dK}{dv} = mv = 8$ — units $\mathrm{J}/(\mathrm{m/s}) = \mathrm{kg\,m/s}$: momentum.
+Use the forward quotient with $s=0.5$.
 
 </details>
 
-**D8.** For a sphere:
+[Worked solution](solutions/14D1-solutions.md#i1)
 
-- **A.** Compute $\frac{dV}{dr}$ at $r=2$.
-- **B.** Read the degree of the volume–radius relation in one sentence (the number has a name).
-
-**D9.** Average cost $AC(q) = 10 + q + \frac{25}{q}$.
-
-- **A.** Find the $q$ that minimizes $AC$.
-- **B.** Verify that $MC = AC$ there.
+**I2.** For the cart, find the two times at position 8 m. Compare the velocities and speeds.
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-$AC'(q) = 1 - \frac{25}{q^2} = 0$ → $q=5$. The corresponding cost is $C = q\cdot AC$, so $MC = C'$.
+Factor $x(t)-8$.
 
 </details>
 
-**D10.** Demand $q(p) = 100 - 2p$.
+[Worked solution](solutions/14D1-solutions.md#i2)
 
-- **A.** Compute the elasticity at $p=20$.
-- **B.** Would a price increase raise revenue?
+**I3.** For the light sensor, at which nonnegative input is the gain one quarter of its value at 2?
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-$q=60$, $\frac{dq}{dp}=-2$, so $E = \frac{20}{60}(-2) = -\frac23$. Compare $|E|$ with 1.
+The denominator is squared.
 
 </details>
 
-**D11.** For each pair of related quantities, write the degree-of-relation derivative, its units, and a one-sentence reading.
+[Worked solution](solutions/14D1-solutions.md#i3)
 
-- **A.** Distance driven $d$ (km) vs fuel burned $f$ (L).
-- **B.** Mass $m$ (kg) vs volume $V$ (m³).
-- **C.** Cost $C$ (\$) vs quantity $q$ (items).
+**I4.** At hour 2 a delivery curve has height 0.7 and slope 0.06 per hour. Estimate arrivals over 15 minutes among 2,000 original parcels and the fraction of waiting parcels this represents.
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-Differentiate the response with respect to the driver: $\frac{dd}{df}$, $\frac{dm}{dV}$, $\frac{dC}{dq}$. The units ARE the sentence — km/L, kg/m³, \$/item.
+Count the waiting parcels first.
 
 </details>
 
-> Solutions: [Solutions](solutions/14D1-solutions.md#basic-drill)
+[Worked solution](solutions/14D1-solutions.md#i4)
 
----
+## Advanced drills
 
-## Advanced Drills
-
-> Each problem has a computation part AND an interpretation part. Don't skip the explanation parts.
-
-**A1.** Derive $\frac{dA}{dr}$ from $A=\pi r^2$.
-
-- **A.** Derive $\frac{dA}{dr} = 2\pi r$ directly from $A=\pi r^2$.
-- **B.** Explain with the ring picture why the added area is $\approx 2\pi r\,dr$, not $\pi r^2$'s worth.
+**A1.** A smooth position has zero velocity at 0. Give one formula that reverses direction and one that continues forward.
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-The new area is $\pi(r+dr)^2 - \pi r^2 = 2\pi r\,dr + \pi(dr)^2$. The last term is a corner square: negligible because it is $(dr)^2$, not $dr$.
+Try consecutive powers of time around zero.
 
 </details>
 
-**A2.**
-- **A.** For a sphere, expand $V(r+dr)-V(r)$ and show the leading term is $4\pi r^2 dr$.
-- **B.** A cube of side $s$ has $\frac{dV}{ds} = 3s^2$, not $6s^2$. Show that with the half-side $u = \frac{s}{2}$ you get the full surface area, and explain which "growth dimension" each derivative uses.
+[Worked solution](solutions/14D1-solutions.md#a1)
+
+**A2.** The tank in Example 1 drains at a constant 4 cubic metres per minute through its outlet. Recover inlet flow on the stated interval. Is it physically possible?
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-$V = 8u^3$ → $\frac{dV}{du} = 24u^2 = 6(2u)^2 = 6s^2$. Growing the side thickens 3 faces; growing the half-side thickens all 6.
+Net equals inlet minus outlet.
 
 </details>
 
-**A3.** For $K = \frac12 mv^2$:
+[Worked solution](solutions/14D1-solutions.md#a2)
 
-- **A.** Show $\frac{dK}{dt} = Fv$ using the chain rule and $F=ma$.
-- **B.** Write the units of $\frac{dK}{dv}$ and $\frac{dK}{dt}$.
-- **C.** Explain in words why "power = force × velocity" means pushing twice as hard, or twice as fast, doubles the energy arrival rate.
-- **D.** Read both degrees of relation in one sentence each — what does $K$'s degree to $v$ say, and what does $K$'s degree to $t$ say?
+**A3.** For the cable in Example 4, how long a forward cut starting at 5 m keeps the tangent estimate within 1 gram of the true mass?
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-$\frac{dK}{dt} = \frac{dK}{dv}\cdot\frac{dv}{dt} = mv\cdot a = Fv$. Units: $\mathrm{kg\,m/s}$ vs $\mathrm{J/s}$.
+Expand $M(5+s)-M(5)$ in kilograms.
 
 </details>
 
-**A4.** The small-angle approximation says $\sin x \approx x$ near 0.
+[Worked solution](solutions/14D1-solutions.md#a3)
 
-- **A.** Use the tangent at 0 to get the approximation and estimate $\sin(0.2)$.
-- **B.** Bound the error by $|x|^3/6$ — where does the cubic come from?
-- **C.** Why is the approximation excellent for $x=0.2$ but hopeless for $x=2$?
+**A4.** A route tracker records only speed $2|t-1|$ for $0\le t\le2$. Construct two differentiable positions starting at 0 with different endpoints.
 
 <details>
-<summary>💡 Hint</summary>
+<summary>Hint</summary>
 
-The error is controlled by $f'''$: $|R| \le \frac{M}{6}|x|^3$ with $M = \max|\cos c| \le 1$. At $x=2$ the cubic bound is $\frac83$ — useless, and indeed $\sin 2$ is nowhere near 2.
+One traveller turns and the other keeps going.
 
 </details>
 
-**A5.** For $C(q) = q^3 - 9q^2 + 30q + 25$:
+[Worked solution](solutions/14D1-solutions.md#a4)
 
-- **A.** Solve $MC = AC$ exactly.
-- **B.** Verify you found the minimum of $AC$.
-- **C.** Interpret the meeting point in words.
+## Vocabulary
 
-<details>
-<summary>💡 Hint</summary>
+- **Local sensitivity** · output change per unit of input near one setting.
+- **Linearization** · the tangent model $y(a)+y'(a)(x-a)$.
+- **Density** · an amount per unit of a chosen variable, such as mass per metre.
+- **Net flow** · inflow minus outflow in a common time unit.
 
-$MC=3q^2-18q+30$, $AC=q^2-9q+30+\frac{25}{q}$. Setting them equal gives $2q^3-9q^2-25=0$, which factors as $(q-5)(2q^2+q+5)$ — only $q=5$ is real.
-
-</details>
-
-**A6.** Let $R(p) = p\cdot q(p)$.
-
-- **A.** Prove $R'(p) = q\,(1+E)$ where $E = \frac{p}{q}\frac{dq}{dp}$.
-- **B.** For $q = 500-10p$, find the revenue-maximizing price.
-- **C.** Explain why revenue is maximized exactly where $E = -1$.
-
-<details>
-<summary>💡 Hint</summary>
-
-Product rule: $R' = q + p\,q' = q(1 + \frac{p\,q'}{q}) = q(1+E)$. Setting $R'=0$ forces $E=-1$ (as long as $q>0$).
-
-</details>
-
-**A7.** Atmospheric temperature drops with altitude: $T(h) = 20 - 6.5h$ (°C, $h$ in km).
-
-- **A.** Compute $\frac{dT}{dh}$ and convert it to °C per 100 m.
-- **B.** Say the meaning in one sentence.
-- **C.** At what altitude does water freeze?
-- **D.** Apply 14D's sign lens at $h = 1$: where does the number sit and where is it going? Write the two-question sentence.
-
-<details>
-<summary>💡 Hint</summary>
-
-$-6.5$ °C/km $= -0.65$ °C per 100 m. Solve $20 - 6.5h = 0$. At $h=1$: $T = 13.5$ °C (positive) but $T' = -6.5 < 0$ — above zero, sinking.
-
-</details>
-
-**A8.** Newton's second law in full form is $F = \frac{dp}{dt}$ with $p = mv$.
-
-- **A.** For constant mass, recover $F = ma$.
-- **B.** For a rocket whose mass $m(t)$ changes, apply the product rule and interpret each term: which one is "accelerate the current mass", which one is "eject mass backward"?
-
-<details>
-<summary>💡 Hint</summary>
-
-$\frac{dp}{dt} = m\frac{dv}{dt} + v\frac{dm}{dt}$ — two channels: accelerate the mass that is here, and momentum carried by the mass flow. (The full rocket story — thrust $= -u\frac{dm}{dt}$ and the frame question — lives in [14D1B](14D1B-product-quotient-interpretation.md#advanced-drill) A1.)
-
-</details>
-
-**A9.** $f(x) = x^3$ has $f'(0)=0$, yet $f$ is increasing at 0 (and everywhere).
-
-- **A.** Reconcile this with the slogan "$f'>0$ means increasing".
-- **B.** Which direction of the slogan is exact, and which is only a warning?
-
-<details>
-<summary>💡 Hint</summary>
-
-$f'>0$ ⇒ increasing is exact. Increasing ⇒ $f'>0$ is false — at a point like $x=0$ the slope can vanish while the function still rises everywhere around it. "$f'=0$" is a *candidate* for an extremum, not a guarantee.
-
-</details>
-
-**A10.** A cylinder has $V = \pi r^2 h$ with $h$ fixed.
-
-- **A.** Compute both $\frac{dV}{dr}$ and $\frac{dV}{dh}$ for $r=3$, $h=10$.
-- **B.** Name the geometric object each derivative describes.
-
-<details>
-<summary>💡 Hint</summary>
-
-$\frac{dV}{dr} = 2\pi r h$ — the lateral surface (a wrapped band). $\frac{dV}{dh} = \pi r^2$ — the base disk. Two growth directions, two boundaries.
-
-</details>
-
-**A11.** Demand is $q(p) = 100 - 2p$ (units sold at price $p$).
-
-- **A.** Compute $\frac{dq}{dp}$ and $\frac{dp}{dq}$ at $p=20$ — the same relation, read in two directions — and verify they are reciprocals.
-- **B.** Write one sentence for each direction: "how much does demand respond to price?" and "how much must price respond to demand?"
-- **C.** Compute the elasticity at $p=20$ and explain why this *dimensionless* degree of relation could be compared to a temperature–altitude relation, while $\frac{dq}{dp} = -2$ units/\$ cannot.
-
-<details>
-<summary>💡 Hint</summary>
-
-$\frac{dq}{dp} = -2$ units/\$; $\frac{dp}{dq} = -\frac12$ \$/unit. $E = \frac{p}{q}\frac{dq}{dp}$ with $q = 60$ at $p=20$.
-
-</details>
-
-> Solutions: [Solutions](solutions/14D1-solutions.md#advanced-drill)
-
----
-
-## Deep Insight
-
-> One problem, pushed to the edge of this session's method. Compute it — then explain *why* the method breaks or holds. The "why" is the whole point.
-
-**DI1.** Which functions are equal to their own tangent-line model at *every* point?
-
-- **A.** Find all functions $f$ such that $L_a(x) = f(a) + f'(a)(x-a)$ equals $f(x)$ for every $x$ **and** every $a$.
-- **B.** Prove your characterization.
-- **C.** Explain what it says about the error bound in Example 1 — where exactly does the linearization error live?
-
-<details>
-<summary>💡 Hint</summary>
-
-The condition is $f(x)-f(a) = f'(a)(x-a)$ for all $a,x$. What is the secant slope $\frac{f(x)-f(a)}{x-a}$ then? And Example 1's bound uses $M = \max|f''|$.
-
-</details>
-
-→ Solutions: [Solutions](solutions/14D1-solutions.md#deep-insight)
-
----
-
-## Today's Procedure
-
-| When you see... | Do this... |
-|:---|:---|
-| "Estimate $f(a+h)$ without a calculator" | Linearize: $L(a+h)=f(a)+f'(a)h$; bound the error with $\frac{M}{2}h^2$ |
-| Area/volume of a round object | Differentiate with respect to the growth dimension → boundary (circumference, surface) |
-| Marginal vs average cost | $MC=C'$, $AC=C/q$; they cross at the minimum of $AC$ |
-| "Should we raise the price?" | Elasticity $E=\frac{p}{q}\frac{dq}{dp}$; raise if $\|E\|<1$, peak revenue at $E=-1$ |
-| One formula, several derivatives | Ask "with respect to WHAT" — each variable gives a different law |
-
----
-
-## How to Read These Symbols
-
-| Symbol | Reads as | Meaning |
-|:---:|:---:|------|
-| $f'(x)$, $\frac{dy}{dx}$ | "f prime of x" / "d y d x" | instantaneous rate — y-units per x-unit |
-| $\frac{dV}{dr}$ vs $\frac{dV}{dt}$ | "d V d r" / "d V d t" | same function, different variable — different law (boundary vs flow) |
-| $MC$ | "marginal cost" | $C'(q)$ — cost of the next unit |
-| $AC$ | "average cost" | $\frac{C(q)}{q}$ — cost per unit over all units made |
-| $L(x)$ | "linearization" | tangent-line model $f(a)+f'(a)(x-a)$ |
-| $E$ | "elasticity" | $\frac{p}{q}\frac{dq}{dp}$ — % demand change per 1% price change |
-| $p = mv$ | "momentum" | mass × velocity — the velocity-derivative of kinetic energy |
-
----
-
-## Terminology
-
-| What we call it | Math term | Notation |
-|:---:|:---:|:---:|
-| cost of the next unit | marginal cost | $C'(q)$ |
-| cost spread over all units | average cost | $\frac{C(q)}{q}$ |
-| tangent used as an estimate | linearization / linear approximation | $L(x)=f(a)+f'(a)(x-a)$ |
-| error bound for the tangent model | second-order (Taylor) bound | $\frac{M}{2}(x-a)^2$ |
-| % demand response per % price change | elasticity of demand | $E=\frac{p}{q}\frac{dq}{dp}$ |
-| $\|E\|>1$, $\|E\|<1$, $\|E\|=1$ | elastic / inelastic / unit elastic | revenue falls / rises / peaks with price |
-| circumference as $dA/dr$ | boundary of a region | $\frac{dA}{dr}=2\pi r$ |
-| surface area as $dV/dr$ | boundary of a solid | $\frac{dV}{dr}=4\pi r^2$ |
-| energy's response to velocity | momentum | $p=\frac{dK}{dv}=mv$ |
-| energy's arrival rate | power | $P=\frac{dK}{dt}=Fv$ |
+**14D1** · [14D2 — Which changes reach the output?](14D2-advanced-derivative-interpretation.md) · [16C1 — What can a rate recover?](16C1-integral-interpretation.md) · [16C2 — What belongs in each slice?](16C2-advanced-integral-interpretation.md)
