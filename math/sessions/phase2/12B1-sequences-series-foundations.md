@@ -1,453 +1,235 @@
-# Session 12B1: Sequences and Series — Foundations
+# Session 12B1 — From individual terms to running totals
 
-**Phase 2 — Classical Techniques | 80 min**
+**Phase 2 · Angles, maps and sequences · 70 min**
 
-*Prerequisites: 9A1 (function fundamentals), 9A2 (graph drawing toolkit)*
+[← 12A2](12A2-matrices-vectors.md) · [Unit map](12D-sampling-and-rotation.md#unit-map) · [12B2 →](12B2-sequences-series-advanced.md)
 
-> Sequences are functions whose domain is the natural numbers. Series are sums of sequences. Mastering the two fundamental types — arithmetic and geometric — unlocks everything from compound interest to infinite sums.
+A light emits a pulse of 8 joules, then 4, then 2, then 1. What does the sixth pulse carry? How much has the detector received by then? A term and a running total answer different questions.
 
----
+*Before you start* · Use powers and logarithms from [10A](10A-exponents-logarithms-core.md). In this chapter the first term is $a_1$ and the total before it is $S_0=0$.
 
-## Part A: The Two Pillars — Arithmetic and Geometric Sequences
+## 1. Count the gaps before writing the exponent
 
-> Every sequence is a list of numbers. But the useful ones follow a pattern. Two patterns dominate: **add the same number** (arithmetic) and **multiply by the same number** (geometric).
+A second device emits 8, 11, 14, 17 joules. The first device halves the previous term. The second adds 3. To reach term 6 from term 1 there are five updates.
 
----
+| Rule | General term | Sixth pulse |
+|---|---|---|
+| Fixed increment $d$ | $a_n=a_1+(n-1)d$ | $8+5(3)=23$ J |
+| Fixed multiplier $r$ | $a_n=a_1r^{n-1}$ | $8(1/2)^5=1/4$ J |
 
-## Example 1: Arithmetic Sequence — Linear Growth
+A constant difference suggests an arithmetic model. A constant ratio suggests a geometric model when the preceding terms are nonzero. Three observations cannot prove that either rule must persist. In an experiment, check the proposed mechanism or test another reading.
 
-Start at 3. Add 2 each time.
-Write out the first few terms: $3, 5, 7, 9, 11, 13, \dots$
+## 2. Add a finite record in two ways
 
-**Finding the $n$th term — three steps:**
-(1) Identify the first term $a_1$. → $3$.
-(2) Identify the common difference $d$ (the number added each step). → $2$.
-(3) Count how many times $d$ was added to reach term $n$. → $n-1$ times.
+The expression $\sum_{k=1}^6(8+3(k-1))$ asks for six terms including both endpoints. Reverse the list and align it with the original. Every pair totals $8+23=31$. The two lists together give $6(31)$, so one totals 93 J. In general $S_n=n(a_1+a_n)/2$ for an arithmetic record.
 
-$$a_n = a_1 + (n-1)d$$
+For the fading pulses let $S_n=8+8r+\cdots+8r^{n-1}$. Shifting the sum by one power cancels the interior.
 
-10th term: $3 + 9 \times 2 = 3 + 18 = 21$.
-100th term: $3 + 99 \times 2 = 201$.
+$$
+S_n-rS_n=8-8r^n,\qquad S_n=\frac{8(1-r^n)}{1-r}\quad(r\ne1).
+$$
 
-**Sum of the first $n$ terms — two equivalent formulas:**
-Method 1 — pair first and last: $S_n = \frac{n(a_1 + a_n)}{2}$.
-Method 2 — use $a_1$ and $d$ directly: $S_n = \frac{n}{2}[2a_1 + (n-1)d]$.
+If $r=1$ all $n$ pulses have size 8, giving $8n$. At $r=1/2$ the first six deliver $16(1-2^{-6})=15.75$ J. The sixth pulse itself was only 0.25 J.
 
-Sum of first 10 terms:
-$S_{10} = \frac{10(3+21)}{2} = \frac{10 \cdot 24}{2} = 120$.
-Check by adding manually: $3+5+7+9+11+13+15+17+19+21 = 120$. Matches perfectly.
+![Fading pulse sizes and the growing accumulated energy for the same six readings]({{graph:12b1-pulses}})
 
-**Where does $S_n = n(a_1 + a_n)/2$ come from?** Write the sum forward and backward:
-$S_n = a_1 + a_2 + \cdots + a_n$.
-$S_n = a_n + a_{n-1} + \cdots + a_1$.
-Add: $2S_n = (a_1 + a_n) + (a_2 + a_{n-1}) + \cdots + (a_n + a_1)$.
-Each pair sums to $a_1 + a_n$, and there are $n$ pairs. Hence $2S_n = n(a_1 + a_n)$.
+*Read vertically at pulse 6.* The left point is the latest contribution. The right point includes all six contributions. The vertical change between successive points on the right recovers the corresponding term on the left.
 
-![Arithmetic sequence — linear growth and sum visualization](graphs/0721/12B1/12b1a-arithmetic-line.png)
+## 3. Recover individual readings from totals
 
-*Graph 12B1a: Left — An arithmetic sequence $a_n = 3 + 2(n-1)$ plotted as points. The slope of the dashed line equals the common difference $d=2$. Right — Bar chart showing the sum $S_{10} = 120$ as paired first-and-last terms.*
+Suppose the logger stores only $S_n=n^2+2n$ for $n\ge0$. Subtracting adjacent records gives
 
----
+$$
+a_n=S_n-S_{n-1}=n^2+2n-((n-1)^2+2(n-1))=2n+1.
+$$
 
-## Example 2: Geometric Sequence — Exponential Growth
+At $n=1$ this gives 3, equal to $S_1$. If a formula for $S_n$ is supplied only for $n\ge1$, use $a_1=S_1$ separately. For example $S_n=n+5$ for $n\ge1$ has first term 6 and later terms 1.
 
-Start at 2. Multiply by 3 each time.
-Write out the first few terms: $2, 6, 18, 54, 162, \dots$
+This pair of operations anticipates [16C1](16C1-integral-interpretation.md). Subtracting totals recovers changes. Adding changes recovers the difference between two totals. A nonzero meter baseline must be subtracted to recover the amount received.
 
-**Finding the $n$th term:**
-(1) Identify the first term $a_1$. → $2$.
-(2) Identify the common ratio $r$ (the multiplier). → $3$.
-(3) Count how many times $r$ was multiplied: $n-1$ times.
+### Three useful sums
 
-$$a_n = a_1 \cdot r^{\,n-1}$$
+$$
+\sum_{k=1}^n k=\frac{n(n+1)}2,\quad
+\sum_{k=1}^n k^2=\frac{n(n+1)(2n+1)}6,\quad
+\sum_{k=1}^n k^3=\left(\frac{n(n+1)}2\right)^2.
+$$
 
-5th term: $2 \times 3^4 = 2 \times 81 = 162$.
+The first follows from pairing. The next chapter derives the second from a difference. For the third, set $T_k=k(k+1)/2$. Then $T_k^2-T_{k-1}^2=(T_k-T_{k-1})(T_k+T_{k-1})=k\cdot k^2$. Summing cancels all but $T_n^2$.
 
-**Sum of the first $n$ terms:**
-$$S_n = a_1\frac{1-r^n}{1-r} \quad (r \neq 1)$$
+## 4. How much energy is still missing?
 
-Sum of first 5 terms:
-$S_5 = 2 \cdot \frac{1-3^5}{1-3} = 2 \cdot \frac{1-243}{-2} = 2 \cdot \frac{-242}{-2} = 242$.
-Check: $2+6+18+54+162 = 242$. Perfect.
+For $|r|<1$, repeated multiplication makes $r^n$ approach zero. The partial sums of a geometric signal approach $a_1/(1-r)$. The total of the fading pulses is therefore 16 J. After $n$ pulses the unreceived part is $16/2^n$ J.
 
-**Alternate form** (sometimes more convenient when $r > 1$):
-$S_n = a_1\frac{r^n-1}{r-1}$. Same result, fewer negatives.
+To leave less than $0.1$ J, require $2^n>160$. Since $128<160<256$, eight pulses suffice and seven do not.
 
-**Derivation of the sum formula:**
-$S_n = a_1 + a_1r + a_1r^2 + \cdots + a_1r^{n-1}$.
-Multiply by $r$: $rS_n = a_1r + a_1r^2 + \cdots + a_1r^n$.
-Subtract: $S_n - rS_n = a_1 - a_1r^n$ → $S_n(1-r) = a_1(1-r^n)$.
+![Positive and alternating geometric totals converge differently, with the same absolute ratio]({{graph:12b1-alternating}})
 
-![Geometric sequences — exponential growth and decay](graphs/0721/12B1/12b1b-geometric-curve.png)
+*Compare a signed signal.* With $a_1=8$ and $r=-1/2$ the successive totals are $8,4,6,5,\ldots$ and the limit is $16/3$. Negative readings can describe signed displacement or charge transfer. Energy delivered by a sequence of positive pulses cannot alternate this way.
 
-*Graph 12B1b: Left — Geometric growth with $a_1=2$, $r=1.5$ (red). The curve bends upward because each step multiplies. Right — Geometric decay with $a_1=8$, $r=0.6$ (green). The dashed orange line shows the infinite sum $S_\infty = a_1/(1-r)$.*
+### A bouncing ball counts most heights twice
 
----
+Drop a ball from 10 m. Every rebound reaches 60% of the previous height. The initial fall counts once. Each rebound is traversed up and down. The total idealized path length is
 
-## Example 3: Infinite Geometric Series — Adding Forever
+$$
+10+2(6+3.6+\cdots)=10+\frac{12}{1-0.6}=40\ \mathrm m.
+$$
 
-**Condition**: $|r| < 1$ (the ratio's absolute value must be less than 1).
-When this holds, the terms shrink to zero and the infinite sum converges:
+Do not confuse rebound **height** ratio with speed ratio. The geometric sum uses whatever quantity the model says repeats by a fixed factor.
 
-$$S_\infty = \frac{a_1}{1-r}$$
+## 5. The same multiplier can describe growth
 
-**Where does this come from?** Take $S_n = a_1\frac{1-r^n}{1-r}$ and let $n \to \infty$.
-Since $|r| < 1$, we have $r^n \to 0$. Thus $S_\infty = \frac{a_1}{1-r}$.
+A balance of 100 units grows by 2% per period, with no deposits. At the end of period $n$ it is $100(1.02)^n$ because the starting balance is at time zero. If a nominal rate $r$ is split evenly into $m$ compounding periods per year, a starting amount $B_0$ becomes $B_0(1+r/m)^{mt}$ after $mt$ whole periods.
 
-**Example 1**: $2 + 1 + \frac{1}{2} + \frac{1}{4} + \cdots$
-$a_1 = 2$, $r = \frac{1}{2}$. $S_\infty = \frac{2}{1-\frac{1}{2}} = \frac{2}{\frac{1}{2}} = 4$.
+At a nominal 6% over one year, annual compounding multiplies by 1.06. Two periods give $(1.03)^2=1.0609$. The gain from the first period also participates in the second. In [13B](13B-limits-at-infinity.md) the same expression leads to continuous growth as $m$ increases.
 
-**Example 2**: Prove $0.\overline{9} = 1$.
-$0.999\ldots = \frac{9}{10} + \frac{9}{100} + \frac{9}{1000} + \cdots$
-$a_1 = \frac{9}{10}$, $r = \frac{1}{10}$.
-$S_\infty = \frac{9/10}{1 - 1/10} = \frac{9/10}{9/10} = 1$. Proven.
+## What we just did
 
-**Visual proof**: Imagine a unit square. Shade $\frac12$, then $\frac14$, then $\frac18$, and so on. The shaded area approaches the entire square — area $= 1$.
+Write the first and last indices before counting updates. Test differences or ratios. Name the requested quantity as a term, a partial sum, a limiting sum or the remaining tail. Expand a few terms to check how many times each event occurs.
 
-![Visual proof of infinite geometric series](graphs/0721/12B1/12b1c-infinite-series-visual.png)
+## Basic drills
 
-*Graph 12B1c: A unit square subdivided into $\frac12 + \frac14 + \frac18 + \cdots$. After 1 term, half the square is covered. After 3 terms, $\frac78$ is covered. After 6 terms, $\frac{63}{64}$ — nearly the whole square. The remaining unshaded area shrinks to zero.*
+**B1.** Find term 12 of $7,11,15,\ldots$ under a constant-increment rule.
 
----
+<details>
+<summary>Hint</summary>
 
-## Example 4: Recognizing Arithmetic vs. Geometric
+Count the gaps from term 1.
 
-Given the first few terms, decide which type it is:
+</details>
 
-**Sequence A**: $7, 11, 15, 19, \dots$
-Differences: $11-7=4$, $15-11=4$, $19-15=4$. Constant difference → **arithmetic**, $d=4$.
+[Worked solution](solutions/12B1-solutions.md#b1)
 
-**Sequence B**: $3, 6, 12, 24, \dots$
-Ratios: $\frac{6}{3}=2$, $\frac{12}{6}=2$, $\frac{24}{12}=2$. Constant ratio → **geometric**, $r=2$.
+**B2.** Find the fifth term of $81,-27,9,\ldots$ under a fixed ratio.
 
-**Sequence C**: $1, 4, 9, 16, \dots$
-Differences: $3, 5, 7$ (not constant). Ratios: $4, 2.25, 1.78$ (not constant).
-Neither arithmetic nor geometric — this is $n^2$, a quadratic sequence. **(See 12B2, Method of Differences)**
+<details>
+<summary>Hint</summary>
 
-**Sequence D**: $5, 5, 5, 5, \dots$
-Differences: $0, 0, 0$ (constant). Ratios: $1, 1, 1$ (constant).
-This is **both** arithmetic ($d=0$) and geometric ($r=1$). A constant sequence.
+Keep the sign of the multiplier.
 
-![Arithmetic vs geometric growth comparison](graphs/0721/12B1/12b1d-arith-vs-geo.png)
+</details>
 
-*Graph 12B1d: Left — On a linear scale, arithmetic ($a_n=2n$, blue) grows as a straight line while geometric ($a_n=2^{n-1}$, red) explodes upward. Right — On a log scale, geometric becomes a straight line (exponential = linear on log plot), revealing the fundamental difference.*
+[Worked solution](solutions/12B1-solutions.md#b2)
 
----
+**B3.** Expand $\sum_{k=0}^3 2^k$ and count the terms.
 
-## Example 5: The Bouncing Ball — Real-World Geometric Series
+<details>
+<summary>Hint</summary>
 
-A ball drops from 10 m, rebounds to 60% of its previous height each time.
+Both endpoints count.
 
-**Total vertical distance traveled (after infinite bounces):**
+</details>
 
-First drop: $10$ meters.
-First rebound AND second drop: $2 \times (10 \cdot 0.6)$ meters.
-Second rebound AND third drop: $2 \times (10 \cdot 0.6^2)$ meters.
-And so on.
+[Worked solution](solutions/12B1-solutions.md#b3)
 
-Total $= 10 + 2(10 \cdot 0.6) + 2(10 \cdot 0.6^2) + 2(10 \cdot 0.6^3) + \cdots$
+**B4.** A meter reads 47 after step 9 and 58 after step 10. Find the tenth contribution.
 
-$= 10 + 20(0.6 + 0.6^2 + 0.6^3 + \cdots)$
+<details>
+<summary>Hint</summary>
 
-The infinite sum inside: $a_1 = 0.6$, $r = 0.6$.
-$S_\infty = \frac{0.6}{1-0.6} = \frac{0.6}{0.4} = 1.5$.
+Subtract adjacent totals.
 
-Total $= 10 + 20 \cdot 1.5 = 10 + 30 = 40$ meters.
+</details>
 
----
+[Worked solution](solutions/12B1-solutions.md#b4)
 
-## Example 6: Compound Interest — Geometric Growth in Finance (🔗 10A)
+## Intermediate drills
 
-Invest $P$ dollars at annual interest rate $r$, compounded annually.
+**I1.** An arithmetic sequence has $a_3=11$ and $a_8=31$. Find the first term and $S_8$.
 
-After 1 year: $A_1 = P(1+r)$.
-After 2 years: $A_2 = P(1+r)^2$.
-After $n$ years: $A_n = P(1+r)^n$.
+<details>
+<summary>Hint</summary>
 
-This is a **geometric sequence** with $a_1 = P(1+r)$ and $r_{\text{geo}} = 1+r$.
+Five steps add 20.
 
-**Example**: $\$1000$ at $5\%$ APR for 30 years:
-$A_{30} = 1000(1.05)^{30} \approx \$4{,}321.94$.
+</details>
 
-**The Rule of 72**: To find how long money doubles at rate $r$, compute $72/(r \times 100)$.
-At $5\%$: $72/5 \approx 14.4$ years to double.
+[Worked solution](solutions/12B1-solutions.md#i1)
 
-![Compound interest as a geometric sequence](graphs/0721/12B1/12b1g-compound-interest.png)
+**I2.** Compute $\sum_{k=2}^6 3^k$.
 
-*Graph 12B1g: Left — $\$1000$ growing at $5\%$ APR over 30 years. The curve bends upward — the hallmark of geometric growth. Right — On a log scale, the same data forms a straight line, confirming it's geometric.*
+<details>
+<summary>Hint</summary>
 
----
+Factor out the first term.
 
-> **Up to here**: Arithmetic sequences add $d$ (linear). Geometric sequences multiply by $r$ (exponential).
-> Sum formulas: arithmetic $S_n = n(a_1+a_n)/2$, geometric $S_n = a_1(1-r^n)/(1-r)$.
-> Infinite geometric sum: $S_\infty = a_1/(1-r)$ when $|r| < 1$. Visual proof with subdivided square.
-> Real-world: bouncing ball, compound interest.
+</details>
 
----
+[Worked solution](solutions/12B1-solutions.md#i2)
 
-## Part B: Sigma Notation and Summation Formulas
+**I3.** If $S_n=3n^2+4$ for $n\ge1$, find $a_1$ and $a_n$ for $n\ge2$.
 
-> Sigma notation ($\Sigma$) is a compact language for sums. Learning to read and write it is essential — it's the notation used everywhere in higher mathematics.
+<details>
+<summary>Hint</summary>
 
----
+The supplied formula need not apply at zero.
 
-## Example 7: Reading Sigma Notation
+</details>
 
-$\displaystyle\sum_{k=1}^{n} a_k$ means: "Plug $k=1,2,\dots,n$ into $a_k$ and add all the results."
+[Worked solution](solutions/12B1-solutions.md#i3)
 
-$\displaystyle\sum_{k=1}^{5} k = 1+2+3+4+5 = 15$.
-$\displaystyle\sum_{k=1}^{4} k^2 = 1+4+9+16 = 30$.
-$\displaystyle\sum_{k=3}^{7} (2k-1) = 5+7+9+11+13 = 45$.
+**I4.** A signal starts at 12 and has ratio $-1/3$. Find its limiting signed sum and its sum of magnitudes.
 
-Sigma notation has three parts:
-- **Below**: starting index ($k=1$).
-- **Above**: ending index ($n$).
-- **Body**: the expression to sum ($a_k$).
+<details>
+<summary>Hint</summary>
 
-**Properties of sigma** (linearity):
-- $\displaystyle\sum_{k=1}^{n} (a_k + b_k) = \sum a_k + \sum b_k$ (sums split).
-- $\displaystyle\sum_{k=1}^{n} c \cdot a_k = c \sum a_k$ (constants factor out).
-- $\displaystyle\sum_{k=1}^{n} c = n \cdot c$ (constant term repeated $n$ times).
+Use two different ratios.
 
-**Common error**: $\displaystyle\sum (a_k b_k) \neq (\sum a_k)(\sum b_k)$. The sum of products is NOT the product of sums.
+</details>
 
----
+[Worked solution](solutions/12B1-solutions.md#i4)
 
-## Example 8: Three Essential Summation Formulas — Engrave Them
+## Advanced drills
 
-**(1) Sum of the first $n$ natural numbers:**
-$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
-Sum from 1 to 100: $\frac{100 \cdot 101}{2} = 5050$.
+**A1.** Starting with 5 J and halving each time, how many pulses leave at most 0.01 J undelivered?
 
-**(2) Sum of the first $n$ squares:**
-$$\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$$
-Sum of squares to 10: $\frac{10 \cdot 11 \cdot 21}{6} = \frac{2310}{6} = 385$.
+<details>
+<summary>Hint</summary>
 
-**(3) Sum of the first $n$ cubes:**
-$$\sum_{k=1}^{n} k^3 = \left(\frac{n(n+1)}{2}\right)^2 = (\sum k)^2$$
-Sum of cubes to 5: $(\frac{5 \cdot 6}{2})^2 = 15^2 = 225$.
-Check: $1+8+27+64+125 = 225$.
+Compare the missing tail with the tolerance.
 
-**Bonus — sum of the first $n$ odd numbers:**
-$$\sum_{k=1}^{n} (2k-1) = n^2$$
-$1+3+5+7+9 = 25 = 5^2$. A beautiful geometric fact.
+</details>
 
-**Where does $\sum k^2 = n(n+1)(2n+1)/6$ come from?** (Sketch)
-Consider $(k+1)^3 - k^3 = 3k^2 + 3k + 1$. Sum both sides from $k=1$ to $n$:
-LHS telescopes to $(n+1)^3 - 1$. RHS = $3\sum k^2 + 3\sum k + n$.
-Solve for $\sum k^2$ using $\sum k = n(n+1)/2$.
+[Worked solution](solutions/12B1-solutions.md#a1)
 
-![Summation formulas visualized as areas](graphs/0721/12B1/12b1e-sigma-visual.png)
+**A2.** A ball dropped from 12 m travels 36 m in the idealized infinite rebound model. Find the constant rebound height ratio.
 
-*Graph 12B1e: Sums visualized as bar areas. Left — $\sum_{k=1}^{8} k$ as stacked rectangles. Middle — $\sum_{k=1}^{8} k^2$ grows faster. Right — $\sum_{k=1}^{8} k^3$ grows even faster. The red pairing in the left panel shows how Gauss's pairing trick works.*
+<details>
+<summary>Hint</summary>
 
----
+Count each rebound twice.
 
-## Example 9: Using $S_n$ to Recover $a_n$
+</details>
 
-If you know the sum of the first $n$ terms ($S_n$), you can extract the $n$th term ($a_n$):
+[Worked solution](solutions/12B1-solutions.md#a2)
 
-(1) The first term alone: $a_1 = S_1$.
-(2) For $n \geq 2$: $a_n = S_n - S_{n-1}$. Subtract the previous sum from the current sum.
+**A3.** Evaluate $\sum_{k=1}^{10}(2k^2-3k+1)$.
 
-**Example**: $S_n = n^2$.
-$a_1 = S_1 = 1$.
-$a_2 = S_2 - S_1 = 4 - 1 = 3$.
-$a_3 = S_3 - S_2 = 9 - 4 = 5$.
-General: $a_n = n^2 - (n-1)^2 = 2n-1$.
-The sequence is $1, 3, 5, 7, \dots$ — an arithmetic sequence with $d=2$.
+<details>
+<summary>Hint</summary>
 
-**Example**: $S_n = 2^n - 1$.
-$a_1 = S_1 = 1$.
-$a_n = (2^n-1) - (2^{n-1}-1) = 2^n - 2^{n-1} = 2^{n-1}$.
-The sequence is $1, 2, 4, 8, \dots$ — a geometric sequence with $r=2$.
+Apply the formulas to each part.
 
----
+</details>
 
-## Example 10: Partial Sums Approaching the Infinite Sum
+[Worked solution](solutions/12B1-solutions.md#a3)
 
-For a geometric series with $|r| < 1$, the partial sums $S_n$ approach $S_\infty$:
+**A4.** A meter reads $B_n=50+4(1-2^{-n})$ from $n=0$. Find the first three increments, the eventual meter reading and the total change.
 
-$S_n = a_1\frac{1-r^n}{1-r}$, and the gap is $S_\infty - S_n = a_1\frac{r^n}{1-r}$.
+<details>
+<summary>Hint</summary>
 
-The gap shrinks **exponentially** — which means on a log scale, it's a straight line.
+Remove the initial reading before interpreting the sum.
 
-**Example**: $a_1 = 8$, $r = 0.5$.
-$S_1 = 8$, $S_2 = 12$, $S_3 = 14$, $S_4 = 15$, $S_5 = 15.5$, $S_6 = 15.75$, ...
-$S_\infty = 8/(1-0.5) = 16$.
-Gap after 1 term: $8$. After 5 terms: $0.5$. After 10 terms: $0.0156$.
+</details>
 
-![Partial sums converging to the infinite sum](graphs/0721/12B1/12b1f-partial-sums.png)
+[Worked solution](solutions/12B1-solutions.md#a4)
 
-*Graph 12B1f: Left — Individual terms (blue bars) shrink to zero. The partial sums (red line with dots) approach $S_\infty = 16$ (orange dashed). Right — The gap $S_\infty - S_n$ on a log scale forms a straight line, confirming exponential decay of the error.*
+## Vocabulary
 
----
+- **Sequence** · an ordered list of terms indexed by integers.
+- **Partial sum** · the total through a specified term.
+- **Series** · an indicated sum of a sequence, interpreted through partial sums when infinite.
+- **Tail** · the part of a convergent series remaining after a chosen index.
 
-> **Up to here**: Sigma notation compacts sums. Three key formulas: $\sum k$, $\sum k^2$, $\sum k^3$.
-> Recover $a_n$ from $S_n$: $a_n = S_n - S_{n-1}$ (for $n\ge2$). Partial sums converge to infinite sum.
-> Properties: linearity of sigma. Sum of products ≠ product of sums.
-
----
-
-## Common Mistakes
-
-### Mistake 1: Using the wrong denominator in the geometric sum formula
-
-**Wrong path**: Writing $S_n = a_1\frac{r^n-1}{1-r}$.
-
-**Why wrong**: The numerator $(r^n-1)$ is negative when $r<1$, and the denominator $(1-r)$ is positive — the signs don't match.
-
-**Right path**: Use $S_n = a_1\frac{1-r^n}{1-r}$ universally. It works for any $r\neq1$. If $r>1$, both numerator and denominator are negative, yielding a positive result.
-
-### Mistake 2: Applying the infinite sum formula when $|r| \geq 1$
-
-**Wrong path**: "$1 + 2 + 4 + 8 + \cdots = \frac{1}{1-2} = -1$."
-
-**Why wrong**: The infinite sum formula requires $|r| < 1$. When $|r| \geq 1$, the terms do not shrink — the sum diverges to infinity. The formula gives a nonsensical negative number.
-
-**Right path**: Check $|r|$ first. If $|r| \geq 1$, the infinite sum does not exist (it diverges).
-
-### Mistake 3: Treating $\sum (a_k b_k)$ as $(\sum a_k)(\sum b_k)$
-
-**Wrong path**: "$\sum k^2 = (\sum k)(\sum k)$."
-
-**Why wrong**: $\sum k^2 = \frac{n(n+1)(2n+1)}{6}$, but $(\sum k)^2 = \frac{n^2(n+1)^2}{4}$. These are very different. The sum of products is not the product of sums.
-
-**Right path**: Use the specific formula for $\sum k^2$. Never split a sum across a product.
-
-### Mistake 4: Forgetting that $a_n = S_n - S_{n-1}$ only works for $n\ge2$
-
-**Wrong path**: Computing $a_2 = S_2 - S_1$ and thinking this works for $a_1$ too.
-
-**Why wrong**: For $n=1$, $S_{0}$ is not defined. The formula $a_n = S_n - S_{n-1}$ breaks down.
-
-**Right path**: Always handle $a_1 = S_1$ as a separate case.
-
----
-
-## What We Just Did
-
-```
-(1) Arithmetic — add d each step. Term = a₁ + (n−1)d. Sum = n(a₁+a_n)/2.
-    Geometric — multiply by r each step. Term = a₁·r^{n−1}. Sum = a₁(1−r^n)/(1−r).
-    Infinite geometric sum: a₁/(1−r) — works only when |r| < 1.
-
-(2) Real-world applications: bouncing ball (infinite series), compound interest (geometric growth).
-
-(3) Sigma — compact notation for sums. Three essential formulas: Σk, Σk², Σk³.
-    Recover a_n from S_n: a_1 = S_1, a_n = S_n − S_{n−1} (for n ≥ 2).
-    Partial sums converge to S_∞ with exponentially shrinking gap.
-```
-## Basic Drills
-
-> Pure calculation. Master the fundamental formulas through repetition.
-
-**D1.** Find the 15th term of the arithmetic sequence: $4, 10, 16, 22, \dots$
-
-**D2.** Find the sum of the first 12 terms of the geometric sequence: $2, -4, 8, -16, \dots$
-
-**D3.** Write $0.555\ldots$ (repeating) as a fraction using infinite geometric series.
-
-**D4.** Evaluate $\sum_{k=1}^{50} k$ using the formula.
-
-**D5.** Evaluate $\sum_{k=1}^{8} k^2$.
-
-**D6.** For the sequence with $S_n = 3n^2 + n$, find $a_5$.
-
-**D7.** Identify the type of sequence: $\frac{1}{3}, \frac{1}{7}, \frac{1}{11}, \frac{1}{15}, \dots$
-
-**D8.** Compute $\sum_{k=1}^{6} (k^3 - k)$.
-
-**D9.** Find the sum of the first 20 terms of the arithmetic sequence: $7, 12, 17, 22, \dots$
-
-**D10.** Find the infinite sum: $8 + 4 + 2 + 1 + \frac{1}{2} + \cdots$
-
-**D11.** (🔗 10A) $\$500$ is invested at $6\%$ annual interest compounded annually. Write the first 5 terms of the amount sequence.
-
-**D12.** Compute $\sum_{k=1}^{12} (3k - 2)$.
-
-> Solutions: [Solutions](solutions/12B1-solutions.md#basic-drill)
-
----
-
-## Advanced Drills
-
-> Multi-step. Chain concepts across the full toolkit.
-
-**A1.** The sum of an infinite geometric series is 12, and the second term is 3. Find the first term and the common ratio.
-
-**A2.** An arithmetic sequence has $a_5 = 17$ and $a_{12} = 38$. Find $a_1$, $d$, and the sum of the first 15 terms.
-
-**A3.** A geometric sequence has $a_3 = 12$ and $a_6 = 96$. Find $a_1$, $r$, and $S_{10}$.
-
-**A4.** Find $\sum_{k=1}^{n} k(k+1)$ using the formulas for $\sum k^2$ and $\sum k$. Simplify to a closed form.
-
-**A5.** (🔗 10A) A loan of $\$10{,}000$ is repaid in equal monthly installments. If the annual interest rate is $6\%$ compounded monthly, find the monthly payment. (Hint: the present value of a geometric series.)
-
-**A6.** Show that $\sum_{k=1}^{n} (2k-1)^2 = \frac{n(2n-1)(2n+1)}{3}$.
-
-**A7.** Two arithmetic sequences have the same common difference. The first has $a_1=3$, the second has $b_1=10$. Find $n$ such that $S_n^{(1)} = S_n^{(2)}$.
-
-**A8.** A geometric series with $a_1 = 6$ and $r = \frac23$ is summed to infinity. Find the smallest $n$ such that $S_n$ is within $0.01$ of $S_\infty$.
-
-**A9.** Prove that $\sum_{k=1}^{n} k^3 = (\sum_{k=1}^{n} k)^2$ using induction.
-
-**A10.** (🔗 9B) A circle of radius 1 is inscribed in a square. The square is inscribed in a larger circle, and so on. Find the total area of all circles (infinite series).
-
-**A11.** Write $0.\overline{142857}$ (the repeating decimal for $1/7$) as a geometric series and find its fraction form.
-
-**A12.** (🔗 9A1) A sequence is defined by $a_n = \frac{n}{n+1}$. Is it arithmetic? Is it geometric? What is its limit as $n\to\infty$? (This connects to 12B2 on sequence limits.)
-
-> Solutions: [Solutions](solutions/12B1-solutions.md#advanced-drill)
-
----
-
-## Today's Procedure
-
-```
-Step 1: Identify the sequence type — constant difference → arithmetic.
-         Constant ratio → geometric. Neither → look for differences of differences.
-         For arithmetic: a_n = a₁ + (n−1)d, S_n = n(a₁+a_n)/2.
-         For geometric: a_n = a₁·r^{n−1}, S_n = a₁(1−r^n)/(1−r).
-         Infinite geometric: S∞ = a₁/(1−r), only when |r| < 1.
-
-Step 2: Summation tools — Σk = n(n+1)/2, Σk² = n(n+1)(2n+1)/6, Σk³ = (Σk)².
-         Recover a_n from S_n: a₁ = S₁, a_n = S_n − S_{n−1} (n≥2).
-
-Step 3: Apply to real-world problems — bouncing ball (infinite series),
-         compound interest (geometric growth), repeating decimals (geometric series).
-```
-
----
-
-## How to Read These Symbols
-
-| Symbol | Reads as | Meaning |
-|:---:|:---:|------|
-| $a_n$ | "a sub n" / "a n" | n-th term of a sequence |
-| $\{a_n\}_{n=1}^{\infty}$ | "the sequence a n from n equals 1 to infinity" | infinite sequence notation |
-| $\sum_{n=1}^{\infty} a_n$ | "sum from n equals 1 to infinity of a n" | infinite series — sum of all terms |
-| $S_n = \sum_{k=1}^{n} a_k$ | "S sub n equals sum from k equals 1 to n of a k" | n-th partial sum |
-| $\lim_{n\to\infty} a_n = L$ | "limit as n goes to infinity of a n equals L" | sequence converges to L |
-| $a_n = a_1 + (n-1)d$ | "a n equals a1 plus n minus 1 d" | arithmetic sequence |
-| $a_n = a_1 r^{n-1}$ | "a n equals a1 times r to the n minus 1" | geometric sequence |
-| $S_n = \frac{n(a_1+a_n)}{2}$ | "S n equals n times a1 plus a n over 2" | arithmetic series sum |
-| $S_n = a_1\frac{1-r^n}{1-r}$ | "S n equals a1 times one minus r to the n over one minus r" | geometric series sum |
-| $\sum_{n=0}^{\infty} ar^n = \frac{a}{1-r}$ | "sum of a r to the n equals a over one minus r" | infinite geometric series |
-
----
-
-## Terminology
-
-| What we called it | Mathematical term | Notation / Formula |
-|:-----------------:|:-----------------:|:------------------:|
-| common difference | common difference | $d$ |
-| common ratio | common ratio | $r$ |
-| arithmetic sequence | arithmetic progression (AP) | $a_n = a_1 + (n-1)d$ |
-| geometric sequence | geometric progression (GP) | $a_n = a_1 r^{n-1}$ |
-| arithmetic sum | arithmetic series | $S_n = \frac{n(a_1+a_n)}{2}$ |
-| geometric sum | geometric series | $S_n = a_1\frac{1-r^n}{1-r}$ |
-| infinite geometric sum | infinite geometric series | $S_\infty = \frac{a_1}{1-r}$, $|r|<1$ |
-| sigma notation | summation notation | $\sum_{k=1}^{n} a_k$ |
-| partial sum | partial sum | $S_n$ |
-| convergence | convergence | $\lim_{n\to\infty} S_n = S$ |
+[← 12A2](12A2-matrices-vectors.md) · [Unit map](12D-sampling-and-rotation.md#unit-map) · [12B2 →](12B2-sequences-series-advanced.md)

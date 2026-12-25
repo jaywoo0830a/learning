@@ -1,417 +1,218 @@
-# Session 12A1: Complex Numbers — The Matrix You Already Know
+# Session 12A1 — Calculating with turns and scales
 
-**Phase 2 — Classical Techniques | 80 min**
+**Phase 2 · Angles, maps and sequences · 75 min**
 
-**Prerequisite**: Session 12A2 (Matrices and Vectors) — you know what a rotation matrix is.
+[← 11C](11C-hyperbolic-functions.md) · [Unit map](12D-sampling-and-rotation.md#unit-map) · [12A2 →](12A2-matrices-vectors.md)
 
----
+How could a single multiplication represent a quarter turn? A point at $(2,1)$ should move to $(-1,2)$. Repeating the operation should give $(-2,-1)$. Two quarter turns act like multiplication by $-1$.
 
-## The One Insight That Changes Everything
+*Before you start* · Recall angle addition from [11B](11B-trig-advanced.md). We will build the arithmetic using points. Matrices enter in the next chapter.
 
-You already know that $R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$ rotates vectors by $\theta$.
+## 1. Give a quarter turn a name
 
-Now look at this:
+Write the point $(a,b)$ as $z=a+bi$ with $i^2=-1$. Multiplication by $i$ produces $ai+bi^2=-b+ai$. The coordinate pair becomes $(-b,a)$, exactly the counterclockwise turn we wanted.
 
-$$\begin{pmatrix} a & -b \\ b & a \end{pmatrix} = \sqrt{a^2+b^2} \cdot \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$$
+![Four quarter turns of the same point and the effect of conjugation]({{graph:12a1-turn}})
 
-**This is a rotation-scaling matrix.** It rotates by $\theta = \arctan(b/a)$ and scales by $r = \sqrt{a^2+b^2}$.
+*Trace the orbit.* Starting at $2+i$, successive turns give $-1+2i,-2-i,1-2i,2+i$. Thus the powers of $i$ repeat every four steps. For $i^{2026}$ only the remainder 2 matters.
 
-A **complex number** $z = a+bi$ is just a shorthand for exactly this matrix.
+Addition combines displacements component by component. Multiplication uses distribution and $i^2=-1$.
 
-Every operation you do with complex numbers — addition, multiplication, powers, roots — is an operation on these rotation-scaling matrices. You already know the geometry. Now we give it a name and a more compact notation.
+$$
+(a+bi)(c+di)=(ac-bd)+(ad+bc)i.
+$$
 
-![Every complex number IS a rotation-scaling matrix](graphs/0715/12A1/06-matrix-correspondence.png)
+For instance $(2+i)(1+2i)=5i$. A zero real component means that the final point lies on the vertical axis. We will explain the length 5 geometrically.
 
-> **Key**: $a+bi \longleftrightarrow \begin{pmatrix} a & -b \\ b & a \end{pmatrix}$. Addition is matrix addition. Multiplication is matrix multiplication. The modulus $|z| = \sqrt{a^2+b^2}$ is the scaling factor. The argument $\arg(z) = \arctan(b/a)$ is the rotation angle.
+## 2. Reflection gives a way to divide
 
----
+The conjugate $\bar z=a-bi$ reflects across the real axis. Its product with $z$ is $a^2+b^2$, the squared distance from the origin. Define $|z|=\sqrt{z\bar z}$. Multiply a fraction by the conjugate of its denominator above and below.
 
-## Part A: The Basics — Arithmetic Through the Matrix Lens
+$$
+\frac{3+i}{1-2i}=\frac{(3+i)(1+2i)}5=\frac{1+7i}{5}.
+$$
 
----
+For $z\ne0$, $1/z=\bar z/|z|^2$. The radius becomes $1/|z|$ and the angle changes sign. Geometric inversion in the unit circle alone keeps the angle and is $1/\bar z$. Test with $z=2i$ to see the difference.
 
-## Example 1: $i$ — The $90^\circ$ Rotation Matrix
+## 3. A multiplier has a length and an angle
 
-$i = 0 + 1i$ corresponds to $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ — exactly the $90^\circ$ CCW rotation matrix from 12A2.
+Any nonzero point can be written $z=r(\cos\theta+i\sin\theta)$ with $r=|z|$. The direction $\theta$ is determined up to full turns. For $-1+i\sqrt3$, the length is 2 and an angle is $2\pi/3$. An arctangent of the slope alone would choose the opposite ray.
 
-This is why $i^2 = -1$: rotating $90^\circ$ twice gives $180^\circ$, which is $-I = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}$, which corresponds to $-1$.
+Use $E(\theta)=\cos\theta+i\sin\theta$. Multiplying two copies and applying the addition formulas gives
 
-**The 4-cycle** — multiply by $i$ repeatedly:
-$i^1 = i$ (rotate $90^\circ$), $i^2 = -1$ (rotate $180^\circ$), $i^3 = -i$ (rotate $270^\circ$), $i^4 = 1$ (rotate $360^\circ$), $i^5 = i$ ...
+$$
+E(a)E(b)=E(a+b),\qquad (rE(a))(sE(b))=rsE(a+b).
+$$
 
-To find $i^{50}$: $50 \div 4 = 12$ remainder $2$. So $i^{50} = i^2 = -1$.
-To find $i^{101}$: $101 \div 4 = 25$ remainder $1$. So $i^{101} = i^1 = i$.
+Both $2+i$ and $1+2i$ have length $\sqrt5$. Their angles are complementary because their positive coordinates are swapped. Multiplication gives radius 5 and angle $\pi/2$, confirming $5i$.
 
-Square roots of negative numbers: $\sqrt{-9} = 3i$, $\sqrt{-8} = 2\sqrt{2}i$, $\sqrt{-1} = i$.
+Euler's formula writes $E(t)=e^{it}$. The multiplication law explains why the notation works. In [18C](18C-taylor-series.md), the even and odd powers of the exponential series supply an independent derivation. For integer $n$, repeated multiplication and reciprocal give $(rE(t))^n=r^nE(nt)$ for $r>0$.
 
-![Multiplying by i = 90° rotation on the unit circle](graphs/0715/12A1/02-i-powers-cycle.png)
+## 4. Undo a power without losing directions
 
-> **Matrix view**: $i^n$ is the rotation matrix $R_{90^\circ}$ raised to the $n$th power. The 4-cycle is just the fact that $R_{90^\circ}^4 = I$.
+Find every solution of $z^3=8i$. The radius satisfies $r^3=8$, so $r=2$. The angle must satisfy $3\theta=\pi/2+2k\pi$. Dividing the whole expression by 3 gives angles $\pi/6,5\pi/6,3\pi/2$ before the list repeats.
 
----
+![Three roots of eight i and their common image after cubing]({{graph:12a1-roots}})
 
-## Example 2: Adding and Multiplying — Same as Matrices
+The roots are $\sqrt3+i,-\sqrt3+i,-2i$. Each lies on the same circle. The angular spacing is $2\pi/3$. For $z^n=RE(\alpha)$ with $R>0$ and positive integer $n$, take all $n$ angles $(\alpha+2k\pi)/n$ for $k=0,\ldots,n-1$ and radius $R^{1/n}$. For zero on the right, the only root is zero.
 
-Let $z_1 = 2+3i$, $z_2 = 1-5i$.
+### Why the roots of unity cancel
 
-**Addition** — exactly vector addition (component-wise, same as matrix addition):
-$(2+1) + (3-5)i = 3 - 2i$.
+Let $w=e^{2\pi i/5}$. Put $S=1+w+w^2+w^3+w^4$. Multiplying by $w$ rotates the vertices by one step, permuting the terms. Thus $wS=S$. Since $w\ne1$, the sum is zero. In [12D](12D-sampling-and-rotation.md) the same cancellation separates sampled signals.
 
-**Multiplication** — exactly matrix multiplication (distribute, $i^2 \to -1$):
-$(2+3i)(1-5i) = 2 - 10i + 3i - 15i^2 = 2 - 7i + 15 = 17 - 7i$.
+## 5. What do the new numbers buy in algebra?
 
-Check via matrices: $\begin{pmatrix} 2 & -3 \\ 3 & 2 \end{pmatrix}\begin{pmatrix} 1 & 5 \\ -5 & 1 \end{pmatrix} = \begin{pmatrix} 2+15 & 10-3 \\ 3-10 & 15+2 \end{pmatrix} = \begin{pmatrix} 17 & 7 \\ -7 & 17 \end{pmatrix}$, which corresponds to $17-7i$ ✓.
+The equation $x^2-2x+5=0$ becomes $(x-1)^2=-4$, giving $1\pm2i$. Multiplying the factors $(x-1-2i)(x-1+2i)$ recovers real coefficients. For any real-coefficient polynomial $p$, conjugation gives $p(\bar z)=\overline{p(z)}$. Nonreal roots therefore come in conjugate pairs.
 
-**Division** — multiply top and bottom by the conjugate:
-$\frac{2+3i}{1-5i} \cdot \frac{1+5i}{1+5i} = \frac{2+10i+3i+15i^2}{1+25} = \frac{2+13i-15}{26} = -\frac{1}{2} + \frac{1}{2}i$.
+The fundamental theorem of algebra states that a nonconstant degree-$n$ complex polynomial has $n$ complex roots counted with multiplicity. This theorem goes beyond the root construction for pure powers. For example $(z-2)^2(z^2+1)$ has three distinct roots but four when counted with multiplicity.
 
-![Complex addition = vector addition (parallelogram law)](graphs/0715/12A1/04-complex-addition.png)
+## What we just did
 
-> **Matrix view**: Complex addition is matrix addition. Complex multiplication is matrix multiplication. There is nothing new — you already know these operations.
+Choose rectangular coordinates to add or compare components. Use conjugation for reflection and division. Switch to radius and angle to multiply, take powers or find roots. Check the quadrant, the zero case and how many distinct directions are required.
 
----
+## Basic drills
 
-## Example 3: Conjugate and Modulus — Reflection and Determinant
+**B1.** Reduce $i^{37}$ and $i^{-1}$.
 
-For $z = a+bi$, the matrix is $M = \begin{pmatrix} a & -b \\ b & a \end{pmatrix}$.
+<details>
+<summary>Hint</summary>
 
-- **Conjugate**: $\bar{z} = a-bi$ corresponds to $M^T = \begin{pmatrix} a & b \\ -b & a \end{pmatrix}$ — the transpose. Geometrically: reflection across the real axis.
-- **Modulus**: $|z| = \sqrt{a^2+b^2}$. Notice: $\det(M) = a^2 + b^2 = |z|^2$.
+Use a four-step cycle.
 
-Key identity: $z \cdot \bar{z} = a^2+b^2 = |z|^2$. In matrix form: $M \cdot M^T = \det(M) \cdot I$.
+</details>
 
-For $z = 3+4i$: $\bar{z} = 3-4i$, $|z| = \sqrt{9+16} = 5$. Check: $(3+4i)(3-4i) = 25 = 5^2$ ✓.
+[Worked solution](solutions/12A1-solutions.md#b1)
 
-Also: $\overline{z_1 z_2} = \bar{z_1}\bar{z_2}$. In matrices: $(AB)^T = B^T A^T$. Same property.
+**B2.** Compute $(3-2i)+(1+5i)$ and $(3-2i)(1+5i)$.
 
-![Conjugate = reflection across the real axis](graphs/0715/12A1/03-conjugate-reflection.png)
+<details>
+<summary>Hint</summary>
 
-> **Matrix view**: The conjugate is the transpose. The modulus squared is the determinant. Everything connects.
+Keep the real and imaginary components separate.
 
----
+</details>
 
-## Part B: The Complex Plane — Geometry You Already Know
+[Worked solution](solutions/12A1-solutions.md#b2)
 
----
+**B3.** Find the conjugate and modulus of $-3+4i$.
 
-## Example 4: The Complex Plane and Polar Form
+<details>
+<summary>Hint</summary>
 
-Plot $a+bi$ as the point $(a,b)$. This is exactly the same as plotting the vector $(a,b)$ from 12A2.
+Reflect vertically and use squared length.
 
-The distance from the origin is $r = |z| = \sqrt{a^2+b^2}$. The angle from the positive real axis is $\theta = \arg(z)$.
+</details>
 
-$a = r\cos\theta$, $b = r\sin\theta$.
+[Worked solution](solutions/12A1-solutions.md#b3)
 
-**Polar form**: $z = r(\cos\theta + i\sin\theta) = re^{i\theta}$.
+**B4.** Find $1/(1+i)$.
 
-**Example**: $z = 1 + i\sqrt{3}$.
-$r = \sqrt{1+3} = 2$. $\theta = \arctan(\sqrt{3}/1) = \pi/3$.
-$z = 2e^{i\pi/3}$.
+<details>
+<summary>Hint</summary>
 
-**Example**: $z = -1 + i$.
-$r = \sqrt{2}$. $\theta = 3\pi/4$ (Quadrant II — check the signs!).
-$z = \sqrt{2}e^{i\cdot 3\pi/4}$.
+Use the conjugate.
 
-![Complex plane: z = a+bi = re^{iθ}](graphs/0715/12A1/01-complex-plane-polar.png)
+</details>
 
-> **Matrix view**: $re^{i\theta}$ is exactly the rotation-scaling matrix with scaling factor $r$ and rotation angle $\theta$.
+[Worked solution](solutions/12A1-solutions.md#b4)
 
----
+## Intermediate drills
 
-## Example 5: Complex Multiplication = Stretch + Rotate
+**I1.** Write $-1-i$ as $rE(\theta)$ with $0\le\theta<2\pi$.
 
-Multiplying $z_1 = r_1 e^{i\theta_1}$ by $z_2 = r_2 e^{i\theta_2}$:
+<details>
+<summary>Hint</summary>
 
-$$z_1 z_2 = (r_1 e^{i\theta_1})(r_2 e^{i\theta_2}) = (r_1 r_2) e^{i(\theta_1 + \theta_2)}$$
+Identify the quadrant first.
 
-Moduli multiply: $r_1 \cdot r_2$. Arguments add: $\theta_1 + \theta_2$.
+</details>
 
-This is exactly matrix multiplication of two rotation-scaling matrices:
-$R_{\theta_1}S_{r_1} \cdot R_{\theta_2}S_{r_2} = R_{\theta_1+\theta_2}S_{r_1 r_2}$.
+[Worked solution](solutions/12A1-solutions.md#i1)
 
-**Example**: Multiply $2e^{i\pi/6}$ by $3e^{i\pi/3}$:
-Result: $6e^{i\pi/2} = 6i$. Stretch by 6, rotate to $90^\circ$.
+**I2.** Evaluate $(1+i)^8$ without expanding.
 
-![Complex multiplication = multiply moduli, add arguments](graphs/0715/12A1/11-argument-addition.png)
+<details>
+<summary>Hint</summary>
 
-![Complex multiplication as stretch + rotate — geometric view](graphs/0715/12A1/05-complex-multiplication-geometric.png)
+Raise the radius and multiply the angle.
 
-> **Matrix view**: This is why multiplying by $i$ (which is $1 \cdot e^{i\pi/2}$) rotates by $90^\circ$ without stretching — $i$ is a pure rotation matrix.
+</details>
 
----
+[Worked solution](solutions/12A1-solutions.md#i2)
 
-## Example 6: Euler's Formula and De Moivre — The Power Tools
+**I3.** Find all square roots of $-8i$.
 
-**Euler's formula**: $e^{i\theta} = \cos\theta + i\sin\theta$.
-Matrix form: $e^{i\theta} \longleftrightarrow R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$.
+<details>
+<summary>Hint</summary>
 
-This compresses polar form to a single exponential: $z = re^{i\theta}$.
-And the beautiful identity: $e^{i\pi} + 1 = 0$.
+The two angles differ by $\pi$.
 
-**De Moivre's theorem**: $z^n = r^n e^{in\theta}$.
-In matrix language: raising a rotation-scaling matrix to the $n$th power scales the factor by $r^n$ and multiplies the angle by $n$. This is exactly what we did in 12A2 Example 7 (Matrix Powers).
+</details>
 
-**Example**: Compute $(1+i)^6$.
-$r = \sqrt{2}$, $\theta = \pi/4$.
-$(1+i)^6 = (\sqrt{2})^6 \cdot e^{i\cdot 6\pi/4} = 8 \cdot e^{i\cdot 3\pi/2} = 8(0 - i) = -8i$.
+[Worked solution](solutions/12A1-solutions.md#i3)
 
-![De Moivre: powers spiral outward — r^n e^{inθ}](graphs/0715/12A1/07-demoivre-spiral.png)
+**I4.** Find the multiplier taking $1+i$ to $-2+2i$ and describe it.
 
-> **Matrix view**: De Moivre is just matrix power $M^n$. Since $M$ is a rotation-scaling matrix, $M^n$ scales by $r^n$ and rotates by $n\theta$. Nothing new.
+<details>
+<summary>Hint</summary>
 
----
+Divide the image by the input.
 
-## Part C: Roots, Polynomials, and the Big Picture
+</details>
 
----
+[Worked solution](solutions/12A1-solutions.md#i4)
 
-## Example 7: $n$th Roots of Unity — Regular Polygons
+## Advanced drills
 
-The equation $z^n = 1$ has exactly $n$ solutions:
-$z_k = e^{i\cdot 2\pi k/n}$ for $k = 0, 1, \dots, n-1$.
+**A1.** Solve $z^4=-16$ and give rectangular coordinates.
 
-These are $n$ points equally spaced on the unit circle — a **regular $n$-gon**. Their sum is always 0.
+<details>
+<summary>Hint</summary>
 
-$n=4$: $1, i, -1, -i$ — a square.
-$n=3$: $1, e^{i\cdot 2\pi/3}, e^{i\cdot 4\pi/3}$ — an equilateral triangle.
+Use angle $\pi$ before dividing by four.
 
-![Roots of unity = regular n-gons on the unit circle](graphs/0715/12A1/08-roots-unity-ngon.png)
+</details>
 
-**Example**: Solve $z^3 = -8$.
-$-8 = 8e^{i\pi}$. Three cube roots: $z_k = 2 \cdot e^{i(\pi + 2\pi k)/3}$ for $k = 0,1,2$.
-$k=0$: $2e^{i\pi/3} = 1 + i\sqrt{3}$.
-$k=1$: $2e^{i\pi} = -2$.
-$k=2$: $2e^{i\cdot 5\pi/3} = 1 - i\sqrt{3}$.
+[Worked solution](solutions/12A1-solutions.md#a1)
 
-Three points equally spaced by $120^\circ$ on a circle of radius 2.
+**A2.** Describe all $z$ satisfying $|z-1|=|z+i|$.
 
----
+<details>
+<summary>Hint</summary>
 
-## Example 8: Reciprocal — Inversion in the Unit Circle
+Square distances from $(1,0)$ and $(0,-1)$.
 
-$\frac{1}{z} = \frac{\bar{z}}{|z|^2} = \frac{1}{r}e^{-i\theta}$.
+</details>
 
-Geometrically: invert the modulus ($r \to 1/r$) and reflect across the real axis ($\theta \to -\theta$).
+[Worked solution](solutions/12A1-solutions.md#a2)
 
-- If $|z| > 1$ (outside), then $|1/z| < 1$ (inside).
-- If $|z| < 1$ (inside), then $|1/z| > 1$ (outside).
+**A3.** A monic real cubic has roots 2 and $1+3i$. Find it.
 
-The unit circle is the fixed boundary.
+<details>
+<summary>Hint</summary>
 
-In matrix language: $1/z$ corresponds to $M^{-1} = \frac{1}{\det(M)}M^T$. The inverse of a rotation-scaling matrix divides by the determinant and transposes (reflects).
+Include the conjugate root.
 
-![Reciprocal geometry: 1/z = inversion + reflection](graphs/0715/12A1/09-reciprocal-geometry.png)
+</details>
 
----
+[Worked solution](solutions/12A1-solutions.md#a3)
 
-## Example 9: Fundamental Theorem of Algebra — Why We Need Complex Numbers
+**A4.** For $w=e^{2\pi i/6}$ compute $\sum_{k=0}^5 w^{2k}$ and $\sum_{k=0}^5 w^{6k}$. Why do they differ?
 
-**Theorem**: Every polynomial of degree $n$ has exactly $n$ complex roots (counting multiplicity).
+<details>
+<summary>Hint</summary>
 
-**Why this matters**: Over the real numbers, $x^2+1=0$ has no solution. Over the complex numbers, it has two: $\pm i$. The complex numbers **algebraically close** the real numbers — you never need to invent new number systems to solve polynomial equations.
+Determine whether each step rotates at all.
 
-**Complex roots come in conjugate pairs**: If $a+bi$ is a root of a polynomial with real coefficients, then $a-bi$ is also a root.
+</details>
 
-![Fundamental Theorem: x²+1=0 has two complex roots ±i](graphs/0715/12A1/10-quadratic-complex-roots.png)
+[Worked solution](solutions/12A1-solutions.md#a4)
 
-**Example**: $z^2 + 2z + 5 = 0$.
-$z = \frac{-2 \pm \sqrt{4-20}}{2} = \frac{-2 \pm \sqrt{-16}}{2} = \frac{-2 \pm 4i}{2} = -1 \pm 2i$.
-The roots are a conjugate pair.
+## Vocabulary
 
-> **Up to here**: Complex numbers are rotation-scaling matrices in compact notation. $i$ is the $90^\circ$ rotation. Polar form $re^{i\theta}$ = stretch by $r$, rotate by $\theta$. De Moivre = matrix powers. Roots of unity = regular polygons. Every polynomial has all its roots in $\mathbb{C}$.
+- **Modulus** · distance from the origin.
+- **Argument** · an angle describing the direction of a nonzero complex number.
+- **Conjugate** · reflection across the real axis.
+- **Roots of unity** · solutions of $z^n=1$ for a positive integer $n$.
 
----
-
-## Visual Interlude: Five Geometric Views of Complex Numbers
-
-**View 1 — The Complex Plane as $\mathbb{R}^2$.** $a+bi \leftrightarrow (a,b)$. Addition = vector addition. Conjugate = reflection across the real axis. Modulus = Euclidean distance.
-
-**View 2 — Polar Form as Stretch + Rotate.** $re^{i\theta}$: $r$ is the scaling factor, $\theta$ is the rotation angle. Multiplication: multiply moduli, add arguments. Division: divide moduli, subtract arguments.
-
-**View 3 — Matrix Isomorphism.** $a+bi \leftrightarrow \begin{pmatrix} a & -b \\ b & a \end{pmatrix}$. $|z|^2 = \det(M)$. $\bar{z} \leftrightarrow M^T$. $1/z \leftrightarrow M^{-1}$.
-
-**View 4 — Roots as Regular Polygons.** $z^n = w$ has $n$ solutions, equally spaced on a circle of radius $|w|^{1/n}$. The sum of all $n$th roots of unity is 0.
-
-**View 5 — Algebraic Completeness.** $\mathbb{C}$ is algebraically closed. Every polynomial factors completely over $\mathbb{C}$. This is why complex numbers exist — to guarantee that every polynomial equation has all its solutions.
-
-![The complex plane — all geometric operations at a glance](graphs/0715/12A1/12-complex-plane-summary.png)
-
----
-
-## Common Mistakes
-
-### Mistake 1: $\sqrt{-4} = -2$
-
-**Wrong path**: "The square root of $-4$ is $-2$." $(-2)^2 = 4$, not $-4$.
-
-**Right path**: $\sqrt{-4} = \sqrt{4} \cdot \sqrt{-1} = 2i$.
-
-### Mistake 2: Forgetting the quadrant when computing $\arg(z)$
-
-**Wrong path**: "$z = -1-i$, so $\theta = \arctan(1) = 45^\circ$."
-
-**Why wrong**: $\arctan(1) = 45^\circ$ but $(-1,-1)$ is in Quadrant III, where $\theta = 225^\circ$ (or $-135^\circ$).
-
-**Right path**: Always draw the point. Check which quadrant. Add $\pi$ if in QII or QIII. Use $\arctan2(b,a)$.
-
-### Mistake 3: Confusing $|z|^2$ with $z^2$
-
-**Wrong path**: "$|3+4i|^2 = (3+4i)^2$." $|z|^2 = 25$, but $z^2 = -7+24i$.
-
-**Right path**: $|z|^2 = z\bar{z} = \det(M)$ (always real and $\geq 0$). $z^2$ is generally complex.
-
-### Mistake 4: Thinking $i$ is the only "imaginary" thing
-
-**Wrong path**: "Complex numbers are made-up, $i$ is mysterious."
-
-**Why wrong**: Complex numbers are exactly rotation-scaling matrices. $i$ is the $90^\circ$ rotation matrix.
-
-**Right path**: $a+bi$ is compact notation for $\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$. Everything is grounded in matrices you already understand.
-
----
-
-## What We Just Did
-
-```
-(1) Core insight — a+bi IS the rotation-scaling matrix [[a,-b],[b,a]].
-    i = 90° rotation. i² = −1 because two 90° rotations = 180° = −I.
-
-(2) Arithmetic — addition = vector addition. Multiplication = matrix mult.
-    Conjugate = transpose = reflection. |z|² = det(M). 1/z = M⁻¹.
-
-(3) Polar form — z = re^{iθ}: r = |z| = √det(M), θ = rotation angle.
-    Multiplication: multiply moduli, add angles (matrix composition).
-    De Moivre: z^n = r^n e^{inθ} (matrix power — same as 12A2 Example 7).
-
-(4) Roots — z^n = w has n solutions (regular n-gon).
-    Fundamental Theorem: every degree-n polynomial has n complex roots.
-```
-## Basic Drills
-
-> Pure calculation + geometric insight. Build fluency with $i$, polar form, and the matrix connection.
-
-**D1.** Simplify $i^{27}$. Write as $1$, $-1$, $i$, or $-i$.
-
-**D2.** Compute $(2-3i)(1+4i)$. Write in $a+bi$ form.
-
-**D3.** Find the conjugate and modulus of $z = 5 - 12i$.
-
-**D4.** Find $i^{4k+3}$ for any integer $k$.
-
-**D5.** Simplify $\frac{1}{i}$. Write in $a+bi$ form. What matrix does this correspond to?
-
-**D6.** Compute $(3+2i) + (5-7i) - (1+4i)$.
-
-**D7.** Find the modulus of $z = -6 + 8i$.
-
-**D8.** Write $e^{i\pi/2}$, $e^{i\pi}$, $e^{i\cdot 3\pi/2}$ in $a+bi$ form. What do you notice?
-
-**D9.** Find $\bar{z}$ and $|z|$ for $z = -3i$.
-
-**D10.** Simplify $i^{15} + i^{16} + i^{17} + i^{18}$. Explain why any four consecutive powers of $i$ sum to 0.
-
-**D11. ◆ Geometry** — Plot $z=2+2i$ and its conjugate on the complex plane. What is the geometric relationship? What is $z \cdot \bar{z}$? What is $z + \bar{z}$?
-
-**D12. ◆ Matrix Connection** — Write the matrix for $z = 1+i$. Compute $\det(M)$. What is $|z|$? How are they related?
-
-**D13. ◆ Geometry** — Multiply $z_1 = 1+i$ by $z_2 = i$. What happens geometrically? Draw both $z_1$ and $z_1 \cdot z_2$ on the complex plane.
-
-**D14. ◆ Matrix Connection** — The matrix for $i$ is $J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. Compute $J^2$, $J^3$, $J^4$. What complex numbers do these correspond to?
-
-**D15. ◆ Geometry** — Find $1/z$ for $z = 2i$. Where is $z$ relative to the unit circle? Where is $1/z$? What is the product $|z| \cdot |1/z|$?
-
-> Solutions: [Solutions](solutions/12A1-solutions.md#basic-drill)
-
----
-
-## Advanced Drills
-
-> Multi-step. Connect polar form, Euler, De Moivre, matrices, and geometry.
-
-**A1.** Solve for $z$: $(1+i)z + 3 = 2i - z$. Write $z$ in $a+bi$ form. Write the corresponding matrix and compute its determinant.
-
-**A2.** Compute $(1+i\sqrt{3})^9$ using De Moivre. Give in $a+bi$ form. What is the corresponding matrix, and what rotation angle does it represent?
-
-**A3.** Find all four 4th roots of $-16$. Write in both $re^{i\theta}$ and $a+bi$ form. Write the matrix for one of the roots.
-
-**A4.** The four 4th roots of 1 form a square. Compute its area. Compute the sum of all four roots.
-
-**A5.** Write $z = \sqrt{3} - i$ in polar form. Compute $z^6$. Write the matrix for $z$ and confirm that its 6th power equals the matrix for $z^6$.
-
-**A6.** Solve $z^2 + 2z + 5 = 0$ over $\mathbb{C}$. Verify that the roots are conjugates.
-
-**A7.** Find all complex $z$ such that $z^3 = 8i$. Give in $a+bi$ form.
-
-**A8.** If $z = 2e^{i\pi/6}$, find $z^4$ and $1/z$ in $a+bi$ form. Write the matrices and verify.
-
-**A9.** Prove $|z_1 z_2| = |z_1| \cdot |z_2|$ using the matrix determinant: $\det(M_1 M_2) = \det(M_1)\det(M_2)$.
-
-**A10.** The three cube roots of $8i$ form a triangle. Find its area.
-
-> **◆ Geometry & Matrix Fusion (Problems A11–A15)**
-
-**A11. ◆** The complex number $z = \frac{1}{2} + \frac{\sqrt{3}}{2}i$ satisfies $z^3 = -1$ (check this). What rotation angle does $z$ represent? Find a $2 \times 2$ matrix $R$ such that $R^3 = -I$. What is $\det(R)$?
-
-**A12. ◆** Two complex numbers $z_1 = 3e^{i\pi/6}$ and $z_2 = 2e^{i\pi/3}$ are multiplied. Find $z_1 z_2$ in $a+bi$ form. Find the area of the triangle formed by $0$, $z_1$, and $z_1 z_2$ in the complex plane.
-
-**A13. ◆** Consider the set $\{z : |z| = 1\}$ (the unit circle). Show that this set is closed under multiplication: if $|z_1|=|z_2|=1$, then $|z_1 z_2| = 1$. In matrix language: the set of pure rotation matrices is closed under multiplication — the product of two rotations is a rotation. Prove it.
-
-**A14. ◆** The $n$th roots of unity are $1, \omega, \omega^2, \dots, \omega^{n-1}$ where $\omega = e^{2\pi i/n}$. Show that $1 + \omega + \omega^2 + \cdots + \omega^{n-1} = 0$ for $n \geq 2$. (Hint: geometric series formula.) Explain why this means the center of mass of the regular $n$-gon is at the origin.
-
-**A15. ◆** The transformation $T(z) = iz$ rotates every point by $90^\circ$. Write $T$ as a $2 \times 2$ matrix acting on $\begin{pmatrix} x \\ y \end{pmatrix}$ where $z = x+iy$. Then consider $S(z) = \bar{z}$ (conjugation). Write $S$ as a $2 \times 2$ matrix. Compute $T \circ S$ and $S \circ T$ as matrices. Do they commute? What is the geometric meaning of each composition?
-
-> Solutions: [Solutions](solutions/12A1-solutions.md#advanced-drill)
-
----
-
-## Today's Procedure
-
-```
-Step 1: The matrix connection — a+bi = [[a,-b],[b,a]].
-         i = 90° rotation matrix. i² = −1 = 180° rotation.
-         Every complex operation is a matrix operation you already know.
-
-Step 2: Polar form — z = re^{iθ}: r = |z|, θ = arg(z).
-         Multiplication: multiply moduli, add angles.
-         De Moivre: z^n = r^n e^{inθ} (matrix power).
-
-Step 3: Roots — z^n = w has n solutions, evenly spaced on a circle.
-         Fundamental Theorem of Algebra: degree n → n complex roots.
-         Complex roots of real polynomials come in conjugate pairs.
-```
-
----
-
-## How to Read These Symbols
-
-| Symbol | Reads as | Meaning |
-|:---:|:---:|------|
-| $i$ | "i" / "the imaginary unit" | $90^\circ$ rotation matrix $J$; $i^2 = -1$ |
-| $z = a + bi$ | "z equals a plus b i" | shorthand for matrix $\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$ |
-| $\bar{z}$ | "z bar" / "conjugate" | $a-bi$, reflection across real axis, matrix transpose |
-| $\|z\|$ | "modulus of z" | $\sqrt{a^2+b^2} = \sqrt{\det(M)}$, distance from origin |
-| $\operatorname{Re}(z)$ | "real part of z" | the $a$ in $a+bi$ |
-| $\operatorname{Im}(z)$ | "imaginary part of z" | the $b$ in $a+bi$ (a real number, NOT $bi$!) |
-| $re^{i\theta}$ | "r e to the i theta" / "polar form" | stretch by $r$, rotate by $\theta$ |
-| $\arg(z)$ | "argument of z" | angle $\theta$ from positive real axis |
-| Euler's formula | "Euler's formula" | $e^{i\theta} = \cos\theta + i\sin\theta = R_\theta$ |
-| De Moivre | "De Moivre's theorem" | $z^n = r^n e^{in\theta}$ — matrix power |
-| $n$th roots of unity | "n-th roots of unity" | $e^{2\pi i k/n}$, $k=0,\dots,n-1$ — regular $n$-gon |
-
----
-
-## Terminology
-
-| What we called it | Mathematical term | Notation |
-|:-----------------:|:-----------------:|:--------:|
-| rotation-scaling matrix | complex number | $z = a+bi \leftrightarrow \begin{pmatrix} a & -b \\ b & a \end{pmatrix}$ |
-| $90^\circ$ rotation | imaginary unit | $i$, $i^2=-1$ |
-| transpose / reflection | complex conjugate | $\bar{z} = a-bi$ |
-| sqrt-of-determinant | modulus | $\|z\| = \sqrt{a^2+b^2}$ |
-| rotation angle | argument | $\theta = \arg(z)$ |
-| stretch + rotate form | polar / exponential form | $z = re^{i\theta}$ |
-| matrix power | De Moivre's theorem | $z^n = r^n e^{in\theta}$ |
-| regular polygon vertices | roots of unity | $e^{2\pi i k/n}$ |
-
----
-
+[← 11C](11C-hyperbolic-functions.md) · [Unit map](12D-sampling-and-rotation.md#unit-map) · [12A2 →](12A2-matrices-vectors.md)

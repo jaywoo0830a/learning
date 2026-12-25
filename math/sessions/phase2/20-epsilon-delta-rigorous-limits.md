@@ -4,7 +4,7 @@
 
 *"The limit of f(x) as x approaches a equals L." You've computed hundreds of limits in Sessions 13A–C. Now prove why those computations are correct — using the language of ε and δ that Phase 1 prepared you for.*
 
-**Prerequisites**: ∀, ∃, ⇒, ¬ from Session 02. Direct proof, contrapositive, contradiction from Session 03.
+**Prerequisites**: ∀, ∃, ⇒, ¬ from Session [02B](../phase1/02B-order-and-dependence.md). Direct proof, contrapositive, contradiction from Sessions [03A](../phase1/03A-direct-and-contrapositive-proof.md) and [03B](../phase1/03B-contradiction-and-impossibility.md).
 
 ---
 
@@ -29,7 +29,7 @@ $$
 0 < |x - a| < \delta \quad\Longrightarrow\quad |f(x) - L| < \varepsilon
 $$
 
-In symbols from Session 02: $\forall \varepsilon > 0,\; \exists \delta > 0,\; \forall x\; (0 < |x-a| < \delta \Rightarrow |f(x)-L| < \varepsilon)$.
+In symbols from Session 02B: $\forall \varepsilon > 0,\; \exists \delta > 0,\; \forall x\; (0 < |x-a| < \delta \Rightarrow |f(x)-L| < \varepsilon)$.
 
 **The double inequality $0 < |x-a|$**: We exclude $x=a$ itself. The limit doesn't care what happens exactly at $a$ — only what happens as we approach.
 
@@ -128,7 +128,7 @@ We want $\frac{3}{n} < \varepsilon$ → $n > 3/\varepsilon$. Choose $N = \max(1,
 
 **Theorem — Limits are unique**: If $\lim_{n\to\infty} a_n = L$ and $\lim_{n\to\infty} a_n = M$, then $L = M$.
 
-**Proof by contradiction** (Session 03 template):
+**Proof by contradiction** (Session 03B template):
 Assume $L \neq M$. Let $\varepsilon = |L-M|/3 > 0$.
 
 Because $a_n \to L$: $\exists N_1$ such that $n \geq N_1 \Rightarrow |a_n - L| < \varepsilon$.
@@ -151,7 +151,7 @@ So $|L-M| < \frac{2}{3}|L-M|$. Impossible unless $|L-M| = 0$. Contradiction. Thu
 
 **Claim**: If $\lim_{x \to a} f(x) = L$ and $\lim_{x \to a} g(x) = M$, then $\lim_{x \to a} [f(x)+g(x)] = L+M$.
 
-**ε-δ proof** (using the Session 03 direct proof template):
+**ε-δ proof** (using the Session 03A direct proof template):
 
 Given $\varepsilon > 0$.
 
@@ -268,7 +268,7 @@ This is NOT the same as "the limit exists and equals infinity" — infinity is n
 
 ## Example 14: Negating the ε-δ Definition — What "No Limit" Really Means
 
-Phase 1 (Session 02) gave you the machine: negating a $\forall\exists\forall$ sentence flips **every** quantifier and negates the innermost claim.
+Phase 1 (Session 02B) gave you the machine: negating a $\forall\exists\forall$ sentence flips **every** quantifier and negates the innermost claim.
 
 The definition: $\lim_{x \to a} f(x) = L$ means
 
@@ -280,7 +280,7 @@ $\neg\Big(\forall\varepsilon\;\exists\delta\;\forall x\,(P \Rightarrow Q)\Big)$
 $= \exists\varepsilon\;\neg\Big(\exists\delta\;\forall x\,(P \Rightarrow Q)\Big)$  [¬∀ ≡ ∃¬]
 $= \exists\varepsilon\;\forall\delta\;\neg\Big(\forall x\,(P \Rightarrow Q)\Big)$  [¬∃ ≡ ∀¬]
 $= \exists\varepsilon\;\forall\delta\;\exists x\,\neg(P \Rightarrow Q)$  [¬∀ ≡ ∃¬]
-$= \exists\varepsilon\;\forall\delta\;\exists x\,(P \land \neg Q)$  [¬(P⇒Q) ≡ P∧¬Q — Phase 1 Session 01]
+$= \exists\varepsilon\;\forall\delta\;\exists x\,(P \land \neg Q)$  [¬(P⇒Q) ≡ P∧¬Q — Phase 1 Session [01B](../phase1/01B-implication-and-equivalence.md)]
 
 So **"$\lim_{x \to a} f(x) = L$" fails** exactly when:
 
@@ -341,7 +341,7 @@ Left $\neq$ right, so the **two-sided limit does not exist** — no ε-δ chase 
 
 **Wrong**: When negating the limit definition, turning $P \Rightarrow Q$ into $\neg P \Rightarrow Q$ (or "$\neg P$" and keeping $Q$).
 
-**Right**: The negation of $P \Rightarrow Q$ is $P \land \neg Q$ (Phase 1, Session 01). So the limit fails when $\exists\varepsilon\,\forall\delta\,\exists x$ with $0<|x-a|<\delta$ AND $|f(x)-L|\geq\varepsilon$ — the window condition stays, only the conclusion flips.
+**Right**: The negation of $P \Rightarrow Q$ is $P \land \neg Q$ (Phase 1, Session 01B). So the limit fails when $\exists\varepsilon\,\forall\delta\,\exists x$ with $0<|x-a|<\delta$ AND $|f(x)-L|\geq\varepsilon$ — the window condition stays, only the conclusion flips.
 
 ---
 

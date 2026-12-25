@@ -4,7 +4,7 @@
 
 *Three theorems hold calculus together. The Mean Value Theorem justifies every "f' > 0 ⇒ increasing" argument. The Fundamental Theorem of Calculus links derivatives to integrals. Taylor's Theorem tells you how good your polynomial approximations are. Prove them, and you own calculus.*
 
-**Prerequisites**: Continuity (Session 21). ε-δ limits (Session 20). Proof by induction (Session 04). Rolle's theorem is proved here from EVT.
+**Prerequisites**: Continuity (Session 21). ε-δ limits (Session 20). Proof by induction (Session [04A](../phase1/04A-mathematical-induction.md)). Rolle's theorem is proved here from EVT.
 
 ---
 
@@ -209,7 +209,7 @@ The proof of Taylor's theorem uses repeated applications of the **Cauchy Mean Va
 **Taylor proof sketch** (for $n=1$ as a warm-up):
 Define $\phi(t) = f(t) + f'(t)(x-t)$. Then $\phi(x)=f(x)$, $\phi(a)=f(a)+f'(a)(x-a)$.
 The difference $R_1(x)=f(x)-\phi(a)$ can be expressed via Cauchy MVT applied to $\phi$ and $(x-t)^2$.
-The general case uses induction (Session 04) with Cauchy MVT at each step.
+The general case uses induction (Session 04A) with Cauchy MVT at each step.
 
 **For credit exams**: Know you can bound $|R_n(x)|$ using $\frac{\max |f^{(n+1)}|}{(n+1)!}|x-a|^{n+1}$. The proof itself is typically "state, don't reproduce."
 

@@ -45,7 +45,7 @@ binom dbinom tbinom
 lesssim gtrsim lessgtr gtrless ll gg lll ggg vdots ddots dotsi
 longleftrightarrow Longleftrightarrow longmapsto mapstochar
 square triangle triangledown blacksquare lozenge blacklozenge
-ulcorner urcorner llcorner lrcorner smile frown asymp bowtie models vdash dashv
+ulcorner urcorner llcorner lrcorner smile frown asymp bowtie models vdash nvdash dashv preceq
 bot top not
 """.split())
 

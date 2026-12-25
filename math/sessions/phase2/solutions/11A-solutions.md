@@ -1,179 +1,81 @@
-# Solutions — 11A: Trigonometric Foundations
+# Solutions — 11A — Reading angles as coordinates
 
-> Back to [11A — Trigonometric Foundations](../11A-trig-foundations.md)
-## Basic Drills
+[Return to the chapter](../11A-trig-foundations.md)
 
-**D1.** $210^\circ \times \frac{\pi}{180^\circ} = \frac{210\pi}{180} = \frac{7\pi}{6}$.
+## Basic drills
 
-**D2.** $\frac{11\pi}{6} \times \frac{180^\circ}{\pi} = \frac{11 \times 180^\circ}{6} = 330^\circ$.
+### B1
 
-**D3.** $\frac{5\pi}{4} = 225^\circ$, QIII. Reference angle = $\frac{5\pi}{4} - \pi = \frac{\pi}{4}$.
+> A radius-3 m wheel turns through $120^\circ$. Find the angle in radians and the arc length.
 
-**D4.** $\sin\frac{2\pi}{3}$: QII, reference $\frac{\pi}{3}$, sin positive → $\frac{\sqrt{3}}{2}$.
+The angle is $2\pi/3$ and the arc length is $3(2\pi/3)=2\pi$ m.
 
-**D5.** $\cos\frac{5\pi}{6}$: QII, reference $\frac{\pi}{6}$, cos negative → $-\frac{\sqrt{3}}{2}$.
+### B2
 
-**D6.** $\tan\frac{4\pi}{3}$: QIII, reference $\frac{\pi}{3}$, tan positive (both negative) → $\sqrt{3}$.
+> A sector of radius 4 has angle $3\pi/4$. Find its area.
 
-**D7.** $\sec\frac{\pi}{3} = \frac{1}{\cos\frac{\pi}{3}} = \frac{1}{1/2} = 2$.
+The fraction is $3/8$. Multiplication by $16\pi$ gives $6\pi$ square units.
 
-**D8.** $\csc\frac{7\pi}{6}$: QIII, $\sin\frac{7\pi}{6} = -\frac{1}{2}$, so $\csc\frac{7\pi}{6} = -2$.
+### B3
 
-**D9.** $\cot\frac{3\pi}{4}$: QII, $\tan\frac{3\pi}{4} = \frac{\sin}{\cos} = \frac{\sqrt{2}/2}{-\sqrt{2}/2} = -1$, so $\cot\frac{3\pi}{4} = -1$.
+> Find the unit-circle point at $11\pi/6$.
 
-**D10.** $\sin\frac{7\pi}{4} = -\frac{\sqrt{2}}{2}$. $\arcsin(-\frac{\sqrt{2}}{2}) = -\frac{\pi}{4}$.
-(Note: $\frac{7\pi}{4}$ is in $[-\frac{\pi}{2}, \frac{\pi}{2}]$? No — it's not. $\arcsin$ returns the angle in $[-\frac{\pi}{2}, \frac{\pi}{2}]$ with the same sine: $-\frac{\pi}{4}$.)
+Only the vertical coordinate changes sign, giving $(\sqrt3/2,-1/2)$.
 
----
+### B4
 
-## Advanced Drills
+> Which of the six readings are undefined at $\pi$?
 
-### A1 — Graph $y = 2\csc(\theta - \frac{\pi}{4})$ on $[0, 2\pi]$
+At $(-1,0)$ division by the vertical coordinate fails. Cotangent and cosecant are undefined.
 
-![A1: y = 2csc(θ - π/4)](../graphs/sol11a-a1-graph.png)
+## Intermediate drills
 
-- Parent: $\csc\theta$ has asymptotes at $\theta = n\pi$.
-- Shift right by $\frac{\pi}{4}$: asymptotes at $\theta = \frac{\pi}{4} + n\pi$.
-- On $[0, 2\pi]$: asymptotes at $\theta = \frac{\pi}{4}, \frac{5\pi}{4}$.
-- Vertical stretch by 2: local minimum at $\theta = \frac{\pi}{4} + \frac{\pi}{2} = \frac{3\pi}{4}$ with value $2(1) = 2$.
-- Local maximum at $\theta = \frac{5\pi}{4} + \frac{\pi}{2} = \frac{7\pi}{4}$ with value $2(-1) = -2$.
+### I1
 
-**Local extrema**: Minimum at $(\frac{3\pi}{4}, 2)$. Maximum at $(\frac{7\pi}{4}, -2)$.
+> Given $\cos t=-3/5$ in quadrant III, find $\sin t,\tan t,\sec t$.
 
-### A2 — Graph $y = -2\sin(\frac{1}{2}\theta + \frac{\pi}{3})$ on $[-2\pi, 4\pi]$
+The missing magnitude is $4/5$. Thus $\sin t=-4/5$, $\tan t=4/3$ and $\sec t=-5/3$.
 
-![A2: y = -2sin(θ/2 + π/3)](../graphs/sol11a-a2-graph.png)
+### I2
 
-Rewrite: $y = -2\sin(\frac{1}{2}(\theta + \frac{2\pi}{3}))$.
+> Find the range and period of $7-3\cos(2t)$. When is its first maximum for $t\ge0$?
 
-- **Amplitude**: $|-2| = 2$.
-- **Period**: $\frac{2\pi}{1/2} = 4\pi$.
-- **Phase shift**: $-\frac{2\pi}{3}$ (left).
-- **Midline**: $y = 0$.
-- **Reflection**: $A = -2$ flips the wave vertically.
+The range is $[4,10]$, the period is $\pi$, and $\cos(2t)=-1$ first occurs at $t=\pi/2$.
 
-**$x$-intercepts**: The unshifted sine has zeros at $n\pi$. After the shift: $\frac{1}{2}\theta + \frac{\pi}{3} = n\pi$ → $\theta = 2n\pi - \frac{2\pi}{3}$.
-On $[-2\pi, 4\pi]$: $n=0$ → $\theta = -\frac{2\pi}{3}$. $n=1$ → $\theta = \frac{4\pi}{3}$. $n=2$ → $\theta = \frac{10\pi}{3}$.
+### I3
 
-Also zeros occur at the half-period offsets: $\theta = -\frac{2\pi}{3} + 2\pi = \frac{4\pi}{3}$, $\theta = \frac{4\pi}{3} + 2\pi = \frac{10\pi}{3}$.
+> Evaluate $\arccos(\cos(7\pi/4))$ and $\arctan(\tan(3\pi/4))$.
 
-### A3 — Graph $y = 3\tan(\frac{\theta}{2} - \frac{\pi}{6})$ on $[-\pi, 3\pi]$
+The cosine equals $\sqrt2/2$, giving $\pi/4$. The tangent equals $-1$, giving $-\pi/4$.
 
-![A3: y = 3tan(θ/2 - π/6)](../graphs/sol11a-a3-graph.png)
+### I4
 
-Rewrite: $y = 3\tan(\frac{1}{2}(\theta - \frac{\pi}{3}))$.
+> Find $\cos(\arcsin u)$ for $-1\le u\le1$.
 
-- **Period**: $\frac{\pi}{1/2} = 2\pi$.
-- **Phase shift**: $\frac{\pi}{3}$ (right).
-- **Asymptotes**: unshifted $\tan$ has asymptotes at $\frac{\pi}{2} + n\pi$. For $\frac{\theta}{2} - \frac{\pi}{6}$:
-$\frac{\theta}{2} - \frac{\pi}{6} = \frac{\pi}{2} + n\pi$ → $\frac{\theta}{2} = \frac{2\pi}{3} + n\pi$ → $\theta = \frac{4\pi}{3} + 2n\pi$.
-On $[-\pi, 3\pi]$: $n=0$ → $\theta = \frac{4\pi}{3}$. $n=1$ → $\theta = \frac{10\pi}{3}$ (outside). $n=-1$ → $\theta = -\frac{2\pi}{3}$.
+The square is $1-u^2$. The principal angle lies in the right half of the circle, so the result is $\sqrt{1-u^2}$.
 
-- **Midline crossings** ($y=0$, where $\tan = 0$): $\frac{\theta}{2} - \frac{\pi}{6} = n\pi$ → $\theta = \frac{\pi}{3} + 2n\pi$.
-On $[-\pi, 3\pi]$: $n=0$ → $\theta = \frac{\pi}{3}$. $n=1$ → $\theta = \frac{7\pi}{3}$.
+## Advanced drills
 
-The vertical stretch by 3 makes the curve steeper, but doesn't change asymptote positions or zero crossings.
+### A1
+
+> For the wheel in Example 4 find all times in $[0,8)$ when $H=2$. Which reading is on the way up?
+
+The angles are $7\pi/6$ and $11\pi/6$, giving $14/3$ and $22/3$ s. At $22/3$ the mark is on the right and climbing.
+
+### A2
+
+> A beacon has lowest height 2 m, highest 8 m and period 12 s. It starts at the top. Give its height law and the first time it reaches 3.5 m.
+
+$H=5+3\cos(\pi t/6)$. At 3.5 m the cosine is $-1/2$, first at $2\pi/3$, so $t=4$ s.
+
+### A3
+
+> Solve $\sec t=-2$ over $0\le t<2\pi$. Explain why squaring alone gives extra answers.
+
+$\cos t=-1/2$ gives $2\pi/3,4\pi/3$. Squaring would also allow $\cos t=1/2$, producing secant $+2$.
 
 ### A4
 
-Let $\alpha = \arccos\frac{12}{13}$: adjacent = $12$, hypotenuse = $13$, opposite = $\sqrt{169-144} = 5$.
-$\alpha \in [0, \pi]$, $\cos\alpha > 0$ → $\alpha \in$ QI → $\sin\alpha = \frac{5}{13}$.
+> A camera sees only the horizontal coordinate $2\cos(3t)$. Can it distinguish constant rotation at 3 rad/s from rotation at $-3$ rad/s starting at the same rightmost point? Suggest another reading.
 
-Let $\beta = \arcsin\frac{3}{5}$: opposite = $3$, hypotenuse = $5$, adjacent = $\sqrt{25-9} = 4$.
-$\beta \in [-\frac{\pi}{2}, \frac{\pi}{2}]$, $\sin\beta > 0$ → $\beta \in$ QI → $\cos\beta = \frac{4}{5}$.
-
-$\sin(\arccos\frac{12}{13}) + \cos(\arcsin\frac{3}{5}) = \frac{5}{13} + \frac{4}{5} = \frac{25}{65} + \frac{52}{65} = \frac{77}{65}$.
-
-### A5
-
-Let $\theta = \arctan x$, so $\tan\theta = x = \frac{x}{1}$.
-Right triangle: opposite = $x$, adjacent = $1$, hypotenuse = $\sqrt{x^2+1}$.
-$\sec\theta = \frac{1}{\cos\theta} = \frac{\text{hypotenuse}}{\text{adjacent}} = \sqrt{x^2+1}$.
-
-→ $\sec(\arctan x) = \sqrt{x^2+1}$.
-
-### A6
-
-$\cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2}$ (QII, reference $\frac{\pi}{6}$, cos negative).
-
-Now $\arcsin(-\frac{\sqrt{3}}{2})$. The angle in $[-\frac{\pi}{2}, \frac{\pi}{2}]$ whose sine is $-\frac{\sqrt{3}}{2}$ is $-\frac{\pi}{3}$.
-
-→ $\arcsin(\cos\frac{5\pi}{6}) = -\frac{\pi}{3}$.
-
-### A7
-
-$\arcsin x = \arccos 2x$, $x > 0$. Take sine of both sides:
-
-$\sin(\arcsin x) = \sin(\arccos 2x)$ → $x = \sqrt{1 - (2x)^2}$ (since $\arccos 2x \in [0, \pi]$, $\sin(\arccos 2x) = \sqrt{1-4x^2} \geq 0$).
-
-$x^2 = 1 - 4x^2$ → $5x^2 = 1$ → $x = \frac{1}{\sqrt{5}}$ (positive root since $x > 0$).
-
-Check: $\arcsin\frac{1}{\sqrt{5}}$ vs $\arccos\frac{2}{\sqrt{5}}$. Since $\sin^2 + \cos^2 = 1$, $\frac{1}{5} + \frac{4}{5} = 1$ ✓. And $x > 0$ verified.
-
-### A8
-
-$P = (\frac{5}{13}, -\frac{12}{13})$ on the unit circle.
-
-**(a)** $\cos\theta = x = \frac{5}{13}$. $\sin\theta = y = -\frac{12}{13}$.
-
-**(b)** $\cos\theta > 0$, $\sin\theta < 0$ → QIV.
-
-**(c)**
-$\tan\theta = \frac{\sin\theta}{\cos\theta} = \frac{-12/13}{5/13} = -\frac{12}{5}$.
-$\csc\theta = \frac{1}{\sin\theta} = -\frac{13}{12}$.
-$\sec\theta = \frac{1}{\cos\theta} = \frac{13}{5}$.
-$\cot\theta = \frac{1}{\tan\theta} = -\frac{5}{12}$.
-
-**(d)** Reference angle $\alpha$: $|\sin\alpha| = \frac{12}{13}$, so $\alpha = \arcsin\frac{12}{13} \approx 67.38^\circ$.
-
-**(e)** In QIV, $\theta = 2\pi - \arcsin\frac{12}{13}$.
-Or using $\cos$: $\theta = \arccos\frac{5}{13}$? No — $\arccos\frac{5}{13}$ is in QI (≈ 67.38°). For QIV: $\theta = 2\pi - \arccos\frac{5}{13}$.
-Alternatively: $\theta = -\arcsin\frac{12}{13}$ (negative angle, since in $[-\frac{\pi}{2}, \frac{\pi}{2}]$ this is the correct arcsin range).
-
-### A9
-
-$f(\theta) = 4\sin(3\theta - \frac{\pi}{2}) + 2$.
-
-**(a)** Maximum: $\sin$ reaches $1$, so $f_{\max} = 4(1) + 2 = 6$ meters.
-
-**(b)** First maximum occurs when $\sin(3\theta - \frac{\pi}{2}) = 1$.
-$3\theta - \frac{\pi}{2} = \frac{\pi}{2} + 2n\pi$ → $3\theta = \pi + 2n\pi$ → $\theta = \frac{\pi}{3} + \frac{2n\pi}{3}$.
-For $\theta \in [0, 2\pi]$: first is $\theta = \frac{\pi}{3}$.
-
-**(c)** Period: $\frac{2\pi}{3}$ minutes. Physically: the Ferris wheel completes one full revolution every $\frac{2\pi}{3} \approx 2.09$ minutes.
-
-**(d)** Key points of one period starting at $\theta = 0$:
-
-| $\theta$ | $3\theta - \frac{\pi}{2}$ | $\sin$ | $f(\theta)$ |
-|:---:|:---:|:---:|:---:|
-| $0$ | $-\frac{\pi}{2}$ | $-1$ | $-2$ |
-| $\frac{\pi}{6}$ | $0$ | $0$ | $2$ |
-| $\frac{\pi}{3}$ | $\frac{\pi}{2}$ | $1$ | $6$ (max) |
-| $\frac{\pi}{2}$ | $\pi$ | $0$ | $2$ |
-| $\frac{2\pi}{3}$ | $\frac{3\pi}{2}$ | $-1$ | $-2$ (min) |
-
-![A9: Ferris wheel height function](../graphs/sol11a-a9-graph.png)
-
-### A10
-
-**Part 1 — $\arcsin x = \arccos x$ for $x \in [-1, 1]$:**
-
-Take sine: $x = \sin(\arccos x) = \sqrt{1 - x^2}$.
-Square: $x^2 = 1 - x^2$ → $2x^2 = 1$ → $x = \pm\frac{1}{\sqrt{2}}$.
-Check $x = \frac{1}{\sqrt{2}}$: $\arcsin\frac{1}{\sqrt{2}} = \frac{\pi}{4}$, $\arccos\frac{1}{\sqrt{2}} = \frac{\pi}{4}$. ✓
-Check $x = -\frac{1}{\sqrt{2}}$: $\arcsin(-\frac{1}{\sqrt{2}}) = -\frac{\pi}{4}$, $\arccos(-\frac{1}{\sqrt{2}}) = \frac{3\pi}{4}$. Not equal. ✗.
-
-Answer: $x = \frac{\sqrt{2}}{2}$.
-
-**Part 2 — $\arctan x = \arccos x$ for $x > 0$:**
-
-Take cosine: $\cos(\arctan x) = x$.
-From A5: $\cos(\arctan x) = \frac{1}{\sqrt{x^2+1}}$.
-So $\frac{1}{\sqrt{x^2+1}} = x$ → $1 = x\sqrt{x^2+1}$ → $1 = x^2(x^2+1)$ → $x^4 + x^2 - 1 = 0$.
-
-Let $u = x^2$: $u^2 + u - 1 = 0$ → $u = \frac{-1 + \sqrt{5}}{2}$ (positive root).
-$x = \sqrt{\frac{\sqrt{5}-1}{2}} = \sqrt{\phi - 1} = \frac{1}{\sqrt{\phi}}$ where $\phi = \frac{1+\sqrt{5}}{2}$.
-
-Since $\phi - 1 = \frac{1}{\phi}$: $x = \sqrt{\frac{1}{\phi}} = \phi^{-1/2} \approx 0.786$.
-
-Check: $\arctan(0.786) \approx 0.666$ rad. $\arccos(0.786) \approx 0.666$ rad. ✓
+Cosine is even, so the horizontal records coincide. Vertical readings $2\sin(3t)$ and $-2\sin(3t)$ give 2 and $-2$ at $t=\pi/6$.

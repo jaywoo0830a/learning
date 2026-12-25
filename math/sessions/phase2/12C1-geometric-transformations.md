@@ -1,348 +1,235 @@
-# Session 12C1: Geometric Transformations — Moving and Shaping Space
+# Session 12C1 — Composing transformations
 
-**Phase 2 — Geometric Techniques | 80 min**
+**Phase 2 · Angles, maps and sequences · 85 min**
 
-*Prerequisites: 12A1 (complex numbers), 12A2 (matrices & vectors), 11A (trig foundations)*
+[← 12B3](12B3-recurrences.md) · [Unit map](12D-sampling-and-rotation.md#unit-map) · [12C2 →](12C2-parametric-curves-surfaces.md)
 
----
+A robot arm is mounted 3 m east of a room's origin. Its local tip is at $(2,1)$ m. The arm turns through $90^\circ$. Does the base turn around the room, or does the arm turn around its base? The two interpretations put the tip in different places.
 
-## Part A: The Big Picture — Every Transformation Is a Matrix
+*Before you start* · Recall the column rule and projections in [12A2](12A2-matrices-vectors.md). Points in this unit are column vectors, even when written inline as pairs.
 
-Every geometric transformation in 2D and 3D — rotation, scaling, reflection, shearing, translation — can be written as a matrix acting on a vector. Understanding transformations means understanding what a matrix *does* to space.
+## 1. Ask where the origin goes
 
----
+Let $J(x,y)=(-y,x)$ be a quarter turn about the origin and $T(x,y)=(x+3,y)$ a translation. Turning the local tip first gives $(-1,2)$, then translating puts it at $(2,2)$. Translating first gives $(5,1)$ and turning puts it at $(-1,5)$.
 
-## Example 1: The Four Fundamental 2D Transformations
+![The same two operations move a triangular marker to different locations when their order changes]({{graph:12c1-order}})
 
-**Rotation by $\theta$ counterclockwise:**
-$R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$.
-Check: $R_{90^\circ}\begin{pmatrix}1\\0\end{pmatrix} = \begin{pmatrix}0\\1\end{pmatrix}$. The $x$-axis rotates to the $y$-axis.
+*Track the base as well as the tip.* The first order places the base at $(3,0)$, the second at $(0,3)$. A fixed-base robot needs the first order. For an arbitrary world point $p$ already measured in room coordinates, rotating about a pivot $c$ requires $c+J(p-c)$.
 
-**Scaling by factors $s_x, s_y$:**
-$S = \begin{pmatrix} s_x & 0 \\ 0 & s_y \end{pmatrix}$.
-$S = \begin{pmatrix}3&0\\0&2\end{pmatrix}$ stretches horizontally by 3 and vertically by 2.
+Every linear map sends zero to zero. A nonzero translation fails this test. The more general rule $p\mapsto Ap+b$ is an affine transformation.
 
-**Reflection across a line making angle $\alpha$ with the $x$-axis:**
-$F_\alpha = \begin{pmatrix} \cos 2\alpha & \sin 2\alpha \\ \sin 2\alpha & -\cos 2\alpha \end{pmatrix}$.
-Reflection across $x$-axis ($\alpha=0$): $F_0 = \begin{pmatrix}1&0\\0&-1\end{pmatrix}$. Flips the $y$ sign.
+## 2. Build a small collection of maps
 
-**Shear parallel to the $x$-axis by factor $k$:**
-$H_x = \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$.
-$H_x\begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}x+ky\\y\end{pmatrix}$. The $x$-coordinate shifts by $k$ times the $y$-coordinate. Squares become parallelograms, but area stays the same — $\det(H_x) = 1$.
+Use the images of the horizontal and vertical unit steps as columns. A rotation by $\theta$ takes these to $(\cos\theta,\sin\theta)$ and $(-\sin\theta,\cos\theta)$. The argument in 11B now fits into a single matrix.
 
-![Four fundamental 2D transformations on a unit square](graphs/0721/12C1/12c1a-four-transformations.png)
+| Operation | Matrix | Effect on signed area |
+|---|---|---|
+| Rotation | $\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$ | Factor 1 |
+| Axis scaling | $\begin{pmatrix}a&0\\0&b\end{pmatrix}$ | Factor $ab$ |
+| Horizontal shear | $\begin{pmatrix}1&k\\0&1\end{pmatrix}$ | Factor 1 |
+| Reflection across the horizontal axis | $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ | Factor $-1$ |
 
-*Graph 12C1a: Rotation, scaling, reflection, and shear applied to the unit square. Notice how each matrix changes the square's shape while the columns of the matrix encode the images of basis vectors.*
+A shear with $k=2$ takes $(0,1)$ to $(2,1)$. Its length changes from 1 to $\sqrt5$ even though areas stay fixed. To test distance preservation, check that the columns have length 1 and are perpendicular. In symbols $A^TA=I$, where the transpose swaps rows and columns.
 
----
+### Reflect across a slanted mirror
 
-## Example 2: Composing Transformations — Order Matters
+Project $p$ onto the line through the origin in direction $u=(2,1)$. The foot is $Pp$ with $P=uu^T/(u^Tu)$. Reflection leaves the projected part alone and reverses the residual. Thus
 
-Apply a rotation by $90^\circ$, then a reflection across the $x$-axis:
-$F_0 \cdot R_{90} = \begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix} = \begin{pmatrix}0&-1\\-1&0\end{pmatrix}$.
-This is a reflection across the line $y = -x$.
+$$
+F=2P-I=\frac15\begin{pmatrix}3&4\\4&-3\end{pmatrix}.
+$$
 
-Reverse the order — reflect first, then rotate:
-$R_{90} \cdot F_0 = \begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix} = \begin{pmatrix}0&1\\1&0\end{pmatrix}$.
-This is a reflection across the line $y = x$. Different result!
+For $p=(3,4)$ the foot from 12A2 was $(4,2)$. The image is $2(4,2)-(3,4)=(5,0)$. The midpoint lies on the mirror and the joining segment is perpendicular to it. A mirror through $c$ instead uses $c+F(p-c)$.
 
-**Rule**: Transformations are applied right-to-left. $BA\vec{x}$ means apply $A$ first, then $B$.
+## 3. Fold translation into the product
 
----
+Append a final coordinate 1 to each point and 0 to each displacement. Translation then moves points and leaves differences unchanged.
 
-## Example 2B: Composition Visualized — Geometry Confirms Algebra
+$$
+\begin{pmatrix}a&b&u\\c&d&v\\0&0&1\end{pmatrix}
+\begin{pmatrix}x\\y\\1\end{pmatrix}
+=\begin{pmatrix}ax+by+u\\cx+dy+v\\1\end{pmatrix}.
+$$
 
-![Composition order matters — rotate-then-reflect vs reflect-then-rotate](graphs/0721/12C1/12c1d-composition.png)
+The fixed-base robot uses $\begin{pmatrix}0&-1&3\\1&0&0\\0&0&1\end{pmatrix}$. Multiplying by $(2,1,1)^T$ gives $(2,2,1)^T$. The same matrix sends the direction $(2,1,0)^T$ to $(-1,2,0)^T$.
 
-*Graph 12C1d: A triangle transformed by two different sequences. Left — Rotate 90° CCW, then reflect across the x-axis: the result is a reflection across y = −x. Right — Reflect first, then rotate 90° CCW: the result is a reflection across y = x. Same two operations, different order → different final position. This confirms $F_0 R_{90} \neq R_{90} F_0$.*
+To undo $q=Ap+b$ with invertible $A$, subtract the offset first and apply $A^{-1}$ second. For a rotation, $A^{-1}=A^T$. The inverse sequence reverses the order of the original steps.
 
-**Why order matters geometrically**: Think of the triangle as pinned to the origin. Rotation spins it. Reflection flips it. If you spin first, the flip happens at a different orientation, so the final resting place is different.
+## 4. Carry the idea into three dimensions
 
----
+For a right-handed coordinate system write $c=\cos\theta$, $s=\sin\theta$. Each rotation fixes one coordinate and rotates the other two.
 
-## Example 2C: Reflection Across an Arbitrary Line — Connecting to 9B Line Geometry
+$$
+R_x=\begin{pmatrix}1&0&0\\0&c&-s\\0&s&c\end{pmatrix},\quad
+R_y=\begin{pmatrix}c&0&s\\0&1&0\\-s&0&c\end{pmatrix},\quad
+R_z=\begin{pmatrix}c&-s&0\\s&c&0\\0&0&1\end{pmatrix}.
+$$
 
-From 9B, we know a line making angle $\alpha$ with the $x$-axis has slope $m = \tan\alpha$. Reflecting across this line is a transformation that:
+Apply positive quarter turns to $(1,0,0)$. Around $z$ then $x$ gives $(0,1,0)$ then $(0,0,1)$. Around $x$ then $z$ gives $(1,0,0)$ then $(0,1,0)$. Stating the order is part of specifying an orientation.
 
-1. Preserves distances (it's an **isometry** — same as rotation and translation).
-2. Has eigenvalues $+1$ (along the mirror line — points stay put) and $-1$ (perpendicular to the mirror — points flip).
+## 5. Which directions reveal the map?
 
-The reflection matrix $F_\alpha = \begin{pmatrix} \cos 2\alpha & \sin 2\alpha \\ \sin 2\alpha & -\cos 2\alpha \end{pmatrix}$.
+For the calibration map $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, test $u=(1,1)$ and $v=(1,-1)$. Multiplication gives $Au=3u$ and $Av=v$. Starting in either direction keeps the point on the same line. These are eigenvectors with multipliers 3 and 1.
 
-**Geometric derivation**: Reflect a vector $\vec{v}$ across a line with unit direction $\hat{u}$:
-- Decompose $\vec{v} = \vec{v}_\parallel + \vec{v}_\perp$.
-- The parallel component stays: $\vec{v}_\parallel = (\hat{u}\cdot\vec{v})\hat{u}$.
-- The perpendicular component flips: $\vec{v}_\perp \to -\vec{v}_\perp$.
-- Result: $F\vec{v} = \vec{v}_\parallel - \vec{v}_\perp = 2(\hat{u}\cdot\vec{v})\hat{u} - \vec{v}$.
+Normalize the two directions and use them as columns of $Q$. Since they are perpendicular, $Q^TQ=I$. We can read the transformation as
 
-This is the **Householder reflection** formula — used in QR decomposition and computer graphics.
+$$
+A=Q\begin{pmatrix}3&0\\0&1\end{pmatrix}Q^T.
+$$
 
-![Reflection across a line — geometric meaning](graphs/0721/12C1/12c1f-reflection-geometry.png)
+![A circle becomes a tilted ellipse along the calibration directions and unequal stretching followed by a quarter turn changes the axes]({{graph:12c1-ellipse}})
 
-*Graph 12C1f: Reflecting a vector across a line at 30°. The original vector (blue), its projection onto the mirror line (green dashed), and the reflected vector (red). The angle between the original and the mirror equals the angle between the mirror and the reflection.*
+*Compare two ways to describe stretching.* A different matrix $B=\begin{pmatrix}0&-1\\3&0\end{pmatrix}$ takes the horizontal unit vector to $(0,3)$ and the vertical one to $(-1,0)$. It scales by 3 and 1 along perpendicular input directions before turning the result. No real input line is preserved because $B^2=-3I$.
 
----
+This is the distinction behind the singular value decomposition $B=U\Sigma V^T$. The columns of $V$ give perpendicular unit input directions. The diagonal of $\Sigma$ gives nonnegative stretches. The columns of $U$ give the corresponding output directions. For this $B$, $V=I$, $\Sigma=\operatorname{diag}(3,1)$ and $U=J$. In general the two orthogonal maps may include reflections. Singular values describe the image of a circle even when real eigenvectors are absent.
 
-## Example 3: Homogeneous Coordinates — Translation as a Matrix
+## What we just did
 
-Rotation, scaling, reflection, and shear can all be written as $2 \times 2$ matrices. But translation — shifting by $(t_x, t_y)$ — is not linear: $(x,y) \mapsto (x+t_x, y+t_y)$ cannot be expressed as a $2 \times 2$ matrix multiplication. The trick: **add a third coordinate.**
+Identify the frame, the pivot and whether the input is a point or a direction. Write the steps in physical order, then multiply with the first action on the right. Check the origin, a basis vector and the signed area. For repeated maps look for invariant lines. For distortion look at a circle.
 
-In **homogeneous coordinates**, a 2D point $(x,y)$ becomes $(x, y, 1)$. A 3D point becomes $(x, y, z, 1)$.
+## Basic drills
 
-Translation in 2D becomes a $3 \times 3$ matrix:
-$T = \begin{pmatrix} 1 & 0 & t_x \\ 0 & 1 & t_y \\ 0 & 0 & 1 \end{pmatrix}$. Then $T\begin{pmatrix}x\\y\\1\end{pmatrix} = \begin{pmatrix}x+t_x\\y+t_y\\1\end{pmatrix}$.
+**B1.** Where does $(3,-2)$ go under a positive quarter turn about zero?
 
-Rotation in homogeneous coordinates:
-$R = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}$.
+<details>
+<summary>Hint</summary>
 
-**The power of this**: You can now chain any sequence of rotations, scalings, and translations into a single $3 \times 3$ matrix.
+Use $J(x,y)=(-y,x)$.
 
-Example: Rotate by $45^\circ$ around the point $(2, 3)$:
-(1) Translate $(-2, -3)$ to move the point to the origin.
-(2) Rotate by $45^\circ$.
-(3) Translate back by $(2, 3)$.
-The combined matrix: $T_{(2,3)} \cdot R_{45} \cdot T_{(-2,-3)}$.
+</details>
 
----
+[Worked solution](solutions/12C1-solutions.md#b1)
 
-## Example 4: 3D Rotations — Three Axes, Three Matrices
+**B2.** A horizontal shear has $k=-2$. Find the image of $(3,4)$ and its area multiplier.
 
-In 3D, rotation happens around an axis:
+<details>
+<summary>Hint</summary>
 
-**Around $x$-axis by $\theta$**: $R_x = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix}$.
-The $x$-coordinate stays fixed; $y$ and $z$ rotate in their plane.
+Add $ky$ to the first coordinate.
 
-**Around $y$-axis by $\theta$**: $R_y = \begin{pmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{pmatrix}$.
+</details>
 
-**Around $z$-axis by $\theta$**: $R_z = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}$.
+[Worked solution](solutions/12C1-solutions.md#b2)
 
-Any 3D rotation can be built by composing these three (Euler angles). In homogeneous coordinates, 3D transformations use $4 \times 4$ matrices.
+**B3.** Scale horizontally by 3 and vertically by $-2$. What happens to a region of area 5 and its orientation?
 
-![3D rotations around each axis](graphs/0721/12C1/12c1e-3d-rotations.png)
+<details>
+<summary>Hint</summary>
 
-*Graph 12C1e: A block rotated by 60° around the X-axis (red), Y-axis (green), and Z-axis (blue). The ghost outlines show the original position. Notice only the coordinates in the perpendicular plane change — the axis coordinate stays fixed.*
+Separate the magnitude and sign of the determinant.
 
----
+</details>
 
-## Example 4B: Homogeneous Transformations — Chaining in 2D
+[Worked solution](solutions/12C1-solutions.md#b3)
 
-The real power of homogeneous coordinates becomes apparent when you chain multiple transformations. Since a translation can now be a matrix, **any sequence** of rotations, scalings, reflections, and translations collapses into a single $3 \times 3$ matrix.
+**B4.** Write homogeneous coordinates for the point and displacement both represented by $(2,3)$.
 
-**Example**: Rotate a house-shaped polygon by $45^\circ$ around the point $(1, 1)$, then translate by $(3, 1)$.
+<details>
+<summary>Hint</summary>
 
-(1) Translate by $(-1, -1)$ to move $(1,1)$ to the origin.
-(2) Rotate by $45^\circ$: $R_{45}$.
-(3) Translate back by $(1, 1)$.
-(4) Translate by $(3, 1)$ for the final shift.
+Translation should affect only the point.
 
-Combined: $M = T_{(3,1)} \cdot T_{(1,1)} \cdot R_{45} \cdot T_{(-1,-1)}$.
-Since $T_{(3,1)} \cdot T_{(1,1)} = T_{(4,2)}$, this simplifies to $M = T_{(4,2)} \cdot R_{45} \cdot T_{(-1,-1)}$.
+</details>
 
-**Key insight**: With homogeneous coordinates, the distinction between "linear" and "affine" transformations disappears. Every affine transformation is a single matrix multiplication.
+[Worked solution](solutions/12C1-solutions.md#b4)
 
-![Homogeneous transformations — translation as matrix](graphs/0721/12C1/12c1g-homogeneous-translation.png)
+## Intermediate drills
 
-*Graph 12C1g: Left — A 2×2 matrix can rotate (shown) but cannot translate. Right — With 3×3 homogeneous matrices, translation becomes a matrix multiply (green = translated, purple = rotated about (1,1)). Both operations are now in the same algebraic framework.*
+**I1.** Rotate $(4,3)$ by $90^\circ$ counterclockwise about $(2,1)$.
 
----
+<details>
+<summary>Hint</summary>
 
-## Example 5: Eigenvectors — The Directions That Stay Fixed
+Translate to the pivot, rotate and restore.
 
-For some matrices, there exist special directions where applying the matrix is the same as multiplying by a scalar.
+</details>
 
-**Definition**: If $A\vec{v} = \lambda\vec{v}$, then $\vec{v}$ is an **eigenvector** and $\lambda$ is its **eigenvalue**.
+[Worked solution](solutions/12C1-solutions.md#i1)
 
-**Geometric meaning**: Along an eigenvector direction, the transformation simply stretches (or flips) by factor $\lambda$, without changing direction.
+**I2.** Reflect $(4,-1)$ across $y=x$.
 
-**Example**: $A = \begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}$.
-Eigenvectors: $\vec{e}_1 = (1,0)$ with $\lambda=3$ (stretch by 3 along $x$).
-$\vec{e}_2 = (0,1)$ with $\lambda=2$ (stretch by 2 along $y$).
-Pure scaling — eigenvectors are the coordinate axes.
+<details>
+<summary>Hint</summary>
 
-**Example**: $A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ (rotation by $90^\circ$).
-This matrix has **no real eigenvectors** — every vector changes direction. The eigenvalues are $\pm i$, which makes sense: a pure rotation does not preserve any real direction.
+The diagonal reflection exchanges coordinates.
 
-**Example**: $A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ (reflection across $x$-axis).
-Eigenvectors: $(1,0)$ with $\lambda=1$ (fixed). $(0,1)$ with $\lambda=-1$ (flipped). The $x$-axis is the mirror line — points on it stay put.
+</details>
 
-![Eigenvectors — when a matrix preserves direction](graphs/0721/12C1/12c1b-eigenvectors.png)
+[Worked solution](solutions/12C1-solutions.md#i2)
 
-*Graph 12C1b: Left — A scaling matrix stretches the unit circle into an ellipse along the eigenvector directions (axes). Right — A pure 90° rotation changes every direction; no real eigenvector exists — the eigenvalues are purely imaginary.*
+**I3.** Undo $q=(2x+3,3y-1)$ for $q=(9,5)$.
 
----
+<details>
+<summary>Hint</summary>
 
-## Example 6: Singular Value Decomposition — The Geometry of Any Matrix
+Remove the translation before scaling back.
 
-Every $m \times n$ matrix $A$ can be decomposed as $A = U \Sigma V^T$, where:
-- $V^T$ rotates/reflects the input space.
-- $\Sigma$ scales along coordinate axes (the **singular values**).
-- $U$ rotates/reflects the output space.
+</details>
 
-**Geometric meaning in 2D**: Any linear transformation can be seen as:
-(1) Rotate the input so the principal stretching directions align with the axes.
-(2) Stretch independently along each axis (by the singular values $\sigma_1, \sigma_2$).
-(3) Rotate the result to its final orientation.
+[Worked solution](solutions/12C1-solutions.md#i3)
 
-The singular values $\sigma_1, \sigma_2$ are the semi-axes of the ellipse that the unit circle maps to. Their product $|\sigma_1 \sigma_2| = |\det(A)|$, the area scaling factor.
+**I4.** Find the result of a positive quarter turn around $y$ applied to $(1,2,3)$.
 
-![SVD decomposition — rotate, scale, rotate](graphs/0721/12C1/12c1c-svd-decomposition.png)
+<details>
+<summary>Hint</summary>
 
-*Graph 12C1c: The SVD reveals every matrix as three steps — rotate (Vᵀ), scale (Σ), rotate (U). The unit circle becomes an ellipse whose semi-axes are the singular values.*
+Set $c=0,s=1$ in $R_y$.
 
----
+</details>
 
-## Visual Interlude: The Four Views of a Matrix
+[Worked solution](solutions/12C1-solutions.md#i4)
 
-**View 1 — Columns as images of basis vectors.** $A = (\vec{c}_1 \; \vec{c}_2)$. Applying $A$ sends $\vec{e}_1 \to \vec{c}_1$ and $\vec{e}_2 \to \vec{c}_2$.
+## Advanced drills
 
-**View 2 — Rows as equations.** Each row of $A$ is a linear equation. $A\vec{x} = \vec{b}$ means the $i$th row dotted with $\vec{x}$ equals $b_i$.
+**A1.** Which translations commute with a quarter turn about the origin?
 
-**View 3 — Eigen decomposition.** $A = PDP^{-1}$. Along eigenvector directions, $A$ simply scales.
+<details>
+<summary>Hint</summary>
 
-**View 4 — SVD.** $A = U\Sigma V^T$. Rotation → scaling → rotation. The purest geometric decomposition.
+Compare $Jp+b$ with $J(p+b)$.
 
-> **Up to here**: Four fundamental 2D transformations (rotation, scaling, reflection, shear). Composition order matters.
-> Homogeneous coordinates encode translation as matrix multiplication. 3D rotations have three axis-matrices.
-> Eigenvectors = invariant directions. SVD = the geometric essence of any matrix.
+</details>
 
----
+[Worked solution](solutions/12C1-solutions.md#a1)
 
-## Common Mistakes
+**A2.** Find the reflection matrix across the line spanned by $(1,2)$ and test it on a normal.
 
-### Mistake 1: Forgetting that $AB \neq BA$
+<details>
+<summary>Hint</summary>
 
-**Wrong path**: "I'll apply the rotation then the scaling — the order won't matter."
+Use $2P-I$.
 
-**Why wrong**: Matrix multiplication is not commutative. $R \cdot S \neq S \cdot R$ in general.
+</details>
 
-**Right path**: Always apply right-to-left. Draw the sequence and test with a simple vector.
+[Worked solution](solutions/12C1-solutions.md#a2)
 
-### Mistake 2: Confusing rotation direction
+**A3.** For the map $A$ in Example 5, find $A^n(2,0)$ for nonnegative integers $n$.
 
-**Wrong path**: Using $R_\theta = \begin{pmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{pmatrix}$ (clockwise).
+<details>
+<summary>Hint</summary>
 
-**Why wrong**: The standard rotation matrix rotates counterclockwise. The sign of $\sin\theta$ in the off-diagonal determines the direction.
+Resolve the input along the two invariant lines.
 
-**Right path**: $R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$ for CCW rotation.
+</details>
 
----
+[Worked solution](solutions/12C1-solutions.md#a3)
 
-## What We Just Did
+**A4.** For $B$ from Example 5 find the largest and smallest output lengths among unit inputs. Does a length-preserving input have to stay on its own line?
 
-```
-(1) Four fundamental 2D transformations written as 2x2 matrices.
-    Composition: apply right-to-left. Order changes the result.
+<details>
+<summary>Hint</summary>
 
-(2) Homogeneous coordinates add a dimension to encode translation.
-    2D translation → 3x3 matrix. 3D translation → 4x4 matrix.
-    Any sequence of transforms collapses into one matrix.
+Compute $\|B(x,y)\|^2$ with $x^2+y^2=1$.
 
-(3) Eigenvectors = special directions where A acts like scalar multiplication.
-    SVD decomposes any matrix into rotate → scale → rotate.
-```
-## Basic Drills
+</details>
 
-> Pure matrix computation.
+[Worked solution](solutions/12C1-solutions.md#a4)
 
-**D1.** Multiply: $\begin{pmatrix} \cos 30^\circ & -\sin 30^\circ \\ \sin 30^\circ & \cos 30^\circ \end{pmatrix}\begin{pmatrix} 2 \\ 0 \end{pmatrix}$. Give exact coordinates.
+## Vocabulary
 
-**D2.** Write the $2 \times 2$ matrix that scales $x$ by 4 and $y$ by $\frac{1}{2}$.
+- **Affine map** · a linear map followed by a translation.
+- **Homogeneous coordinates** · an extra coordinate allowing translations to join matrix products.
+- **Eigenvector** · a nonzero vector mapped to a scalar multiple of itself.
+- **Singular values** · the nonnegative stretch factors along orthogonal input directions.
 
-**D3.** Write the $3 \times 3$ homogeneous matrix that translates by $(5, -3)$.
-
-**D4.** Compute $R_{60^\circ} \cdot R_{30^\circ}$ (rotation matrices). What single rotation does this equal?
-
-**D5.** Find the determinant of the shear matrix $\begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}$. Why does the answer make geometric sense?
-
-**D6.** Apply the reflection $F_{45^\circ}$ (across line at $45^\circ$) to the vector $(1, 0)$.
-
-**D7.** Write the $2 \times 2$ matrix that first reflects across the $x$-axis, then rotates by $90^\circ$ CCW. What geometric transformation is the result?
-
-**D8.** Write the $3 \times 3$ homogeneous matrix for scaling by factor 2 in both $x$ and $y$ about the point $(1, 1)$.
-
-**D9.** Compute $F_0 \cdot F_{45^\circ}$ (reflect across $x$-axis, then across $y=x$). Identify the result as a rotation.
-
-**D10.** A square has vertices $(\pm 1, \pm 1)$. Apply the matrix $\begin{pmatrix} 0 & 2 \\ -3 & 0 \end{pmatrix}$. What is the area of the resulting shape?
-
-> Solutions: [Solutions](solutions/12C1-solutions.md#basic-drill)
-
----
-
-## Advanced Drills
-
-> Multi-step geometric reasoning.
-
-**A1.** Find the eigenvalues of the reflection matrix $F_\alpha = \begin{pmatrix} \cos 2\alpha & \sin 2\alpha \\ \sin 2\alpha & -\cos 2\alpha \end{pmatrix}$. Interpret them geometrically.
-
-**A2.** Write the $4 \times 4$ homogeneous matrix for a $90^\circ$ rotation around the $z$-axis in 3D, followed by translation by $(1, 2, 3)$.
-
-**A3.** A matrix $A$ has columns $(3, 1)$ and $(1, 3)$. Find its singular values by computing the eigenvalues of $A^T A$.
-
-**A4.** Prove that the composition of two reflections is a rotation. (Multiply $F_\alpha \cdot F_\beta$ and identify the result.)
-
-**A5.** Find a $3 \times 3$ homogeneous matrix that shears the plane so that the $x$-axis stays fixed, but the $y$-axis tilts to point at $30^\circ$ from vertical.
-
-**A6.** A square with vertices $(\pm1, \pm1)$ is transformed by $A = \begin{pmatrix} 2 & 1 \\ 0.5 & 1.5 \end{pmatrix}$. Find the area of the resulting parallelogram.
-
-**A7.** Find the eigenvalues and eigenvectors of the rotation matrix $R_\theta$. Show that real eigenvectors exist only for $\theta = 0^\circ$ or $180^\circ$.
-
-**A8.** A matrix $A$ has SVD $A = U\Sigma V^T$ with $\Sigma = \begin{pmatrix} 3 & 0 \\ 0 & 0 \end{pmatrix}$. What is the rank of $A$? Describe geometrically what $A$ does to the plane.
-
-**A9.** Derive the $3 \times 3$ homogeneous matrix for reflection across an arbitrary line $y = mx + b$ in 2D. (Hint: translate $b$ to origin, reflect across $y=mx$, translate back.)
-
-**A10.** A shear matrix $H_x(k)$ has determinant 1. What geometric property must any matrix with determinant 1 have? Verify that $H_x(k)$ preserves area by transforming a unit square.
-
-**A11.** (🔗 9C) A point on a sphere of radius 5 at spherical coordinates $(\rho=5, \phi=\pi/3, \theta=\pi/4)$ is rotated by $30^\circ$ around the $z$-axis. Use the 3D rotation matrix $R_z$ to find its new Cartesian coordinates.
-
-**A12.** (🔗 9B) The parabola $y = x^2$ is sheared by $H_x(2)$ (shear factor 2). Find the equation of the resulting curve. Is it still a parabola? Use the discriminant $B^2-4AC$ from 9B to verify.
-
-> Solutions: [Solutions](solutions/12C1-solutions.md#advanced-drill)
-
----
-
-## Today's Procedure
-
-```
-Step 1: Know the four 2D transformation matrices — rotation, scaling, reflection, shear.
-         Compose right-to-left. Order changes the geometric result.
-
-Step 2: Homogeneous coordinates — append a 1. Translation becomes a matrix multiply.
-         2D uses 3x3; 3D uses 4x4. Chain transforms by multiplying their matrices.
-
-Step 3: Eigenvectors = invariant directions under a linear transformation.
-         SVD = rotate → scale → rotate. Every matrix is geometrically a stretched rotation.
-```
-
----
-
-## How to Read These Symbols
-
-| Symbol | Reads as | Meaning |
-|:---:|:---:|------|
-| translation | "translation" / "shift" | move every point by the same vector — shape unchanged |
-| rotation | "rotation" | spin around a point by angle θ — shape and size preserved |
-| reflection | "reflection" / "mirror" | flip across a line — mirror image |
-| dilation / scaling | "dilation" / "scaling" | stretch or shrink — size changes, shape preserved |
-| $T(\vec{x}) = A\vec{x} + \vec{b}$ | "T of x equals A x plus b" | affine transformation: linear part + translation |
-| $R_\theta$ | "R sub theta" / "rotation by theta" | $\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$ — rotation matrix |
-| isometry | "isometry" / "rigid motion" | distance-preserving transformation — rotation, reflection, translation |
-| congruent | "congruent" | same size and shape — can be mapped by isometries |
-| similar | "similar" | same shape, possibly different size — isometry + dilation |
-| $\det A$ | "determinant of A" | area scaling factor of linear transformation |
-| eigenvalue / eigenvector | "eigenvalue" / "eigenvector" | $A\vec{v}=\lambda\vec{v}$ — direction unchanged by transformation |
-
----
-
-## Terminology
-
-| What we called it | Mathematical term | Notation |
-|:-----------------:|:-----------------:|:--------:|
-| rotation matrix | rotation matrix | $R_\theta$ |
-| scaling matrix | scaling / dilation matrix | $S(s_x, s_y)$ |
-| reflection matrix | reflection / Householder matrix | $F_\alpha$ |
-| shear matrix | shear matrix | $H_x(k)$ |
-| homogeneous coordinates | homogeneous coordinates | $(x, y, 1)$ |
-| eigenvector | eigenvector | $A\vec{v} = \lambda\vec{v}$ |
-| eigenvalue | eigenvalue | $\lambda$ |
-| singular value | singular value | $\sigma_i$ from SVD |
-| SVD | singular value decomposition | $A = U\Sigma V^T$ |
+[← 12B3](12B3-recurrences.md) · [Unit map](12D-sampling-and-rotation.md#unit-map) · [12C2 →](12C2-parametric-curves-surfaces.md)

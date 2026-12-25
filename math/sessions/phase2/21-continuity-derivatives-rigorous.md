@@ -4,7 +4,7 @@
 
 *You can compute derivatives in your sleep (Sessions 14A–C). Now prove why the rules work — using ε-δ continuity and the limit definition of the derivative. This is what separates "calculators" from mathematicians on credit exams.*
 
-**Prerequisites**: ε-δ definition from Session 20. Limit laws. Proof by contradiction (Session 03).
+**Prerequisites**: ε-δ definition from Session 20. Limit laws. Proof by contradiction (Session [03B](../phase1/03B-contradiction-and-impossibility.md)).
 
 ---
 

@@ -274,7 +274,7 @@ Prerequisite diagnostic: before Phase 2, measure algebraic manipulation with a s
 
 ## 12. Drill Design: Basic → Intermediate → Advanced (v10)
 
-Every session ends with a **drill bank** — the session's working layer. Drills exist to push the same procedure from *slow and careful* to *fast and automatic*, then from *automatic* to *transferable*. Modeled on the drill banks in `sessions/` (e.g. `sessions/phase1/01-judging-truth-of-sentences.md`, `sessions/phase2/16A-integration-fundamentals.md`, `sessions/phase2/9A1-function-fundamentals.md`).
+Every session ends with a **drill bank** — the session's working layer. Drills exist to push the same procedure from *slow and careful* to *fast and automatic*, then from *automatic* to *transferable*. Modeled on the drill banks in `sessions/` (e.g. `sessions/phase1/01A-statements-and-truth.md`, `sessions/phase2/16A-integration-fundamentals.md`, `sessions/phase2/9A1-function-fundamentals.md`).
 
 ### 12-1. The three-tier ladder — one skill at three cognitive depths
 
@@ -300,7 +300,7 @@ The `.1 / .2 / .3` sub-problem scaffolding seen in `16A` is allowed at every tie
 
 **Format — blocked, same stem, one variable at a time (D1…D10).** Keep the stem identical and change only the operand or the size:
 
-- `sessions/phase1/01` D1–D10: "Build the table for $A \land B$. / … for $A \lor B$. / … for $A \to B$." — only the *rule* differs; every row is built the same way.
+- [Phase 1, 01A](sessions/phase1/01A-statements-and-truth.md) R1–T2 covers interpretation, verification, construction, counterexamples, repair and transfer. See the [course map](sessions/phase1/00-course-map.md) for the synthesis.
 - `sessions/phase2/14C-higher-derivatives.md` D1–D4: "Find $f''(x)$ for …" — a new function each time, the same two differentiating actions.
 
 **Authoring rules**
